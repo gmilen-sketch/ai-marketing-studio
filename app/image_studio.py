@@ -161,6 +161,13 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
     ])
     no_red = bool(re.search(r"\b(no|remove|without|avoid|strip|delete|zero|don't use|dont use|not|no)\b.*\bred", prompt_lower)) or has_siteground_brand
 
+    # Detect generational and aesthetic personas in prompt
+    explicit_genz_code = any(k in prompt_lower for k in ["genz", "gen z", "vibecoder", "vibe coder", "indie hacker", "cyberpunk", "terminal", "hacker", "3am", "syntax", "zero cold start", "cold start", "no cap"])
+    explicit_creator = any(k in prompt_lower for k in ["creator", "tiktok", "dropship", "dropshipper", "viral", "reels", "streamer", "influencer", "bento", "shop drop"])
+    explicit_brutalist = any(k in prompt_lower for k in ["brutalist", "neo brutalism", "neo-brutalism", "pop art", "gen alpha", "sticker", "y2k", "built different"])
+    explicit_growth = any(k in prompt_lower for k in ["growth lead", "saas founder", "agency", "cac", "ltv", "metrics", "saas"])
+    explicit_enterprise = any(k in prompt_lower for k in ["enterprise", "vp of infra", "cto", "soc2", "99.999%", "sla"])
+
     # Explicit color requests in prompt
     explicit_blue = any(k in prompt_lower for k in ["blue background", "dark blue", "cobalt", "cyan", "sky blue", "azure", "blue", "navy"])
     explicit_green = any(k in prompt_lower for k in ["green background", "dark green", "emerald", "mint", "lime", "renewable", "sustainable", "eco"])
@@ -175,7 +182,13 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
     copy = get_gemini_campaign_copy(prompt_clean)
 
     # Initial Category Selection from Copy / Keywords
-    if explicit_blue:
+    if explicit_genz_code or asset_type == "genz_vibecoder":
+        fallback_category = "genz_vibecoder"
+    elif explicit_creator or asset_type == "genz_creator":
+        fallback_category = "genz_creator"
+    elif explicit_brutalist or asset_type == "neo_brutalist":
+        fallback_category = "neo_brutalist"
+    elif explicit_blue:
         fallback_category = "staging"
     elif explicit_white:
         fallback_category = "clean_white"
@@ -205,8 +218,14 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
         raw_bullets = []
         cta_text = ""
 
-    # ABSOLUTE EXPLICIT COLOR OVERRIDES (Explicit prompt requests ALWAYS take top priority)
-    if explicit_blue:
+    # ABSOLUTE EXPLICIT OVERRIDES
+    if explicit_genz_code or asset_type == "genz_vibecoder":
+        category = "genz_vibecoder"
+    elif explicit_creator or asset_type == "genz_creator":
+        category = "genz_creator"
+    elif explicit_brutalist or asset_type == "neo_brutalist":
+        category = "neo_brutalist"
+    elif explicit_blue:
         category = "staging"
     elif explicit_white:
         category = "clean_white"
@@ -217,10 +236,28 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
     elif explicit_amber:
         category = "speed"
     elif no_red and category == "discount":
-        category = "discount"  # Discount theme uses official green/slate zero red
+        category = "discount"
 
-    # Category Specific Fallback Overrides
-    if category == "clean_white" or explicit_white:
+    # Generational Fallback Content
+    if category == "genz_vibecoder":
+        if not badge_text: badge_text = "⚡ VIBE CODER ZERO-LATENCY ENGINE"
+        if not headline_text: headline_text = "Ship AI MVPs at 3AM"
+        if not subtitle_text: subtitle_text = "190ms TTFB on Google Cloud. Zero cold starts, no cap."
+        if not raw_bullets: raw_bullets = ["Zero Cold Starts on Node & Python", "190ms Ultra-Low Global TTFB", "1-Click Git & Auto Staging Deploy"]
+        if not cta_text: cta_text = "DEPLOY IN 60 SECONDS →"
+    elif category == "genz_creator":
+        if not badge_text: badge_text = "🔥 TIKTOK VIRAL DROP INFRA"
+        if not headline_text: headline_text = "Zero Checkout Lag on Drops"
+        if not subtitle_text: subtitle_text = "3X SuperCacher keeps store instant for 50k buyers."
+        if not raw_bullets: raw_bullets = ["10M+ Peak Traffic Surge Armor", "0.2s Checkout Speed During Drops", "Automated Free Store Migration"]
+        if not cta_text: cta_text = "CLAIM CREATOR PASS NOW →"
+    elif category == "neo_brutalist":
+        if not badge_text: badge_text = "⚡ BUILT DIFFERENT: 0 ERRORS"
+        if not headline_text: headline_text = "Never Crash at 2AM"
+        if not subtitle_text: subtitle_text = "3X SuperCacher speed engine with Google Cloud power."
+        if not raw_bullets: raw_bullets = ["3X SuperCacher Speed Engine", "99.99% Rock-Solid Uptime", "83% Promo Blitz Discount"]
+        if not cta_text: cta_text = "UNLEASH MAX SPEED →"
+    elif category == "clean_white" or explicit_white:
         if not badge_text: badge_text = "🌿 OFFICIAL SITEGROUND MANAGED WORDPRESS"
         if not headline_text: headline_text = "Save 80% On Hosting"
         if not subtitle_text: subtitle_text = "Top-Rated Managed WordPress Hosting"
@@ -264,8 +301,42 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
             cb = f"✔ {cb}"
         bullets.append(cb)
 
-    # BASE CANVAS: DEEP OBSIDIAN NAVY
-    if category == "clean_white" or explicit_white:
+    # --------------------------------------------------------------------------
+    # COLOR TOKENS & CANVAS SETUP
+    # --------------------------------------------------------------------------
+    is_genz_code = (category == "genz_vibecoder")
+    is_genz_creator = (category == "genz_creator")
+    is_brutalist = (category == "neo_brutalist")
+    is_white_canvas = (category == "clean_white" or explicit_white)
+
+    if is_brutalist:
+        base_bg = (254, 240, 138, 255) # Electric Pop Yellow
+        glow_primary = (74, 222, 128, 90)
+        glow_secondary = (244, 114, 182, 80)
+        card_acrylic = (255, 255, 255, 255)
+        card_border = (0, 0, 0, 255)
+        text_main = (0, 0, 0)
+        text_sub = (30, 41, 59)
+        accent_color = (0, 0, 0)
+    elif is_genz_code:
+        base_bg = (10, 15, 28, 255) # Cyber Dark
+        glow_primary = (56, 189, 248, 120) # Neon Cyan
+        glow_secondary = (150, 203, 76, 110) # Neon SG Green
+        card_acrylic = (15, 23, 42, 220)
+        card_border = (56, 189, 248, 140)
+        text_main = (255, 255, 255)
+        text_sub = (148, 163, 184)
+        accent_color = (56, 189, 248)
+    elif is_genz_creator:
+        base_bg = (15, 10, 30, 255) # Electric Night
+        glow_primary = (168, 85, 247, 120) # Electric Violet
+        glow_secondary = (163, 230, 53, 110) # Acid Lime
+        card_acrylic = (26, 18, 50, 210)
+        card_border = (163, 230, 53, 140)
+        text_main = (255, 255, 255)
+        text_sub = (216, 180, 254)
+        accent_color = (163, 230, 53)
+    elif is_white_canvas:
         base_bg = (250, 252, 255, 255)
         glow_primary = (150, 203, 76, 50)
         glow_secondary = (56, 189, 248, 40)
@@ -315,80 +386,181 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
 
     glow_blurred = glow_layer.filter(ImageFilter.GaussianBlur(85))
     img = Image.alpha_composite(img, glow_blurred)
-
     draw = ImageDraw.Draw(img)
 
-    # Subtle ambient background grid lines
-    grid_opacity = 14 if not (category == "clean_white" or explicit_white) else 6
-    for gx in range(0, w, 60):
-        draw.line([(gx, 0), (gx, h)], fill=(255, 255, 255, grid_opacity))
-    for gy in range(0, h, 60):
-        draw.line([(0, gy), (w, gy)], fill=(255, 255, 255, grid_opacity))
+    # Ambient Background Grid
+    grid_opacity = 18 if (is_genz_code or is_genz_creator) else (6 if is_white_canvas else 12)
+    grid_color = (0, 0, 0, 20) if is_brutalist else (255, 255, 255, grid_opacity)
+    for gx in range(0, w, 50):
+        draw.line([(gx, 0), (gx, h)], fill=grid_color)
+    for gy in range(0, h, 50):
+        draw.line([(0, gy), (w, gy)], fill=grid_color)
 
-    # 2. BRANDING LOGO & GOOGLE CLOUD PARTNER SEAL (TOP BAR)
-    is_white_canvas = (category == "clean_white" or explicit_white)
-    logo_style = "black" if is_white_canvas else "white"
+    # 2. BRANDING LOGO & PARTNER SEAL
+    logo_style = "black" if (is_white_canvas or is_brutalist) else "white"
     overlay_official_logo(img, x=60, y=42, logo_type=logo_style)
-    
+
     # Top Partner Pill
-    draw.rounded_rectangle([w - 360, 40, w - 60, 84], radius=22, fill=(15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220), outline=accent_color, width=1)
-    draw.text((w - 340, 52), "☁️ GOOGLE CLOUD PARTNER", font=get_safe_font(15), fill=accent_color)
+    pill_fill = (255, 255, 255, 255) if is_brutalist else ((15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220))
+    pill_outline = (0, 0, 0, 255) if is_brutalist else accent_color
+    draw.rounded_rectangle([w - 360, 40, w - 60, 84], radius=10 if is_brutalist else 22, fill=pill_fill, outline=pill_outline, width=3 if is_brutalist else 1)
+    draw.text((w - 340, 52), "☁️ GOOGLE CLOUD PARTNER", font=get_safe_font(15), fill=(0, 0, 0) if is_brutalist else accent_color)
 
-    # 3. HERO CENTERPIECE: 3D HOLOGRAPHIC GLASS SPEED ORB & TELEMETRY WIDGETS (RIGHT HALF)
-    orb_cx, orb_cy = 870, 340
-    orb_r = 145
+    # 3. HERO CENTERPIECE (GENERATIONAL SPECIALIZED GRAPHICS)
+    if is_genz_code:
+        # -------------------------------------------------------------
+        # GEN Z VIBE CODER: GLASS IDE TERMINAL CODE WINDOW
+        # -------------------------------------------------------------
+        term_x, term_y, term_w, term_h = 620, 140, 520, 480
+        draw.rounded_rectangle([term_x, term_y, term_x + term_w, term_y + term_h], radius=14, fill=(10, 16, 30, 240), outline=(56, 189, 248, 160), width=2)
+        # Title bar
+        draw.rounded_rectangle([term_x, term_y, term_x + term_w, term_y + 40], radius=14, fill=(15, 23, 42, 255))
+        draw.ellipse([term_x + 16, term_y + 14, term_x + 28, term_y + 26], fill=(239, 68, 68)) # Red
+        draw.ellipse([term_x + 36, term_y + 14, term_x + 48, term_y + 26], fill=(234, 179, 8)) # Yellow
+        draw.ellipse([term_x + 56, term_y + 14, term_x + 68, term_y + 26], fill=(34, 197, 94))  # Green
+        draw.text((term_x + 85, term_y + 12), "siteground-cloud: ~/deploy.ts", font=get_safe_font(13), fill=(148, 163, 184))
 
-    # Glowing outer glass ring
-    draw.ellipse([orb_cx - orb_r - 20, orb_cy - orb_r - 20, orb_cx + orb_r + 20, orb_cy + orb_r + 20], outline=accent_color, width=2)
-    draw.ellipse([orb_cx - orb_r, orb_cy - orb_r, orb_cx + orb_r, orb_cy + orb_r], fill=card_acrylic, outline=card_border, width=2)
+        # Syntax Highlighted Code Lines
+        code_lines = [
+            ("// 🚀 Instant Zero-Cold-Start Cloud Deploy", (100, 116, 139)),
+            ("import { SiteGround } from '@cloud/engine';", (168, 85, 247)),
+            ("", (0, 0, 0)),
+            ("export default async function launch() {", (56, 189, 248)),
+            ("  const app = await SiteGround.deploy({", (241, 245, 249)),
+            ("    infra: 'Google Cloud NVMe Storage',", (150, 203, 76)),
+            ("    ttfb: '190ms (3X Speed Boost)',", (250, 204, 21)),
+            ("    uptime: '99.99% • No 3AM Crashes',", (150, 203, 76)),
+            ("    status: '200 OK • 0ms Lag'", (56, 189, 248)),
+            ("  });", (241, 245, 249)),
+            ("  return app.scale({ traffic: '10M+' });", (244, 63, 94)),
+            ("}", (56, 189, 248))
+        ]
+        f_code = get_safe_font(14)
+        cy = term_y + 55
+        for cl, ccolor in code_lines:
+            if cl:
+                draw.text((term_x + 20, cy), cl, font=f_code, fill=ccolor)
+            cy += 28
 
-    # Arc telemetry ticks
-    for angle in range(0, 300, 30):
-        rad = math.radians(angle - 150)
-        x1 = orb_cx + (orb_r - 18) * math.cos(rad)
-        y1 = orb_cy + (orb_r - 18) * math.sin(rad)
-        x2 = orb_cx + (orb_r - 6) * math.cos(rad)
-        y2 = orb_cy + (orb_r - 6) * math.sin(rad)
-        draw.line([(x1, y1), (x2, y2)], fill=accent_color, width=2)
+        # Floating Cyber Badges
+        draw.rounded_rectangle([term_x + 20, term_y + term_h - 60, term_x + 230, term_y + term_h - 18], radius=8, fill=(56, 189, 248, 40), outline=(56, 189, 248, 200), width=1)
+        draw.text((term_x + 32, term_y + term_h - 50), "⚡ 190ms TTFB • NO CAP", font=get_safe_font(13), fill=(56, 189, 248))
 
-    # Big Holographic Metric Display
-    metric_num = "0.4s" if "speed" in category or "speed" in prompt_lower else ("80%" if "discount" in category else "100%")
-    metric_sub = "ULTRAFAST TTFB" if "speed" in category or "speed" in prompt_lower else ("SPECIAL PROMO" if "discount" in category else "PAGESPEED SCORE")
-    
-    f_num = get_safe_font(60)
-    bbox_num = f_num.getbbox(metric_num)
-    nw = bbox_num[2] - bbox_num[0]
-    draw.text((orb_cx - (nw // 2), orb_cy - 45), metric_num, font=f_num, fill=(255, 255, 255))
-    
-    f_submetric = get_safe_font(14)
-    bbox_sub = f_submetric.getbbox(metric_sub)
-    sw = bbox_sub[2] - bbox_sub[0]
-    draw.text((orb_cx - (sw // 2), orb_cy + 25), metric_sub, font=f_submetric, fill=accent_color)
+        draw.rounded_rectangle([term_x + 250, term_y + term_h - 60, term_x + 490, term_y + term_h - 18], radius=8, fill=(150, 203, 76, 40), outline=(150, 203, 76, 200), width=1)
+        draw.text((term_x + 262, term_y + term_h - 50), "🚀 ZERO COLD STARTS", font=get_safe_font(13), fill=SG_LOGO_GREEN)
 
-    # Surrounding Floating Glass Chips
-    chip_w, chip_h = 240, 48
-    # Chip 1: Top Left of Orb
-    draw.rounded_rectangle([630, 160, 630 + chip_w, 160 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-    draw.text((645, 174), "🛡️ 99.99% Cloud Uptime", font=get_safe_font(14), fill=text_main)
+    elif is_genz_creator:
+        # -------------------------------------------------------------
+        # GEN Z CREATOR / TIKTOK VIRAL: BENTO BOX METRIC SUITE
+        # -------------------------------------------------------------
+        b_x, b_y = 630, 140
+        # Card 1: Main Metric Tile (10M+ Traffic)
+        draw.rounded_rectangle([b_x, b_y, b_x + 500, b_y + 200], radius=16, fill=(26, 18, 50, 230), outline=(163, 230, 53, 160), width=2)
+        draw.text((b_x + 30, b_y + 25), "🔥 VIRAL DROP TRAFFIC HANDLING", font=get_safe_font(13), fill=(163, 230, 53))
+        draw.text((b_x + 30, b_y + 55), "10M+", font=get_safe_font(68), fill=(255, 255, 255))
+        draw.text((b_x + 230, b_y + 75), "VIEWS HANDLED WITH 0s CHECKOUT LAG", font=get_safe_font(13), fill=(216, 180, 254))
+        draw.rounded_rectangle([b_x + 30, b_y + 145, b_x + 470, b_y + 180], radius=8, fill=(163, 230, 53, 30), outline=(163, 230, 53, 100))
+        draw.text((b_x + 45, b_y + 154), "⚡ 3X SuperCacher keeps payment gateway at 0.2s peak velocity", font=get_safe_font(13), fill=(163, 230, 53))
 
-    # Chip 2: Bottom Left of Orb
-    draw.rounded_rectangle([630, 480, 630 + chip_w, 480 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-    draw.text((645, 494), "⚡ NGINX Direct Delivery", font=get_safe_font(14), fill=accent_color)
+        # Card 2: TikTok Shop Ready
+        draw.rounded_rectangle([b_x, b_y + 220, b_x + 240, b_y + 470], radius=16, fill=(26, 18, 50, 230), outline=(168, 85, 247, 140), width=2)
+        draw.text((b_x + 20, b_y + 240), "🛍️ TIKTOK & WOO READY", font=get_safe_font(13), fill=(168, 85, 247))
+        draw.text((b_x + 20, b_y + 270), "0.2s", font=get_safe_font(48), fill=(255, 255, 255))
+        draw.text((b_x + 20, b_y + 335), "Instant Cart Sync\n1-Click Staging\n0 Downtime Drops", font=get_safe_font(14), fill=(241, 245, 249))
 
-    # Chip 3: Bottom Right of Orb
-    draw.rounded_rectangle([890, 520, 890 + chip_w, 520 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-    draw.text((905, 534), "★ ★ ★ ★ ★ 4.9 Trustpilot", font=get_safe_font(14), fill=SG_GOLD_STARS)
+        # Card 3: Trust Rating
+        draw.rounded_rectangle([b_x + 260, b_y + 220, b_x + 500, b_y + 470], radius=16, fill=(26, 18, 50, 230), outline=(250, 204, 21, 140), width=2)
+        draw.text((b_x + 280, b_y + 240), "★ ★ ★ ★ ★", font=get_safe_font(18), fill=SG_GOLD_STARS)
+        draw.text((b_x + 280, b_y + 270), "4.9/5", font=get_safe_font(48), fill=(255, 255, 255))
+        draw.text((b_x + 280, b_y + 335), "15,000+ Trustpilot\n24/7 Creator Help\nGoogle Cloud Tech", font=get_safe_font(14), fill=(241, 245, 249))
 
-    # Chip 4: Top Right of Orb
-    draw.rounded_rectangle([920, 140, 920 + chip_w, 140 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-    draw.text((935, 154), "🌱 100% Renewable Match", font=get_safe_font(14), fill=SG_LOGO_GREEN)
+    elif is_brutalist:
+        # -------------------------------------------------------------
+        # NEO-BRUTALISM / POP ART: HARD OFFSET DROP SHADOWS & STICKERS
+        # -------------------------------------------------------------
+        nb_x, nb_y, nb_w, nb_h = 630, 140, 500, 480
+        # Hard drop shadow
+        draw.rectangle([nb_x + 8, nb_y + 8, nb_x + nb_w + 8, nb_y + nb_h + 8], fill=(0, 0, 0))
+        # Main pop card
+        draw.rectangle([nb_x, nb_y, nb_x + nb_w, nb_y + nb_h], fill=(255, 255, 255), outline=(0, 0, 0), width=3)
+        
+        # Header banner inside card
+        draw.rectangle([nb_x, nb_y, nb_x + nb_w, nb_y + 70], fill=(74, 222, 128), outline=(0, 0, 0), width=3)
+        draw.text((nb_x + 20, nb_y + 20), "⚡ BUILT DIFFERENT: ZERO LAG", font=get_safe_font(20), fill=(0, 0, 0))
 
-    # 4. EDITORIAL CONVERSION FUNNEL (LEFT HALF - NO HEAVY BOXES)
-    # Floating Category Badge Pill
-    draw.rounded_rectangle([60, 125, 440, 162], radius=18, fill=(15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220), outline=accent_color, width=1)
-    draw.text((78, 136), f"✨ {badge_text or 'OFFICIAL MANAGED HOSTING'}", font=get_safe_font(13), fill=accent_color)
+        # Massive metric
+        draw.text((nb_x + 30, nb_y + 90), "0.4s", font=get_safe_font(72), fill=(0, 0, 0))
+        draw.text((nb_x + 230, nb_y + 115), "PAGE LOAD SPEED\nON GOOGLE CLOUD", font=get_safe_font(16), fill=(0, 0, 0))
 
-    # Massive Bold Punchy Headline
+        # Sticker pills inside
+        stickers = [
+            ("💯 NO 500 ERRORS", (244, 114, 182)),
+            ("⚡ 3X SUPERCACHER", (254, 240, 138)),
+            ("🛡️ 99.99% UPTIME", (147, 197, 253))
+        ]
+        sy = nb_y + 210
+        for st_text, st_col in stickers:
+            draw.rectangle([nb_x + 24, sy + 4, nb_x + 454, sy + 64], fill=(0, 0, 0))
+            draw.rectangle([nb_x + 20, sy, nb_x + 450, sy + 60], fill=st_col, outline=(0, 0, 0), width=2)
+            draw.text((nb_x + 40, sy + 18), st_text, font=get_safe_font(18), fill=(0, 0, 0))
+            sy += 75
+
+    else:
+        # -------------------------------------------------------------
+        # CLASSIC / SPEED / CLEAN OBSIDIAN: 3D HOLOGRAPHIC SPEED ORB
+        # -------------------------------------------------------------
+        orb_cx, orb_cy = 870, 340
+        orb_r = 145
+
+        draw.ellipse([orb_cx - orb_r - 20, orb_cy - orb_r - 20, orb_cx + orb_r + 20, orb_cy + orb_r + 20], outline=accent_color, width=2)
+        draw.ellipse([orb_cx - orb_r, orb_cy - orb_r, orb_cx + orb_r, orb_cy + orb_r], fill=card_acrylic, outline=card_border, width=2)
+
+        for angle in range(0, 300, 30):
+            rad = math.radians(angle - 150)
+            x1 = orb_cx + (orb_r - 18) * math.cos(rad)
+            y1 = orb_cy + (orb_r - 18) * math.sin(rad)
+            x2 = orb_cx + (orb_r - 6) * math.cos(rad)
+            y2 = orb_cy + (orb_r - 6) * math.sin(rad)
+            draw.line([(x1, y1), (x2, y2)], fill=accent_color, width=2)
+
+        metric_num = "0.4s" if "speed" in category or "speed" in prompt_lower else ("80%" if "discount" in category else "100%")
+        metric_sub = "ULTRAFAST TTFB" if "speed" in category or "speed" in prompt_lower else ("SPECIAL PROMO" if "discount" in category else "PAGESPEED SCORE")
+        
+        f_num = get_safe_font(60)
+        bbox_num = f_num.getbbox(metric_num)
+        nw = bbox_num[2] - bbox_num[0]
+        draw.text((orb_cx - (nw // 2), orb_cy - 45), metric_num, font=f_num, fill=(255, 255, 255))
+        
+        f_submetric = get_safe_font(14)
+        bbox_sub = f_submetric.getbbox(metric_sub)
+        sw = bbox_sub[2] - bbox_sub[0]
+        draw.text((orb_cx - (sw // 2), orb_cy + 25), metric_sub, font=f_submetric, fill=accent_color)
+
+        chip_w, chip_h = 240, 48
+        draw.rounded_rectangle([630, 160, 630 + chip_w, 160 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
+        draw.text((645, 174), "🛡️ 99.99% Cloud Uptime", font=get_safe_font(14), fill=text_main)
+
+        draw.rounded_rectangle([630, 480, 630 + chip_w, 480 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
+        draw.text((645, 494), "⚡ NGINX Direct Delivery", font=get_safe_font(14), fill=accent_color)
+
+        draw.rounded_rectangle([890, 520, 890 + chip_w, 520 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
+        draw.text((905, 534), "★ ★ ★ ★ ★ 4.9 Trustpilot", font=get_safe_font(14), fill=SG_GOLD_STARS)
+
+        draw.rounded_rectangle([920, 140, 920 + chip_w, 140 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
+        draw.text((935, 154), "🌱 100% Renewable Match", font=get_safe_font(14), fill=SG_LOGO_GREEN)
+
+    # 4. EDITORIAL CONVERSION FUNNEL (LEFT HALF)
+    # Category Badge Pill
+    badge_fill = (255, 255, 255) if is_brutalist else ((15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220))
+    badge_outline = (0, 0, 0) if is_brutalist else accent_color
+    if is_brutalist:
+        draw.rectangle([64, 129, 444, 166], fill=(0, 0, 0))
+        draw.rectangle([60, 125, 440, 162], fill=badge_fill, outline=(0, 0, 0), width=2)
+    else:
+        draw.rounded_rectangle([60, 125, 440, 162], radius=18, fill=badge_fill, outline=badge_outline, width=1)
+    draw.text((78, 136), f"✨ {badge_text or 'OFFICIAL MANAGED HOSTING'}", font=get_safe_font(13), fill=(0, 0, 0) if is_brutalist else accent_color)
+
+    # Bold Punchy Headline
     f_head = get_safe_font(38)
     head_y = draw_wrapped_text(draw, headline_text or "Accelerate Your Site To 0.4s", font=f_head, x=60, y=180, max_width=520, fill=text_main, max_lines=2, line_spacing=6)
 
@@ -396,31 +568,46 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
     f_subhead = get_safe_font(18)
     sub_y = draw_wrapped_text(draw, subtitle_text or "Experience 3X faster load speeds on Google Cloud infrastructure.", font=f_subhead, x=60, y=head_y + 8, max_width=520, fill=text_sub, max_lines=2)
 
-    # Floating Benefit Checklist
+    # Benefit Checklist
     chk_y = sub_y + 18
     for bullet in bullets[:3]:
         clean_bullet = bullet.replace("✔", "").strip()
-        draw.ellipse([62, chk_y + 4, 78, chk_y + 20], fill=accent_color)
-        draw.text((66, chk_y + 4), "✓", font=get_safe_font(12), fill=(10, 20, 30))
+        bullet_bullet_color = (0, 0, 0) if is_brutalist else accent_color
+        draw.ellipse([62, chk_y + 4, 78, chk_y + 20], fill=bullet_bullet_color)
+        draw.text((66, chk_y + 4), "✓", font=get_safe_font(12), fill=(255, 255, 255) if is_brutalist else (10, 20, 30))
         draw.text((90, chk_y + 2), clean_bullet, font=get_safe_font(16), fill=text_main)
         chk_y += 32
 
     # Promo Rate Pill
     draw.text((60, 480), "SPECIAL PROMO RATE:", font=get_safe_font(13), fill=text_sub)
-    draw.text((60, 502), "$2.99/mo", font=get_safe_font(42), fill=accent_color)
-    draw.rounded_rectangle([270, 508, 380, 542], radius=10, fill=(255, 96, 0))
-    draw.text((285, 518), "SAVE 83%", font=get_safe_font(14), fill=(255, 255, 255))
+    draw.text((60, 502), "$2.99/mo", font=get_safe_font(42), fill=(0, 0, 0) if is_brutalist else accent_color)
+    if is_brutalist:
+        draw.rectangle([274, 512, 384, 546], fill=(0, 0, 0))
+        draw.rectangle([270, 508, 380, 542], fill=(244, 114, 182), outline=(0, 0, 0), width=2)
+    else:
+        draw.rounded_rectangle([270, 508, 380, 542], radius=10, fill=(255, 96, 0))
+    draw.text((285, 518), "SAVE 83%", font=get_safe_font(14), fill=(0, 0, 0) if is_brutalist else (255, 255, 255))
 
-    # Floating High-Contrast CTA Pill Button
-    draw.rounded_rectangle([60, 565, 480, 625], radius=30, fill=accent_color, outline=(255, 255, 255, 200), width=2)
+    # CTA Button
     cta_display = (cta_text or "BOOST YOUR SPEED NOW →").upper()
     f_cta = get_safe_font(18)
-    draw_wrapped_text(draw, cta_display, font=f_cta, x=95, y=583, max_width=370, fill=(10, 20, 30) if not is_white_canvas else (255, 255, 255), max_lines=1)
+    if is_brutalist:
+        draw.rectangle([64, 569, 484, 629], fill=(0, 0, 0))
+        draw.rectangle([60, 565, 480, 625], fill=(74, 222, 128), outline=(0, 0, 0), width=3)
+        draw_wrapped_text(draw, cta_display, font=f_cta, x=95, y=583, max_width=370, fill=(0, 0, 0), max_lines=1)
+    else:
+        draw.rounded_rectangle([60, 565, 480, 625], radius=30, fill=accent_color, outline=(255, 255, 255, 200), width=2)
+        cta_text_fill = (10, 20, 30) if not is_white_canvas else (255, 255, 255)
+        draw_wrapped_text(draw, cta_display, font=f_cta, x=95, y=583, max_width=370, fill=cta_text_fill, max_lines=1)
 
     # 5. FOOTER SUBTLE FROSTED PROMPT METADATA BAR
     if prompt_clean:
-        draw.rounded_rectangle([60, 680, 1140, 750], radius=14, fill=(15, 23, 42, 180) if not is_white_canvas else (240, 244, 248, 220), outline=card_border, width=1)
-        draw.text((80, 692), "🤖 GEMINI OMNI HIGH-ABCD CREATIVE ENGINE:", font=get_safe_font(12), fill=accent_color)
+        if is_brutalist:
+            draw.rectangle([64, 684, 1144, 754], fill=(0, 0, 0))
+            draw.rectangle([60, 680, 1140, 750], fill=(255, 255, 255), outline=(0, 0, 0), width=2)
+        else:
+            draw.rounded_rectangle([60, 680, 1140, 750], radius=14, fill=(15, 23, 42, 180) if not is_white_canvas else (240, 244, 248, 220), outline=card_border, width=1)
+        draw.text((80, 692), "🤖 GEMINI OMNI HYPERPERSONALIZATION ENGINE:", font=get_safe_font(12), fill=(0, 0, 0) if is_brutalist else accent_color)
         draw_wrapped_text(draw, f"\"{prompt_clean}\"", font=get_safe_font(15), x=80, y=714, max_width=1000, fill=text_main, max_lines=1)
 
     # Save to disk

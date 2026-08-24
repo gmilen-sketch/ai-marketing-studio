@@ -1540,6 +1540,9 @@
                 <button class="topbar-btn" onclick="openCanvasActionPrompt('audio')" title="Synthesize Multilingual Audio Narrations">
                     🎙️ Audio
                 </button>
+                <button class="topbar-btn" onclick="openHyperpersonalizationModal()" title="Hyperpersonalization Generational Personas & Vibe Engine" style="border-color:rgba(168,85,247,0.5); color:#c084fc;">
+                    👥 Hyperpersonalize
+                </button>
 
                 <div class="topbar-divider"></div>
 
@@ -1864,6 +1867,116 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hyperpersonalization Generational Persona Studio Modal -->
+        <div id="hyperpersonalization-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(14px); z-index:99999; align-items:center; justify-content:center;">
+            <div class="card" style="width:960px; max-width:95%; max-height:90vh; display:flex; flex-direction:column; border:1.5px solid #c084fc; box-shadow:0 0 60px rgba(168,85,247,0.35); padding:0; overflow:hidden;">
+                <!-- Header -->
+                <div class="card-header" style="padding:16px 20px; border-bottom:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.95); flex-shrink:0;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="logo-badge" style="width:34px; height:34px; font-size:1.1rem; border-radius:10px; background:linear-gradient(135deg,#c084fc,#8b5cf6);">👥</div>
+                        <div>
+                            <div class="card-title" style="font-size:1.1rem; color:#fff; display:flex; align-items:center; gap:8px;">
+                                <span>Multi-Generational Hyperpersonalization Studio</span>
+                                <span class="badge" style="background:rgba(168,85,247,0.2); color:#c084fc; border:1px solid rgba(168,85,247,0.4); font-size:0.68rem;">5 Persona Engines</span>
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-sub);">Tailor creative copy, visual aesthetics & psychology triggers for Gen Z, Creators, Neo-Brutalists & SaaS Leaders.</div>
+                        </div>
+                    </div>
+                    <button class="btn-secondary" style="padding:4px 10px; font-size:0.9rem;" onclick="closeHyperpersonalizationModal()">✕</button>
+                </div>
+
+                <!-- Persona Grid Body -->
+                <div style="padding:18px 20px; display:flex; flex-direction:column; gap:14px; overflow-y:auto; max-height:calc(90vh - 80px);">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
+                        <!-- 1. Gen Z Vibe Coder -->
+                        <div style="background:rgba(10,16,30,0.9); border:1.5px solid rgba(56,189,248,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:#38bdf8;">🚀 GEN Z VIBE CODER</span>
+                                    <span style="font-size:0.62rem; background:rgba(56,189,248,0.2); color:#38bdf8; padding:2px 6px; border-radius:4px; font-weight:700;">18–26 Indie Dev</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Ship AI MVPs at 3AM without crashes"</div>
+                                <div style="font-size:0.72rem; color:#94a3b8; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Cyberpunk Glass Terminal (Neon Cyan & Emerald)<br>
+                                    • <b>Tone</b>: Technical, High-Velocity, Anti-Lag, Slang ('No Cap', 'Zero Cold Starts')<br>
+                                    • <b>Hook Proof</b>: 190ms TTFB on Google Cloud Infrastructure
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,#0284c7,#0369a1); border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('genz_vibecoder')">⚡ Generate Vibe Coder Campaign</button>
+                        </div>
+
+                        <!-- 2. Gen Z TikTok Creator -->
+                        <div style="background:rgba(15,10,30,0.9); border:1.5px solid rgba(163,230,53,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:#a3e635;">🔥 TIKTOK DROP CREATOR</span>
+                                    <span style="font-size:0.62rem; background:rgba(163,230,53,0.2); color:#a3e635; padding:2px 6px; border-radius:4px; font-weight:700;">18–27 Creator</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Zero Checkout Lag on Viral Drops"</div>
+                                <div style="font-size:0.72rem; color:#d8b4fe; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: TikTok Bento Grid (Acid Lime & Electric Violet)<br>
+                                    • <b>Tone</b>: High-Energy, Flash Drop Armor, 0s Checkout Lag<br>
+                                    • <b>Hook Proof</b>: 10M+ Viral traffic handling with 3X SuperCacher
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,#84cc16,#65a30d); color:#000; font-weight:800; border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('genz_creator')">🔥 Generate Creator Campaign</button>
+                        </div>
+
+                        <!-- 3. Neo-Brutalist Pop Art -->
+                        <div style="background:#fef08a; border:2px solid #000; border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:6px 6px 0 #000;">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:900; color:#000;">🎨 NEO-BRUTALIST / ALPHA</span>
+                                    <span style="font-size:0.62rem; background:#000; color:#fff; padding:2px 6px; border-radius:4px; font-weight:700;">16–25 Pop</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:900; color:#000; margin-bottom:4px;">"Never Crash at 2AM. Built Different."</div>
+                                <div style="font-size:0.72rem; color:#1e293b; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Bold Hard Black Shadows, Pop Stickers & Heavy Borders<br>
+                                    • <b>Tone</b>: Defiant, Quirky, High-Contrast Impact<br>
+                                    • <b>Hook Proof</b>: 0 500 errors guaranteed & 83% Promo Blitz
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:#4ade80; color:#000; font-weight:900; border:2px solid #000; padding:8px; box-shadow:3px 3px 0 #000;" onclick="applyHyperpersonalizedPersonaFromModal('neo_brutalist')">⚡ Generate Brutalist Campaign</button>
+                        </div>
+
+                        <!-- 4. Millennial SaaS Growth -->
+                        <div style="background:rgba(15,23,42,0.9); border:1.5px solid rgba(150,203,76,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:var(--sg-green);">💼 MILLENNIAL SAAS LEADER</span>
+                                    <span style="font-size:0.62rem; background:rgba(150,203,76,0.2); color:var(--sg-green); padding:2px 6px; border-radius:4px; font-weight:700;">28–42 Founder</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Boost Checkout Conversion by 24%"</div>
+                                <div style="font-size:0.72rem; color:#cbd5e1; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Modern Obsidian SaaS Glass & Core Web Vitals<br>
+                                    • <b>Tone</b>: Data-Driven, CAC/LTV Velocity, Conversion Proof<br>
+                                    • <b>Hook Proof</b>: 3X NVMe Speed Boost & 4.9 Trustpilot Rating
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,var(--sg-green),var(--sg-teal)); border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('millennial_growth')">📈 Generate SaaS Campaign</button>
+                        </div>
+
+                        <!-- 5. Enterprise Executive -->
+                        <div style="background:rgba(15,23,42,0.9); border:1.5px solid rgba(203,213,225,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:#e2e8f0;">🛡️ ENTERPRISE VP / CTO</span>
+                                    <span style="font-size:0.62rem; background:rgba(255,255,255,0.15); color:#fff; padding:2px 6px; border-radius:4px; font-weight:700;">40+ Enterprise</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Enterprise Google Cloud Architecture"</div>
+                                <div style="font-size:0.72rem; color:#94a3b8; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Clean Editorial White & Security Trust Seals<br>
+                                    • <b>Tone</b>: Compliance, 99.999% SLA, SOC2, High Availability<br>
+                                    • <b>Hook Proof</b>: Global Edge Infrastructure & 24/7 VIP Engineering
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,#475569,#334155); border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('enterprise_executive')">🛡️ Generate Enterprise Campaign</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2215,6 +2328,21 @@
 
                                 <!-- Tab 1: Strategic Brief Content -->
                                 <div id="launcher-tab-brief-${node.id}" style="display:${activeTab === 'brief' ? 'flex' : 'none'}; flex-direction:column; gap:6px;">
+                                    <!-- Hyperpersonalization Generational Persona Selector -->
+                                    <div style="background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.3); border-radius:6px; padding:6px;">
+                                        <label style="font-size:0.68rem; font-weight:800; color:#c084fc; display:flex; justify-content:space-between; margin-bottom:4px;">
+                                            <span>👥 Hyperpersonalization Persona Engine:</span>
+                                            <span style="font-size:0.6rem; color:var(--sg-teal);">Multi-Gen Vibe</span>
+                                        </label>
+                                        <div style="display:flex; gap:3px; flex-wrap:wrap;">
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="selectGenerationalPersona('${node.id}', 'genz_vibecoder')" title="Cyberpunk IDE Terminal (18-26 Devs)">🚀 Gen Z Vibe Coder</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#a3e635; border-color:rgba(163,230,53,0.4);" onclick="selectGenerationalPersona('${node.id}', 'genz_creator')" title="TikTok Bento & Flash Drops">🔥 TikTok Creator</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#facc15; border-color:rgba(250,204,21,0.4);" onclick="selectGenerationalPersona('${node.id}', 'neo_brutalist')" title="Pop Stickers & Hard Black Shadows">🎨 Neo-Brutalist</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:var(--sg-green); border-color:rgba(150,203,76,0.4);" onclick="selectGenerationalPersona('${node.id}', 'millennial_growth')" title="SaaS Growth & Metrics">💼 SaaS Leader</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#cbd5e1; border-color:rgba(203,213,225,0.4);" onclick="selectGenerationalPersona('${node.id}', 'enterprise_executive')" title="Enterprise SOC2 & Google Cloud">🛡️ Enterprise</button>
+                                        </div>
+                                    </div>
+
                                     <div>
                                         <label style="font-size:0.72rem; font-weight:700; color:var(--sg-green);">Campaign Objective / Goal:</label>
                                         <input type="text" id="launch-goal-${node.id}" value="${selGoal}" oninput="handleLauncherBriefChange('${node.id}')" style="background:rgba(3,7,18,0.8); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:6px; padding:5px 8px; font-size:0.78rem; width:100%; box-sizing:border-box;" placeholder="e.g. Win 20% EMEA market share with 3X NVMe speed">
@@ -2653,15 +2781,16 @@
                                     ` : ''}
                                 </div>
                                 
-                                <!-- Brand Color Guardrail & Compliance Gate -->
+                                <!-- Brand Color Guardrail & Multi-Generational Vibe Suite -->
                                 <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.7); padding:4px 8px; border-radius:6px; border:1px solid rgba(150,203,76,0.25);">
-                                    <span style="font-size:0.68rem; font-weight:700; color:var(--sg-green);" title="SiteGround Official Palette Guardrail Active">🛡️ 96% Brand Gate [✅ PASS]</span>
-                                    <div style="display:flex; gap:3px;">
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem; color:#ec4899; border-color:rgba(236,72,153,0.4);" onclick="toggleGazeHeatmap('${node.id}')">👁️ Gaze</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'SiteGround Signature Green')">🌿 Green</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Deep Cobalt Navy')">🌌 Navy</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Emerald Speed Glow')">⚡ Emerald</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Clean Editorial White')">☀️ White</button>
+                                    <span style="font-size:0.68rem; font-weight:700; color:var(--sg-green);" title="SiteGround Official Palette Guardrail Active">🛡️ 96% Brand Gate</span>
+                                    <div style="display:flex; gap:3px; flex-wrap:wrap; justify-content:flex-end;">
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#ec4899; border-color:rgba(236,72,153,0.4);" onclick="toggleGazeHeatmap('${node.id}')">👁️ Gaze</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_vibecoder')">🚀 VibeCoder</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#a3e635; border-color:rgba(163,230,53,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_creator')">🔥 TikTok</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#facc15; border-color:rgba(250,204,21,0.4);" onclick="quickReskinPalette('${node.id}', 'neo_brutalist')">🎨 Brutalist</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem;" onclick="quickReskinPalette('${node.id}', 'Clean Editorial White')">☀️ White</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem;" onclick="quickReskinPalette('${node.id}', 'Deep Cobalt Navy')">🌌 Navy</button>
                                     </div>
                                 </div>
 
@@ -3926,14 +4055,27 @@
             const node = canvasNodes.find(n => n.id === nodeId);
             if (!node) return;
 
-            const newPrompt = `${node.data.prompt || 'SiteGround 3X Speed Boost UI'}. Make background ${paletteName.toLowerCase()}`;
+            let newPrompt = "";
+            let assetType = "speed";
+            if (paletteName === 'genz_vibecoder' || paletteName.toLowerCase().includes('vibecoder')) {
+                assetType = "genz_vibecoder";
+                newPrompt = `Official SiteGround Gen Z Vibe Coder: Ship AI MVPs at 3AM without crashes. 190ms TTFB on Google Cloud. Zero cold starts, no cap. ${node.data.prompt || ''}`;
+            } else if (paletteName === 'genz_creator' || paletteName.toLowerCase().includes('tiktok') || paletteName.toLowerCase().includes('creator')) {
+                assetType = "genz_creator";
+                newPrompt = `Official SiteGround TikTok Viral Drop Engine: Zero checkout lag during 10M+ viral traffic drops. 3X SuperCacher speed. ${node.data.prompt || ''}`;
+            } else if (paletteName === 'neo_brutalist' || paletteName.toLowerCase().includes('brutalist')) {
+                assetType = "neo_brutalist";
+                newPrompt = `Official SiteGround Neo Brutalism: Built different with 0 500 errors and 99.99% uptime. 83% promo blitz discount. ${node.data.prompt || ''}`;
+            } else {
+                newPrompt = `${node.data.prompt || 'SiteGround 3X Speed Boost UI'}. Make background ${paletteName.toLowerCase()}`;
+            }
             const activeProj = document.getElementById('project-select')?.value || 'proj_wp_speed';
 
             try {
                 const res = await fetch('/api/studio/images/regenerate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ asset_id: nodeId, asset_type: 'speed', prompt_text: newPrompt, old_url: node.data.file_path, project_id: activeProj })
+                    body: JSON.stringify({ asset_id: nodeId, asset_type: assetType, prompt_text: newPrompt, old_url: node.data.file_path, project_id: activeProj })
                 });
                 const data = await res.json();
                 if (data.status === 'success' && data.image_url) {
@@ -6418,6 +6560,116 @@
         function closeRoiEconomicsModal() {
             const modal = document.getElementById('roi-economics-modal');
             if (modal) modal.style.display = 'none';
+        }
+
+        function openHyperpersonalizationModal() {
+            const modal = document.getElementById('hyperpersonalization-modal');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function closeHyperpersonalizationModal() {
+            const modal = document.getElementById('hyperpersonalization-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function selectGenerationalPersona(nodeId, personaId) {
+            const node = canvasNodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            const personaConfigs = {
+                genz_vibecoder: {
+                    goal: "Ship AI MVPs at 3AM with 190ms TTFB & zero cold starts",
+                    audience: "Gen Z Indie Hackers & Vibe Coders ($1,850 LTV)",
+                    feature: "Ultra-Fast Google Cloud Infrastructure"
+                },
+                genz_creator: {
+                    goal: "Zero checkout lag during 10M+ viral TikTok drops",
+                    audience: "TikTok Shop & Creator-Preneurs ($2,890 LTV)",
+                    feature: "3X SuperCacher Speed Boost"
+                },
+                neo_brutalist: {
+                    goal: "Built different with 0 500 errors and 99.99% uptime",
+                    audience: "Next-Gen Creative Agencies & Pop Brands ($1,450 LTV)",
+                    feature: "80% Off Managed WordPress Offer"
+                },
+                millennial_growth: {
+                    goal: "Boost checkout conversion by 24% with 3X NVMe speed",
+                    audience: "WooCommerce Merchants ($2,890 LTV)",
+                    feature: "3X SuperCacher Speed Boost"
+                },
+                enterprise_executive: {
+                    goal: "Enterprise Google Cloud security with 99.999% SLA",
+                    audience: "Enterprise Infrastructure Leads ($5,400 LTV)",
+                    feature: "Ultra-Fast Google Cloud Infrastructure"
+                }
+            };
+
+            const cfg = personaConfigs[personaId] || personaConfigs.genz_vibecoder;
+            node.data.goal = cfg.goal;
+            node.data.audience = cfg.audience;
+            node.data.feature = cfg.feature;
+            node.data.persona = personaId;
+
+            const goalInput = document.getElementById(`launch-goal-${nodeId}`);
+            if (goalInput) goalInput.value = cfg.goal;
+
+            renderCanvasNodes();
+            appendBotChatMessage(`
+                <div style="font-weight:700; color:#c084fc; font-size:0.78rem;">👥 Hyperpersonalization Persona Selected: ${escapeHtml(personaId)}</div>
+                <p style="margin:4px 0 0 0; font-size:0.8rem;">Strategic Brief & BigQuery Telemetry updated with <b>${escapeHtml(cfg.goal)}</b>.</p>
+            `);
+        }
+
+        async function applyHyperpersonalizedPersonaFromModal(personaId) {
+            closeHyperpersonalizationModal();
+            const activeProj = document.getElementById('project-select')?.value || 'proj_wp_speed';
+
+            try {
+                appendBotChatMessage(`
+                    <div style="font-weight:700; color:#c084fc; font-size:0.78rem;">👥 Synthesizing Hyperpersonalized Campaign (${escapeHtml(personaId)})...</div>
+                    <p style="margin:4px 0 0 0; font-size:0.8rem;">Generating tailored copy and custom generational visual assets.</p>
+                `);
+
+                const res = await fetch('/api/studio/hyperpersonalize/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        persona_id: personaId,
+                        project_id: activeProj
+                    })
+                });
+                const data = await res.json();
+                if (data.status === 'success' && data.image_url) {
+                    const newId = `img_hyper_${Date.now()}`;
+                    canvasNodes.push({
+                        id: newId,
+                        type: 'image',
+                        x: 820 + (Math.random() * 60),
+                        y: 120 + (Math.random() * 60),
+                        parentIds: [],
+                        data: {
+                            file_path: data.image_url,
+                            prompt: data.prompt_used,
+                            versions: [{ ver: `v1 (${personaId})`, url: data.image_url, prompt: data.prompt_used }],
+                            currentVersionIdx: 0
+                        }
+                    });
+                    renderCanvasNodes();
+
+                    appendBotChatMessage(`
+                        <div style="font-weight:700; color:var(--sg-green); font-size:0.78rem;">✨ Hyperpersonalized Asset Spawned on Canvas</div>
+                        <p style="margin:4px 0 0 0; font-size:0.8rem;">Persona: <b>${escapeHtml(personaId)}</b></p>
+                        <div class="chat-preview-box">
+                            <img src="${data.image_url}?t=${Date.now()}">
+                            <div>
+                                <button class="chat-preview-btn" onclick="focusNode('${newId}')">🔍 Focus Card</button>
+                            </div>
+                        </div>
+                    `);
+                }
+            } catch(e) {
+                console.error(e);
+            }
         }
 
         let dynamicRagDebounceTimer = null;
