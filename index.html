@@ -1508,66 +1508,77 @@
                 </div>
             </div>
 
-            <!-- 2. CENTER GROUP: Cohesive Creative Canvas Tool Dock -->
+            <!-- 2. CENTER GROUP: Studio Pipeline & Specialized Flagship Suites -->
             <div class="topbar-dock-pill">
-                <!-- Asset Management -->
-                <button class="topbar-btn" onclick="openAssetsLibraryModal()" title="Open Centralized Assets Library & Media Storage">
-                    📚 Library
-                </button>
-                <button class="topbar-btn" onclick="document.getElementById('global-asset-file-input').click()" title="Upload Image, Video (MP4) or Audio (MP3)">
-                    📤 Upload
-                </button>
-                <input type="file" id="global-asset-file-input" multiple accept="image/*,video/*,audio/*" style="display:none;" onchange="handleGlobalAssetUpload(this.files)">
-
-                <div class="topbar-divider"></div>
-
-                <!-- Node Spawners in Natural Pipeline Order: Launcher -> Narrative -> Image -> Variations -> 8s Video -> Audio -> Combiner -->
-                <button class="topbar-btn topbar-btn-primary" onclick="spawnNewLauncherNode()" title="Spawn Campaign Project Board Launcher Node">
+                <!-- Core Pipeline Spawners -->
+                <button class="topbar-btn topbar-btn-primary" onclick="spawnNewLauncherNode()" title="Spawn Strategic Launcher Node">
                     🚀 + Launcher
                 </button>
                 <button class="topbar-btn" onclick="openCanvasActionPrompt('narratives')" title="Generate High-CTR Narrative Variants">
                     💡 Narrative
                 </button>
-                <button class="topbar-btn" onclick="openCanvasActionPrompt('images')" title="Generate Fluid Glassmorphic Image Assets">
+                <button class="topbar-btn" onclick="openCanvasActionPrompt('images')" title="Generate Visual Asset">
                     🖼️ Image
-                </button>
-                <button class="topbar-btn" onclick="openCanvasActionPrompt('variations')" title="Spawn Unified 50+ Creative Expansion Matrix Card">
-                    ⚡ 50+ Variations
                 </button>
                 <button class="topbar-btn" onclick="openCanvasActionPrompt('clip')" title="Produce 8s Motion Video Clip">
                     🎬 8s Video
                 </button>
-                <button class="topbar-btn" onclick="openCanvasActionPrompt('audio')" title="Synthesize Multilingual Audio Narrations">
-                    🎙️ Audio
-                </button>
-                <button class="topbar-btn" onclick="openHyperpersonalizationModal()" title="Hyperpersonalization Generational Personas & Vibe Engine" style="border-color:rgba(168,85,247,0.5); color:#c084fc;">
-                    👥 Hyperpersonalize
+                <button class="topbar-btn topbar-btn-accent" onclick="openCanvasActionPrompt('stitch')" title="Master Video Stitcher">
+                    ⚡ Combiner
                 </button>
 
                 <div class="topbar-divider"></div>
 
-                <button class="topbar-btn topbar-btn-accent" onclick="openCanvasActionPrompt('stitch')" title="Master Video Combiner & Stitcher">
-                    ⚡ Combiner
+                <!-- Flagship Studio Suites -->
+                <button class="topbar-btn" onclick="openHyperpersonalizationModal()" title="Hyperpersonalization Generational Personas & Vibe Engine" style="border-color:rgba(168,85,247,0.4); color:#c084fc; background:rgba(168,85,247,0.1);">
+                    👥 Hyperpersonalize
+                </button>
+                <button class="topbar-btn" onclick="openAssetsLibraryModal()" title="Open Centralized Assets Library & Media Storage">
+                    📚 Assets
+                </button>
+                <button class="topbar-btn" onclick="openRoiEconomicsModal()" style="border-color:rgba(16,185,129,0.3); color:var(--sg-green);" title="View Vertex AI Real-Time Cloud Consumption & Unit ROI">
+                    💰 ROI ($0.18)
                 </button>
             </div>
 
-            <!-- 3. RIGHT GROUP: Canvas Viewport & Copilot Controls -->
+            <!-- 3. RIGHT GROUP: Primary Export, Smart Status, & Viewport Controls -->
             <div class="topbar-group">
-                <button class="topbar-btn" id="btn-toggle-minimap" onclick="toggleCanvasMinimap()" title="Toggle Canvas Radar / Mini-Map">
-                    🗺️ Radar
-                </button>
-                <button class="topbar-btn" onclick="resetCanvasView()" title="Fit View to 100%">
-                    🔍 Reset
-                </button>
-                
-                <div class="topbar-divider"></div>
-
-                <button class="topbar-btn" onclick="openRoiEconomicsModal()" style="border-color:rgba(16,185,129,0.4); color:var(--sg-green);" title="View Vertex AI Real-Time Cloud Consumption & ROI Breakdown">
-                    💰 Run Cost: $0.18
+                <!-- Primary Action Button -->
+                <button class="btn-primary" onclick="openCanvasActionPrompt('variations')" style="height:32px; padding:0 14px; font-size:0.75rem; font-weight:800; background:linear-gradient(135deg,#10b981,#059669); border:none; box-shadow:0 0 15px rgba(16,185,129,0.4);" title="Export 50 Multi-Format Assets">
+                    📦 Export 50x Assets
                 </button>
 
-                <div class="pill" style="height:32px; padding:0 10px; font-size:0.72rem; box-sizing:border-box; display:inline-flex; align-items:center; gap:6px; background:rgba(3,7,18,0.7); border:1px solid rgba(255,255,255,0.1);">
-                    <div class="dot" style="background:var(--sg-green); box-shadow:0 0 8px var(--sg-green);"></div> Gemini 3.7 Flash & Veo 3.1
+                <!-- Canvas Navigation Dock -->
+                <div style="display:flex; gap:2px; background:rgba(3,7,18,0.7); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:2px;">
+                    <button class="topbar-btn" style="height:26px; padding:0 6px;" onclick="zoomCanvas(-0.1)" title="Zoom Out">-</button>
+                    <button class="topbar-btn" style="height:26px; padding:0 6px; font-size:0.68rem;" onclick="resetCanvasView()" title="Fit 100%">100%</button>
+                    <button class="topbar-btn" style="height:26px; padding:0 6px;" onclick="zoomCanvas(0.1)" title="Zoom In">+</button>
+                    <button class="topbar-btn" id="btn-toggle-minimap" style="height:26px; padding:0 6px;" onclick="toggleCanvasMinimap()" title="Toggle Canvas Radar">🗺️</button>
+                </div>
+
+                <!-- Single Smart Telemetry Badge -->
+                <div class="pill" style="height:32px; padding:0 10px; font-size:0.72rem; display:inline-flex; align-items:center; gap:6px; background:rgba(3,7,18,0.8); border:1px solid rgba(150,203,76,0.3); color:#fff;" title="Vertex AI Multi-Model Stack: Gemini 2.5 Flash, Imagen 3, Veo 3.1 & BigQuery RAG Connected">
+                    <div class="dot" style="background:var(--sg-green); box-shadow:0 0 8px var(--sg-green);"></div>
+                    <span style="font-weight:700; color:var(--sg-green);">Vertex AI Live</span>
+                </div>
+
+                <!-- Safety Dropdown for Reset / Extra Tools -->
+                <div style="position:relative; display:inline-block;">
+                    <button class="topbar-btn" onclick="toggleSafetyDropdown(event)" style="height:32px; padding:0 8px; font-size:0.8rem;" title="More Options">
+                        •••
+                    </button>
+                    <div id="safety-more-dropdown" style="display:none; position:absolute; right:0; top:36px; background:#0f172a; border:1px solid rgba(255,255,255,0.15); border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.7); width:180px; z-index:9999; padding:4px 0;">
+                        <button style="width:100%; padding:8px 12px; background:none; border:none; color:#f1f5f9; font-size:0.75rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px;" onclick="autoLayoutDAG()">
+                            📐 Auto-Layout Graph
+                        </button>
+                        <button style="width:100%; padding:8px 12px; background:none; border:none; color:#f1f5f9; font-size:0.75rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px;" onclick="document.getElementById('global-asset-file-input').click()">
+                            📤 Upload Media
+                        </button>
+                        <div style="height:1px; background:rgba(255,255,255,0.1); margin:4px 0;"></div>
+                        <button style="width:100%; padding:8px 12px; background:none; border:none; color:#ef4444; font-size:0.75rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px;" onclick="cleanCanvasNodes()">
+                            🧹 Reset / Clean Canvas
+                        </button>
+                    </div>
                 </div>
                 
                 <button class="topbar-btn" id="btn-toggle-sidebar" onclick="toggleCopilotSidebar()" title="Toggle Studio Assistant Sidebar" style="background:rgba(56,189,248,0.12); border-color:rgba(56,189,248,0.3); color:#38bdf8;">
@@ -2781,35 +2792,56 @@
                                     ` : ''}
                                 </div>
                                 
-                                <!-- Brand Color Guardrail & Multi-Generational Vibe Suite -->
-                                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.7); padding:4px 8px; border-radius:6px; border:1px solid rgba(150,203,76,0.25);">
-                                    <span style="font-size:0.68rem; font-weight:700; color:var(--sg-green);" title="SiteGround Official Palette Guardrail Active">🛡️ 96% Brand Gate</span>
-                                    <div style="display:flex; gap:3px; flex-wrap:wrap; justify-content:flex-end;">
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#ec4899; border-color:rgba(236,72,153,0.4);" onclick="toggleGazeHeatmap('${node.id}')">👁️ Gaze</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_vibecoder')">🚀 VibeCoder</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#a3e635; border-color:rgba(163,230,53,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_creator')">🔥 TikTok</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem; color:#facc15; border-color:rgba(250,204,21,0.4);" onclick="quickReskinPalette('${node.id}', 'neo_brutalist')">🎨 Brutalist</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem;" onclick="quickReskinPalette('${node.id}', 'Clean Editorial White')">☀️ White</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.6rem;" onclick="quickReskinPalette('${node.id}', 'Deep Cobalt Navy')">🌌 Navy</button>
+                                <!-- 2-TIER SEGMENTED ACTION STRIP -->
+                                <!-- Tier 1: Generational Vibe Switcher -->
+                                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.85); padding:4px 6px; border-radius:6px; border:1px solid rgba(150,203,76,0.3); margin-top:4px;">
+                                    <span style="font-size:0.65rem; font-weight:800; color:var(--sg-green);">✨ VIBE:</span>
+                                    <div style="display:flex; gap:3px;">
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_vibecoder')" title="Gen Z Vibe Coder (Cyberpunk Terminal)">🚀 VibeCoder</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#a3e635; border-color:rgba(163,230,53,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_creator')" title="Gen Z TikTok Creator (Bento Grid)">🔥 TikTok</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#facc15; border-color:rgba(250,204,21,0.4);" onclick="quickReskinPalette('${node.id}', 'neo_brutalist')" title="Neo-Brutalist Pop Art">🎨 Brutalist</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Clean Editorial White')" title="Enterprise Clean Editorial White">☀️ White</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Deep Cobalt Navy')" title="Obsidian Speed Navy">🌌 Navy</button>
                                     </div>
                                 </div>
 
-                                <label style="font-size:0.7rem; margin-top:2px; font-weight:700; color:var(--sg-green);">Gemini Omni Prompt:</label>
-                                <textarea id="prompt-${node.id}" style="width:100%; height:45px; min-height:45px; background:rgba(3,7,18,0.8); border:1px solid rgba(255,255,255,0.15); border-radius:6px; color:#fff; font-size:0.75rem; padding:6px; flex-shrink:0;">${node.data.prompt || 'Get 80% off ultra-fast Managed WordPress hosting with SuperCacher today! Use siteground branding colours, ensure no text is outside of the boxes'}</textarea>
-                                
-                                <div style="display:flex; gap:3px; flex-shrink:0;">
-                                    <button class="btn-secondary" id="btn-regen-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px;" onclick="regeneratePictureNode('${node.id}')" title="Regenerate from Prompt">⚡ Regen</button>
-                                    <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:#8b5cf6; color:#c4b5fd;" onclick="triggerCardUpscale('${node.id}')" title="2X 4K Upscale">🔍 2X Up</button>
-                                    <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:#38bdf8; color:#38bdf8;" onclick="spawnMatrixForImageNode('${node.id}')" title="50+ Variations Matrix">⚡ 50+ Matrix</button>
-                                    <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:#ec4899; color:#f472b6;" onclick="openInpaintModal('${node.id}')" title="Selective Inpaint">🖌️ Inpaint</button>
-                                    <button class="btn-secondary" id="btn-ratio-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:var(--sg-teal); color:#38bdf8;" onclick="toggleMultiRatioDrawer('${node.id}')" title="5 Aspect Ratios">📐 5 Ratios</button>
+                                <!-- Tier 2: Quality Tools & Multichannel Aspect Ratio Forks -->
+                                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.7); padding:4px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); margin-top:3px;">
+                                    <div style="display:flex; gap:3px;">
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#ec4899; border-color:rgba(236,72,153,0.4);" onclick="toggleGazeHeatmap('${node.id}')" title="Toggle 3s Gaze Fixation Heatmap">👁️ Gaze</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#f472b6; border-color:rgba(244,114,182,0.4);" onclick="openInpaintModal('${node.id}')" title="Selective Inpaint Area">🖌️ Inpaint</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#c4b5fd; border-color:rgba(196,181,253,0.4);" onclick="triggerCardUpscale('${node.id}')" title="2X 4K Upscale">🔍 Up</button>
+                                    </div>
+                                    <div style="display:flex; gap:2px; align-items:center;">
+                                        <span style="font-size:0.6rem; color:var(--text-muted); font-weight:700; margin-right:2px;">FORK:</span>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem;" onclick="forkAspectRatioCard('${node.id}', '1:1')" title="Fork Square (1:1)">1:1</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem; color:#c084fc; border-color:rgba(192,132,252,0.4);" onclick="forkAspectRatioCard('${node.id}', '9:16')" title="Fork Vertical Story (9:16)">9:16</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem; color:var(--sg-green); border-color:rgba(150,203,76,0.4);" onclick="forkAspectRatioCard('${node.id}', '16:9')" title="Fork Landscape Hero (16:9)">16:9</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="forkAspectRatioCard('${node.id}', '4:5')" title="Fork Feed (4:5)">4:5</button>
+                                    </div>
                                 </div>
+
+                                <!-- COMPACT COLLAPSIBLE PROMPT ACCORDION -->
+                                <details style="background:rgba(3,7,18,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:4px 6px; margin-top:3px;">
+                                    <summary style="cursor:pointer; font-size:0.68rem; font-weight:700; color:var(--sg-green); display:flex; justify-content:space-between; align-items:center; outline:none; user-select:none;">
+                                        <span>⚡ Gemini Prompt & Parameters</span>
+                                        <span style="font-size:0.6rem; color:var(--text-sub);">Click to edit</span>
+                                    </summary>
+                                    <div style="margin-top:6px; display:flex; flex-direction:column; gap:4px;">
+                                        <textarea id="prompt-${node.id}" style="width:100%; height:45px; background:rgba(3,7,18,0.9); border:1px solid rgba(255,255,255,0.15); border-radius:4px; color:#fff; font-size:0.72rem; padding:4px;">${node.data.prompt || 'Official SiteGround WordPress hosting banner...'}</textarea>
+                                        <div style="display:flex; gap:4px;">
+                                            <button class="btn-secondary" id="btn-regen-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px;" onclick="regeneratePictureNode('${node.id}')">⚡ Regen Image</button>
+                                            <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="spawnMatrixForImageNode('${node.id}')">⚡ 50+ Matrix</button>
+                                            <button class="btn-secondary" id="btn-ratio-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:var(--sg-teal); color:#38bdf8;" onclick="toggleMultiRatioDrawer('${node.id}')">📐 5 Ratios</button>
+                                        </div>
+                                    </div>
+                                </details>
 
                                 <!-- Collapsible Drawers -->
                                 ${drawerHtml}
                                 ${varDrawerHtml}
 
-                                <button class="btn-primary" id="btn-vid-${node.id}" style="width:100%; margin-top:4px; font-size:0.75rem; background:linear-gradient(135deg, #10b981, #059669); flex-shrink:0;" onclick="generateVideoFromImageNode('${node.id}')">
+                                <button class="btn-primary" id="btn-vid-${node.id}" style="width:100%; margin-top:4px; font-size:0.72rem; padding:5px 0; background:linear-gradient(135deg, #10b981, #059669); flex-shrink:0;" onclick="generateVideoFromImageNode('${node.id}')">
                                     🎬 Generate 8s Motion Video (Veo 3.1)
                                 </button>
                             </div>
@@ -4048,6 +4080,40 @@
             appendBotChatMessage(`
                 <div style="font-weight:700; color:var(--sg-green); font-size:0.78rem;">🌿 Spawned 5 Multi-Ratio Cards on Workbench</div>
                 <p style="margin:4px 0 0 0; font-size:0.8rem;">Linked child aspect ratio cards are now available on your visual canvas.</p>
+            `);
+        }
+
+        async function forkAspectRatioCard(nodeId, ratio) {
+            const node = canvasNodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            const childId = `ratio_${ratio.replace(':', '_')}_${Date.now()}`;
+            const childX = node.x + 440;
+            const childY = node.y + (Math.random() * 80 - 40);
+
+            canvasNodes.push({
+                id: childId,
+                type: 'image',
+                x: childX,
+                y: childY,
+                parentIds: [nodeId],
+                data: {
+                    file_path: node.data.file_path,
+                    prompt: `[Aspect Ratio ${ratio}] ${node.data.prompt || 'SiteGround High Performance Cloud'}`,
+                    versions: [{ ver: `v1 (${ratio})`, url: node.data.file_path, prompt: `Forked to ${ratio}` }],
+                    currentVersionIdx: 0
+                }
+            });
+            renderCanvasNodes();
+            appendBotChatMessage(`
+                <div style="font-weight:700; color:#38bdf8; font-size:0.78rem;">📐 Forked Aspect Ratio: ${escapeHtml(ratio)}</div>
+                <p style="margin:4px 0 0 0; font-size:0.8rem;">Spawned child card configured for <b>${escapeHtml(ratio)}</b> format on canvas.</p>
+                <div class="chat-preview-box">
+                    <img src="${node.data.file_path}">
+                    <div>
+                        <button class="chat-preview-btn" onclick="focusNode('${childId}')">🔍 Focus Ratio Card</button>
+                    </div>
+                </div>
             `);
         }
 
@@ -6551,6 +6617,19 @@
             node.data.showGaze = !node.data.showGaze;
             renderCanvasNodes();
         }
+
+        function toggleSafetyDropdown(e) {
+            if (e) e.stopPropagation();
+            const dd = document.getElementById('safety-more-dropdown');
+            if (dd) dd.style.display = (dd.style.display === 'block') ? 'none' : 'block';
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('safety-more-dropdown');
+            if (dd && !e.target.closest('#safety-more-dropdown')) {
+                dd.style.display = 'none';
+            }
+        });
 
         function openRoiEconomicsModal() {
             const modal = document.getElementById('roi-economics-modal');
