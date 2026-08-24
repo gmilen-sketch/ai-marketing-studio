@@ -90,12 +90,66 @@ def draw_wrapped_text(draw, text, font, x, y, max_width, fill, max_lines=2, line
             lines[-1] = lines[-1] + "..."
 
     curr_y = y
-    line_height = (font.getbbox("Ay")[3] - font.getbbox("Ay")[1]) + line_spacing
+    font_h = font.size if hasattr(font, 'size') else (font.getbbox("Ay")[3] - font.getbbox("Ay")[1])
+    line_height = max(16, font_h) + line_spacing
     for line in lines:
         draw.text((x, curr_y), line, font=font, fill=fill)
         curr_y += line_height
 
     return curr_y
+
+
+def draw_fitted_pill(draw, text, font, x, y, fill, outline, text_fill, radius=16, pad_x=16, pad_y=8, is_brutalist=False, stroke_width=1):
+    """Measures text bounding box and draws a surrounding pill/badge with mathematically centered text."""
+    if not text:
+        return (x, y, x, y, 0, 0)
+    bbox = font.getbbox(str(text))
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    box_w = tw + (pad_x * 2)
+    box_h = th + (pad_y * 2)
+
+    if is_brutalist:
+        draw.rectangle([x + 4, y + 4, x + box_w + 4, y + box_h + 4], fill=(0, 0, 0))
+        draw.rectangle([x, y, x + box_w, y + box_h], fill=fill, outline=(0, 0, 0), width=stroke_width or 2)
+    else:
+        draw.rounded_rectangle([x, y, x + box_w, y + box_h], radius=radius, fill=fill, outline=outline, width=stroke_width)
+
+    # Precision centering: subtract glyph offset bbox[0] and bbox[1]
+    tx = x + pad_x - bbox[0]
+    ty = y + pad_y - bbox[1]
+    draw.text((tx, ty), str(text), font=font, fill=text_fill)
+    return (x, y, x + box_w, y + box_h, box_w, box_h)
+
+
+def draw_fitted_cta_button(draw, text, x0, y0, x1, y1, fill, outline, text_fill, radius=30, is_brutalist=False):
+    """Draws an interactive Call To Action button with guaranteed text adherence and dynamic font fitting."""
+    btn_w = x1 - x0
+    btn_h = y1 - y0
+
+    # Auto-scale font down if text is too long for the button
+    f_size = 18
+    font = get_safe_font(f_size)
+    bbox = font.getbbox(str(text))
+    tw = bbox[2] - bbox[0]
+    while tw > (btn_w - 44) and f_size > 11:
+        f_size -= 1
+        font = get_safe_font(f_size)
+        bbox = font.getbbox(str(text))
+        tw = bbox[2] - bbox[0]
+
+    th = bbox[3] - bbox[1]
+
+    if is_brutalist:
+        draw.rectangle([x0 + 4, y0 + 4, x1 + 4, y1 + 4], fill=(0, 0, 0))
+        draw.rectangle([x0, y0, x1, y1], fill=fill, outline=(0, 0, 0), width=3)
+    else:
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=fill, outline=outline, width=2)
+
+    # Mathematical Center
+    tx = x0 + (btn_w - tw) // 2 - bbox[0]
+    ty = y0 + (btn_h - th) // 2 - bbox[1]
+    draw.text((tx, ty), str(text), font=font, fill=text_fill)
 
 
 def get_gemini_campaign_copy(prompt_text: str) -> dict:
@@ -401,10 +455,20 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
     overlay_official_logo(img, x=60, y=42, logo_type=logo_style)
 
     # Top Partner Pill
-    pill_fill = (255, 255, 255, 255) if is_brutalist else ((15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220))
-    pill_outline = (0, 0, 0, 255) if is_brutalist else accent_color
-    draw.rounded_rectangle([w - 360, 40, w - 60, 84], radius=10 if is_brutalist else 22, fill=pill_fill, outline=pill_outline, width=3 if is_brutalist else 1)
-    draw.text((w - 340, 52), "☁️ GOOGLE CLOUD PARTNER", font=get_safe_font(15), fill=(0, 0, 0) if is_brutalist else accent_color)
+    pill_fill = (255, 255, 255) if is_brutalist else ((15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220))
+    pill_outline = (0, 0, 0) if is_brutalist else accent_color
+    part_text = "☁️ GOOGLE CLOUD PARTNER"
+    f_part = get_safe_font(14)
+    p_bbox = f_part.getbbox(part_text)
+    pw = (p_bbox[2] - p_bbox[0]) + 32
+    draw_fitted_pill(
+        draw, part_text, font=f_part,
+        x=w - 60 - pw, y=40,
+        fill=pill_fill, outline=pill_outline,
+        text_fill=(0, 0, 0) if is_brutalist else accent_color,
+        radius=10 if is_brutalist else 20, pad_x=16, pad_y=8,
+        is_brutalist=is_brutalist, stroke_width=3 if is_brutalist else 1
+    )
 
     # 3. HERO CENTERPIECE (GENERATIONAL SPECIALIZED GRAPHICS)
     if is_genz_code:
@@ -435,19 +499,27 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
             ("  return app.scale({ traffic: '10M+' });", (244, 63, 94)),
             ("}", (56, 189, 248))
         ]
-        f_code = get_safe_font(14)
+        f_code = get_safe_font(13)
         cy = term_y + 55
         for cl, ccolor in code_lines:
             if cl:
-                draw.text((term_x + 20, cy), cl, font=f_code, fill=ccolor)
+                draw.text((term_x + 22, cy), cl, font=f_code, fill=ccolor)
             cy += 28
 
-        # Floating Cyber Badges
-        draw.rounded_rectangle([term_x + 20, term_y + term_h - 60, term_x + 230, term_y + term_h - 18], radius=8, fill=(56, 189, 248, 40), outline=(56, 189, 248, 200), width=1)
-        draw.text((term_x + 32, term_y + term_h - 50), "⚡ 190ms TTFB • NO CAP", font=get_safe_font(13), fill=(56, 189, 248))
+        # Floating Cyber Badges with Dynamic Text Fitting
+        draw_fitted_pill(
+            draw, "⚡ 190ms TTFB • NO CAP", font=get_safe_font(13),
+            x=term_x + 20, y=term_y + term_h - 56,
+            fill=(56, 189, 248, 40), outline=(56, 189, 248, 200),
+            text_fill=(56, 189, 248), radius=8, pad_x=14, pad_y=8
+        )
 
-        draw.rounded_rectangle([term_x + 250, term_y + term_h - 60, term_x + 490, term_y + term_h - 18], radius=8, fill=(150, 203, 76, 40), outline=(150, 203, 76, 200), width=1)
-        draw.text((term_x + 262, term_y + term_h - 50), "🚀 ZERO COLD STARTS", font=get_safe_font(13), fill=SG_LOGO_GREEN)
+        draw_fitted_pill(
+            draw, "🚀 ZERO COLD STARTS", font=get_safe_font(13),
+            x=term_x + 260, y=term_y + term_h - 56,
+            fill=(150, 203, 76, 40), outline=(150, 203, 76, 200),
+            text_fill=SG_LOGO_GREEN, radius=8, pad_x=14, pad_y=8
+        )
 
     elif is_genz_creator:
         # -------------------------------------------------------------
@@ -456,23 +528,29 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
         b_x, b_y = 630, 140
         # Card 1: Main Metric Tile (10M+ Traffic)
         draw.rounded_rectangle([b_x, b_y, b_x + 500, b_y + 200], radius=16, fill=(26, 18, 50, 230), outline=(163, 230, 53, 160), width=2)
-        draw.text((b_x + 30, b_y + 25), "🔥 VIRAL DROP TRAFFIC HANDLING", font=get_safe_font(13), fill=(163, 230, 53))
-        draw.text((b_x + 30, b_y + 55), "10M+", font=get_safe_font(68), fill=(255, 255, 255))
-        draw.text((b_x + 230, b_y + 75), "VIEWS HANDLED WITH 0s CHECKOUT LAG", font=get_safe_font(13), fill=(216, 180, 254))
-        draw.rounded_rectangle([b_x + 30, b_y + 145, b_x + 470, b_y + 180], radius=8, fill=(163, 230, 53, 30), outline=(163, 230, 53, 100))
-        draw.text((b_x + 45, b_y + 154), "⚡ 3X SuperCacher keeps payment gateway at 0.2s peak velocity", font=get_safe_font(13), fill=(163, 230, 53))
+        draw.text((b_x + 25, b_y + 22), "🔥 VIRAL DROP TRAFFIC HANDLING", font=get_safe_font(13), fill=(163, 230, 53))
+        draw.text((b_x + 25, b_y + 50), "10M+", font=get_safe_font(64), fill=(255, 255, 255))
+        draw.text((b_x + 215, b_y + 70), "VIEWS HANDLED WITH 0s CHECKOUT LAG", font=get_safe_font(12), fill=(216, 180, 254))
+        
+        # Sub-chip inside Card 1
+        draw_fitted_pill(
+            draw, "⚡ 3X SuperCacher keeps payment gateway at 0.2s peak velocity", font=get_safe_font(12),
+            x=b_x + 25, y=b_y + 144,
+            fill=(163, 230, 53, 30), outline=(163, 230, 53, 120),
+            text_fill=(163, 230, 53), radius=8, pad_x=12, pad_y=6
+        )
 
         # Card 2: TikTok Shop Ready
         draw.rounded_rectangle([b_x, b_y + 220, b_x + 240, b_y + 470], radius=16, fill=(26, 18, 50, 230), outline=(168, 85, 247, 140), width=2)
-        draw.text((b_x + 20, b_y + 240), "🛍️ TIKTOK & WOO READY", font=get_safe_font(13), fill=(168, 85, 247))
-        draw.text((b_x + 20, b_y + 270), "0.2s", font=get_safe_font(48), fill=(255, 255, 255))
-        draw.text((b_x + 20, b_y + 335), "Instant Cart Sync\n1-Click Staging\n0 Downtime Drops", font=get_safe_font(14), fill=(241, 245, 249))
+        draw.text((b_x + 20, b_y + 238), "🛍️ TIKTOK & WOO READY", font=get_safe_font(12), fill=(168, 85, 247))
+        draw.text((b_x + 20, b_y + 265), "0.2s", font=get_safe_font(44), fill=(255, 255, 255))
+        draw.text((b_x + 20, b_y + 330), "Instant Cart Sync\n1-Click Staging\n0 Downtime Drops", font=get_safe_font(14), fill=(241, 245, 249))
 
         # Card 3: Trust Rating
         draw.rounded_rectangle([b_x + 260, b_y + 220, b_x + 500, b_y + 470], radius=16, fill=(26, 18, 50, 230), outline=(250, 204, 21, 140), width=2)
-        draw.text((b_x + 280, b_y + 240), "★ ★ ★ ★ ★", font=get_safe_font(18), fill=SG_GOLD_STARS)
-        draw.text((b_x + 280, b_y + 270), "4.9/5", font=get_safe_font(48), fill=(255, 255, 255))
-        draw.text((b_x + 280, b_y + 335), "15,000+ Trustpilot\n24/7 Creator Help\nGoogle Cloud Tech", font=get_safe_font(14), fill=(241, 245, 249))
+        draw.text((b_x + 280, b_y + 238), "★ ★ ★ ★ ★", font=get_safe_font(16), fill=SG_GOLD_STARS)
+        draw.text((b_x + 280, b_y + 265), "4.9/5", font=get_safe_font(44), fill=(255, 255, 255))
+        draw.text((b_x + 280, b_y + 330), "15,000+ Trustpilot\n24/7 Creator Help\nGoogle Cloud Tech", font=get_safe_font(14), fill=(241, 245, 249))
 
     elif is_brutalist:
         # -------------------------------------------------------------
@@ -485,25 +563,33 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
         draw.rectangle([nb_x, nb_y, nb_x + nb_w, nb_y + nb_h], fill=(255, 255, 255), outline=(0, 0, 0), width=3)
         
         # Header banner inside card
-        draw.rectangle([nb_x, nb_y, nb_x + nb_w, nb_y + 70], fill=(74, 222, 128), outline=(0, 0, 0), width=3)
-        draw.text((nb_x + 20, nb_y + 20), "⚡ BUILT DIFFERENT: ZERO LAG", font=get_safe_font(20), fill=(0, 0, 0))
+        draw.rectangle([nb_x, nb_y, nb_x + nb_w, nb_y + 65], fill=(74, 222, 128), outline=(0, 0, 0), width=3)
+        draw.text((nb_x + 20, nb_y + 18), "⚡ BUILT DIFFERENT: ZERO LAG", font=get_safe_font(18), fill=(0, 0, 0))
 
         # Massive metric
-        draw.text((nb_x + 30, nb_y + 90), "0.4s", font=get_safe_font(72), fill=(0, 0, 0))
-        draw.text((nb_x + 230, nb_y + 115), "PAGE LOAD SPEED\nON GOOGLE CLOUD", font=get_safe_font(16), fill=(0, 0, 0))
+        draw.text((nb_x + 30, nb_y + 85), "0.4s", font=get_safe_font(68), fill=(0, 0, 0))
+        draw.text((nb_x + 225, nb_y + 105), "PAGE LOAD SPEED\nON GOOGLE CLOUD", font=get_safe_font(15), fill=(0, 0, 0))
 
-        # Sticker pills inside
+        # Sticker pills inside with precision centering and hard black shadows
         stickers = [
             ("💯 NO 500 ERRORS", (244, 114, 182)),
             ("⚡ 3X SUPERCACHER", (254, 240, 138)),
             ("🛡️ 99.99% UPTIME", (147, 197, 253))
         ]
-        sy = nb_y + 210
+        sy = nb_y + 195
         for st_text, st_col in stickers:
-            draw.rectangle([nb_x + 24, sy + 4, nb_x + 454, sy + 64], fill=(0, 0, 0))
-            draw.rectangle([nb_x + 20, sy, nb_x + 450, sy + 60], fill=st_col, outline=(0, 0, 0), width=2)
-            draw.text((nb_x + 40, sy + 18), st_text, font=get_safe_font(18), fill=(0, 0, 0))
-            sy += 75
+            f_st = get_safe_font(16)
+            s_bbox = f_st.getbbox(st_text)
+            sw = s_bbox[2] - s_bbox[0]
+            sh = s_bbox[3] - s_bbox[1]
+            box_w = nb_w - 40
+            box_h = 46
+            draw.rectangle([nb_x + 24, sy + 4, nb_x + 20 + box_w + 4, sy + box_h + 4], fill=(0, 0, 0))
+            draw.rectangle([nb_x + 20, sy, nb_x + 20 + box_w, sy + box_h], fill=st_col, outline=(0, 0, 0), width=2)
+            stx = nb_x + 20 + (box_w - sw) // 2 - s_bbox[0]
+            sty = sy + (box_h - sh) // 2 - s_bbox[1]
+            draw.text((stx, sty), st_text, font=f_st, fill=(0, 0, 0))
+            sy += 60
 
     else:
         # -------------------------------------------------------------
@@ -536,79 +622,96 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
         sw = bbox_sub[2] - bbox_sub[0]
         draw.text((orb_cx - (sw // 2), orb_cy + 25), metric_sub, font=f_submetric, fill=accent_color)
 
-        chip_w, chip_h = 240, 48
-        draw.rounded_rectangle([630, 160, 630 + chip_w, 160 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-        draw.text((645, 174), "🛡️ 99.99% Cloud Uptime", font=get_safe_font(14), fill=text_main)
-
-        draw.rounded_rectangle([630, 480, 630 + chip_w, 480 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-        draw.text((645, 494), "⚡ NGINX Direct Delivery", font=get_safe_font(14), fill=accent_color)
-
-        draw.rounded_rectangle([890, 520, 890 + chip_w, 520 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-        draw.text((905, 534), "★ ★ ★ ★ ★ 4.9 Trustpilot", font=get_safe_font(14), fill=SG_GOLD_STARS)
-
-        draw.rounded_rectangle([920, 140, 920 + chip_w, 140 + chip_h], radius=12, fill=card_acrylic, outline=card_border, width=1)
-        draw.text((935, 154), "🌱 100% Renewable Match", font=get_safe_font(14), fill=SG_LOGO_GREEN)
+        # Fitted Orbiting Chips
+        chips_data = [
+            ("🛡️ 99.99% Cloud Uptime", 620, 160, text_main),
+            ("🌱 100% Renewable Match", 880, 140, SG_LOGO_GREEN),
+            ("⚡ NGINX Direct Delivery", 620, 480, accent_color),
+            ("★ ★ ★ ★ ★ 4.9 Trustpilot", 880, 510, SG_GOLD_STARS)
+        ]
+        for c_text, cx, cy, c_col in chips_data:
+            draw_fitted_pill(
+                draw, c_text, font=get_safe_font(13),
+                x=cx, y=cy,
+                fill=card_acrylic, outline=card_border,
+                text_fill=c_col,
+                radius=12, pad_x=14, pad_y=8, stroke_width=1
+            )
 
     # 4. EDITORIAL CONVERSION FUNNEL (LEFT HALF)
-    # Category Badge Pill
+    # Category Badge Pill with Dynamic Bounding Box
     badge_fill = (255, 255, 255) if is_brutalist else ((15, 23, 42, 190) if not is_white_canvas else (240, 244, 248, 220))
     badge_outline = (0, 0, 0) if is_brutalist else accent_color
-    if is_brutalist:
-        draw.rectangle([64, 129, 444, 166], fill=(0, 0, 0))
-        draw.rectangle([60, 125, 440, 162], fill=badge_fill, outline=(0, 0, 0), width=2)
-    else:
-        draw.rounded_rectangle([60, 125, 440, 162], radius=18, fill=badge_fill, outline=badge_outline, width=1)
-    draw.text((78, 136), f"✨ {badge_text or 'OFFICIAL MANAGED HOSTING'}", font=get_safe_font(13), fill=(0, 0, 0) if is_brutalist else accent_color)
+    badge_text_clean = f"✨ {badge_text or 'OFFICIAL MANAGED HOSTING'}"
+    draw_fitted_pill(
+        draw, badge_text_clean, font=get_safe_font(13),
+        x=60, y=125,
+        fill=badge_fill, outline=badge_outline,
+        text_fill=(0, 0, 0) if is_brutalist else accent_color,
+        radius=16, pad_x=14, pad_y=7, is_brutalist=is_brutalist
+    )
 
     # Bold Punchy Headline
-    f_head = get_safe_font(38)
-    head_y = draw_wrapped_text(draw, headline_text or "Accelerate Your Site To 0.4s", font=f_head, x=60, y=180, max_width=520, fill=text_main, max_lines=2, line_spacing=6)
+    f_head = get_safe_font(34)
+    head_y = draw_wrapped_text(draw, headline_text or "Accelerate Your Site To 0.4s", font=f_head, x=60, y=170, max_width=520, fill=text_main, max_lines=2, line_spacing=6)
 
     # Subtitle
-    f_subhead = get_safe_font(18)
-    sub_y = draw_wrapped_text(draw, subtitle_text or "Experience 3X faster load speeds on Google Cloud infrastructure.", font=f_subhead, x=60, y=head_y + 8, max_width=520, fill=text_sub, max_lines=2)
+    f_subhead = get_safe_font(16)
+    sub_y = draw_wrapped_text(draw, subtitle_text or "Experience 3X faster load speeds on Google Cloud infrastructure.", font=f_subhead, x=60, y=head_y + 10, max_width=520, fill=text_sub, max_lines=2, line_spacing=4)
 
-    # Benefit Checklist
-    chk_y = sub_y + 18
+    # Benefit Checklist with Dynamic Y-spacing
+    chk_y = sub_y + 14
     for bullet in bullets[:3]:
-        clean_bullet = bullet.replace("✔", "").strip()
+        clean_bullet = bullet.replace("✔", "").replace("✓", "").strip()
+        f_bullet = get_safe_font(14)
         bullet_bullet_color = (0, 0, 0) if is_brutalist else accent_color
-        draw.ellipse([62, chk_y + 4, 78, chk_y + 20], fill=bullet_bullet_color)
-        draw.text((66, chk_y + 4), "✓", font=get_safe_font(12), fill=(255, 255, 255) if is_brutalist else (10, 20, 30))
-        draw.text((90, chk_y + 2), clean_bullet, font=get_safe_font(16), fill=text_main)
-        chk_y += 32
+        draw.ellipse([60, chk_y + 2, 78, chk_y + 20], fill=bullet_bullet_color)
+        draw.text((65, chk_y + 3), "✓", font=get_safe_font(12), fill=(255, 255, 255) if is_brutalist else (10, 20, 30))
+        next_y = draw_wrapped_text(draw, clean_bullet, font=f_bullet, x=88, y=chk_y + 2, max_width=470, fill=text_main, max_lines=2, line_spacing=4)
+        chk_y = max(chk_y + 24, next_y + 6)
 
-    # Promo Rate Pill
-    draw.text((60, 480), "SPECIAL PROMO RATE:", font=get_safe_font(13), fill=text_sub)
-    draw.text((60, 502), "$2.99/mo", font=get_safe_font(42), fill=(0, 0, 0) if is_brutalist else accent_color)
-    if is_brutalist:
-        draw.rectangle([274, 512, 384, 546], fill=(0, 0, 0))
-        draw.rectangle([270, 508, 380, 542], fill=(244, 114, 182), outline=(0, 0, 0), width=2)
-    else:
-        draw.rounded_rectangle([270, 508, 380, 542], radius=10, fill=(255, 96, 0))
-    draw.text((285, 518), "SAVE 83%", font=get_safe_font(14), fill=(0, 0, 0) if is_brutalist else (255, 255, 255))
+    # Promo Rate & Discount Badge
+    draw.text((60, 478), "SPECIAL PROMO RATE:", font=get_safe_font(13), fill=text_sub)
+    f_price = get_safe_font(42)
+    p_bbox = f_price.getbbox("$2.99/mo")
+    price_w = p_bbox[2] - p_bbox[0]
+    draw.text((60, 498), "$2.99/mo", font=f_price, fill=(0, 0, 0) if is_brutalist else accent_color)
+    
+    # Save 83% Pill dynamically offset right from the price
+    badge_x = 60 + price_w + 16
+    draw_fitted_pill(
+        draw, "SAVE 83%", font=get_safe_font(13),
+        x=badge_x, y=508,
+        fill=(244, 114, 182) if is_brutalist else (255, 96, 0),
+        outline=(0, 0, 0) if is_brutalist else None,
+        text_fill=(0, 0, 0) if is_brutalist else (255, 255, 255),
+        radius=10, pad_x=12, pad_y=6, is_brutalist=is_brutalist
+    )
 
-    # CTA Button
+    # CTA Button with Dynamic Mathematical Centering and Auto-Fit Font Scaling
     cta_display = (cta_text or "BOOST YOUR SPEED NOW →").upper()
-    f_cta = get_safe_font(18)
-    if is_brutalist:
-        draw.rectangle([64, 569, 484, 629], fill=(0, 0, 0))
-        draw.rectangle([60, 565, 480, 625], fill=(74, 222, 128), outline=(0, 0, 0), width=3)
-        draw_wrapped_text(draw, cta_display, font=f_cta, x=95, y=583, max_width=370, fill=(0, 0, 0), max_lines=1)
-    else:
-        draw.rounded_rectangle([60, 565, 480, 625], radius=30, fill=accent_color, outline=(255, 255, 255, 200), width=2)
-        cta_text_fill = (10, 20, 30) if not is_white_canvas else (255, 255, 255)
-        draw_wrapped_text(draw, cta_display, font=f_cta, x=95, y=583, max_width=370, fill=cta_text_fill, max_lines=1)
+    cta_btn_fill = (74, 222, 128) if is_brutalist else accent_color
+    cta_text_fill = (0, 0, 0) if is_brutalist else ((10, 20, 30) if not is_white_canvas else (255, 255, 255))
+    draw_fitted_cta_button(
+        draw, cta_display,
+        x0=60, y0=565, x1=480, y1=625,
+        fill=cta_btn_fill,
+        outline=(0, 0, 0) if is_brutalist else (255, 255, 255, 200),
+        text_fill=cta_text_fill,
+        radius=30, is_brutalist=is_brutalist
+    )
 
     # 5. FOOTER SUBTLE FROSTED PROMPT METADATA BAR
     if prompt_clean:
+        foot_h = 60
+        foot_y = 680
         if is_brutalist:
-            draw.rectangle([64, 684, 1144, 754], fill=(0, 0, 0))
-            draw.rectangle([60, 680, 1140, 750], fill=(255, 255, 255), outline=(0, 0, 0), width=2)
+            draw.rectangle([64, foot_y + 4, 1144, foot_y + foot_h + 4], fill=(0, 0, 0))
+            draw.rectangle([60, foot_y, 1140, foot_y + foot_h], fill=(255, 255, 255), outline=(0, 0, 0), width=2)
         else:
-            draw.rounded_rectangle([60, 680, 1140, 750], radius=14, fill=(15, 23, 42, 180) if not is_white_canvas else (240, 244, 248, 220), outline=card_border, width=1)
-        draw.text((80, 692), "🤖 GEMINI OMNI HYPERPERSONALIZATION ENGINE:", font=get_safe_font(12), fill=(0, 0, 0) if is_brutalist else accent_color)
-        draw_wrapped_text(draw, f"\"{prompt_clean}\"", font=get_safe_font(15), x=80, y=714, max_width=1000, fill=text_main, max_lines=1)
+            draw.rounded_rectangle([60, foot_y, 1140, foot_y + foot_h], radius=14, fill=(15, 23, 42, 180) if not is_white_canvas else (240, 244, 248, 220), outline=card_border, width=1)
+        draw.text((80, foot_y + 10), "🤖 GEMINI OMNI HYPERPERSONALIZATION ENGINE:", font=get_safe_font(12), fill=(0, 0, 0) if is_brutalist else accent_color)
+        draw_wrapped_text(draw, f"\"{prompt_clean}\"", font=get_safe_font(14), x=80, y=foot_y + 30, max_width=1000, fill=text_main, max_lines=1)
 
     # Save to disk
     target_path = os.path.join(PROJECT_DIR, filename)
