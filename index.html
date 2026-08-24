@@ -4319,12 +4319,7 @@
         function focusNode(nodeId) {
             const node = canvasNodes.find(n => n.id === nodeId);
             if (!node) return;
-            selectedNodeIds.clear();
-            selectedNodeIds.add(nodeId);
-            canvasPanX = 300 - (node.x * canvasZoom);
-            canvasPanY = 250 - (node.y * canvasZoom);
-            updateCanvasTransform();
-            renderCanvasNodes();
+            enterFocusMode(nodeId);
         }
 
         async function submitWorkbenchCopilotChat(overridePrompt = null) {
@@ -6834,24 +6829,35 @@
             selectedNodeIds.clear();
             selectedNodeIds.add(node.id);
 
-            // 1. Calculate Full-Frame Cinema Dynamic Zoom (Fills ~85% of central workspace)
-            const copilotSidebar = document.getElementById('copilot-sidebar-panel');
-            const isSidebarOpen = copilotSidebar && !copilotSidebar.classList.contains('copilot-sidebar-collapsed') && copilotSidebar.style.display !== 'none';
-            const leftMargin = isSidebarOpen ? (copilotSidebar.offsetWidth || 340) : 20;
-            const rightMargin = 440; // Slide-over inspector width
-            const availableW = Math.max(380, window.innerWidth - leftMargin - rightMargin);
-            const availableH = Math.max(300, window.innerHeight - 130); // Top bar (55px) + bottom HUD (75px)
+            // 1. Get exact container geometry (Canvas is inside infinite-canvas-container)
+            const container = document.getElementById('infinite-canvas-container');
+            const cWidth = container ? container.clientWidth : (window.innerWidth - 340);
+            const cHeight = container ? container.clientHeight : (window.innerHeight - 55);
 
-            const nodeW = node.width || (node.type === 'expansion_matrix' ? 480 : (node.type === 'image' ? 400 : (node.type === 'launcher' ? 480 : 450)));
-            const nodeH = node.height || (node.type === 'expansion_matrix' ? 480 : (node.type === 'launcher' ? 380 : 360));
+            // Inspector width is 440px on the right side of the window
+            const rightInspectorW = 440;
+            const bottomHudH = 75;
 
-            // Dynamic zoom factor to comfortably fill 82-86% of the available workspace
-            const zoomW = (availableW * 0.85) / nodeW;
-            const zoomH = (availableH * 0.85) / nodeH;
-            const targetZoom = Math.min(Math.max(1.35, Math.min(zoomW, zoomH)), 1.85);
+            // Available unobstructed space inside infinite-canvas-container
+            const visibleW = Math.max(300, cWidth - rightInspectorW);
+            const visibleH = Math.max(260, cHeight - bottomHudH);
 
-            const centerX = leftMargin + (availableW / 2);
-            const centerY = 55 + (availableH / 2);
+            // Center point in container-local coordinates
+            const centerX = visibleW / 2;
+            const centerY = visibleH / 2;
+
+            const el = document.getElementById('node-' + node.id);
+            const nodeW = (el && el.offsetWidth > 100) ? el.offsetWidth : (node.width || (node.type === 'expansion_matrix' ? 480 : (node.type === 'image' ? 400 : (node.type === 'launcher' ? 480 : 450))));
+            const nodeH = (el && el.offsetHeight > 100) ? el.offsetHeight : (node.height || (node.type === 'expansion_matrix' ? 480 : (node.type === 'launcher' ? 380 : 360)));
+
+            // Provide 48px clean padding so the node corners never touch or clip under borders
+            const safeW = Math.max(200, visibleW - 72);
+            const safeH = Math.max(200, visibleH - 72);
+
+            const zoomW = safeW / nodeW;
+            const zoomH = safeH / nodeH;
+            let targetZoom = Math.min(zoomW, zoomH);
+            targetZoom = Math.max(0.45, Math.min(targetZoom, 1.05));
 
             canvasZoom = targetZoom;
             canvasPanX = centerX - (node.x + nodeW / 2) * canvasZoom;
@@ -6873,8 +6879,10 @@
                     expansion_matrix: '⚡ 50+ Matrix',
                     master_video: '⚡ Master Ad Combiner'
                 };
-                document.getElementById('hud-node-badge').innerText = `${nodeTypeIcons[node.type] || 'Component'}`;
-                document.getElementById('hud-index-badge').innerText = `${idx + 1} / ${canvasNodes.length}`;
+                const badgeEl = document.getElementById('hud-node-badge');
+                if (badgeEl) badgeEl.innerText = `${nodeTypeIcons[node.type] || 'Component'}`;
+                const idxEl = document.getElementById('hud-index-badge');
+                if (idxEl) idxEl.innerText = `${idx + 1} / ${canvasNodes.length}`;
             }
 
             // 3. Open Slide-Over Studio Inspector Drawer & Populate Controls
