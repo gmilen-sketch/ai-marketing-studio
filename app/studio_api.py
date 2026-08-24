@@ -1841,7 +1841,7 @@ async def generate_clip_from_pictures(request: Request):
 async def studio_assistant(request: Request):
     """Natural Language Studio Assistant for orchestrating workbench tasks."""
     body = await request.json()
-    message = (body.get("user_message") or "").strip()
+    message = (body.get("user_message") or body.get("message") or "").strip()
     project_id = body.get("project_id")
     msg_lower = message.lower()
 
