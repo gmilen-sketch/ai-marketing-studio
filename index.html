@@ -1319,6 +1319,21 @@
             color: #ffffff;
             box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
         }
+        .topbar-btn-export {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.32));
+            border: 1px solid rgba(16, 185, 129, 0.55);
+            color: #34d399;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+            white-space: nowrap;
+        }
+        .topbar-btn-export:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.45), rgba(5, 150, 105, 0.55));
+            border-color: #10b981;
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+            transform: translateY(-1px);
+        }
 
         .fab-btn-secondary {
             background: rgba(30, 41, 59, 0.85);
@@ -1544,7 +1559,7 @@
             <!-- 3. RIGHT GROUP: Primary Export, Smart Status, & Viewport Controls -->
             <div class="topbar-group">
                 <!-- Primary Action Button -->
-                <button class="btn-primary" onclick="openCanvasActionPrompt('variations')" style="height:32px; padding:0 14px; font-size:0.75rem; font-weight:800; background:linear-gradient(135deg,#10b981,#059669); border:none; box-shadow:0 0 15px rgba(16,185,129,0.4);" title="Export 50 Multi-Format Assets">
+                <button class="topbar-btn topbar-btn-export" onclick="openCanvasActionPrompt('variations')" title="Export 50 Multi-Format Asset Bundles">
                     📦 Export 50x Assets
                 </button>
 
