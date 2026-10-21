@@ -688,6 +688,108 @@ async def inpaint_image_endpoint(request: Request):
     }
 
 
+@router.get("/hyperpersonalize/personas")
+async def get_hyperpersonalization_personas():
+    """Returns curated generational persona architectures, visual aesthetics, and psychological triggers."""
+    personas = [
+        {
+            "id": "genz_vibecoder",
+            "name": "🚀 Gen Z Vibe Coder & AI Indie Hacker",
+            "generation": "Gen Z (18–26)",
+            "aesthetic": "Cyberpunk Glass IDE Terminal (Neon Cyan #00F0FF & Emerald)",
+            "tone": "Technical, High-Velocity, Anti-Lag, Slang ('No Cap', 'Zero Cold Starts')",
+            "visual_style": "terminal",
+            "badge": "⚡ VIBE CODER ZERO-LATENCY ENGINE",
+            "core_hook": "Ship your AI MVP at 3AM without server crashes. 190ms TTFB on Google Cloud.",
+            "benefits": ["Zero Cold Starts on Node & Python", "190ms Ultra-Low Global TTFB", "1-Click Git & Auto Staging Deploy"],
+            "cta": "DEPLOY IN 60 SECONDS →"
+        },
+        {
+            "id": "genz_creator",
+            "name": "🔥 Gen Z TikTok Creator & Dropshipper",
+            "generation": "Gen Z (18–27)",
+            "aesthetic": "TikTok Bento Grid (Acid Lime #A3E635 & Electric Violet)",
+            "tone": "High-Energy, Viral-Proof, Creator-First, Flash Drops",
+            "visual_style": "bento",
+            "badge": "🔥 TIKTOK VIRAL DROP INFRA",
+            "core_hook": "Zero checkout lag during 10M+ viral TikTok drops with 3X SuperCacher.",
+            "benefits": ["10M+ Peak Traffic Surge Armor", "0.2s Checkout Speed During Drops", "Automated Free Store Migration"],
+            "cta": "CLAIM CREATOR PASS NOW →"
+        },
+        {
+            "id": "neo_brutalist",
+            "name": "🎨 Neo-Brutalism & Pop Art (Gen Z / Alpha)",
+            "generation": "Gen Z & Alpha (16–25)",
+            "aesthetic": "Bold Neo-Brutalism (Hard Black Shadows, Pop Stickers, Electric Yellow)",
+            "tone": "Quirky, Bold, Defiant ('Built Different')",
+            "visual_style": "brutalist",
+            "badge": "⚡ BUILT DIFFERENT: 0 ERRORS",
+            "core_hook": "Never crash at 2AM. 3X SuperCacher speed engine with Google Cloud power.",
+            "benefits": ["3X SuperCacher Speed Engine", "99.99% Rock-Solid Uptime", "83% Promo Blitz Discount"],
+            "cta": "UNLEASH MAX SPEED →"
+        },
+        {
+            "id": "millennial_growth",
+            "name": "💼 Millennial SaaS Founder & Agency Lead",
+            "generation": "Millennial (28–42)",
+            "aesthetic": "Modern Obsidian SaaS Glass (Core Web Vitals & ARR Velocity)",
+            "tone": "Data-Driven, CAC/LTV Optimized, Performance Proof",
+            "visual_style": "speed",
+            "badge": "⚡ 3X SUPERCACHER CONVERSION ENGINE",
+            "core_hook": "Boost checkout conversion by 24% with 190ms TTFB on Google Cloud.",
+            "benefits": ["500% Faster Page Loading Times", "Free Automated 1-Click Staging", "30-Day Money-Back Guarantee"],
+            "cta": "BOOST YOUR SPEED NOW →"
+        },
+        {
+            "id": "enterprise_executive",
+            "name": "🛡️ Enterprise CTO & VP of Infrastructure",
+            "generation": "Gen X / Enterprise (40+)",
+            "aesthetic": "Clean White / Obsidian Google Cloud Trust & Security",
+            "tone": "Compliance, 99.999% SLA, SOC2, Enterprise Reliability",
+            "visual_style": "clean_white",
+            "badge": "🛡️ GOOGLE CLOUD ENTERPRISE PARTNER",
+            "core_hook": "Enterprise-grade managed WordPress on Google Cloud global infrastructure.",
+            "benefits": ["99.99% Guaranteed Cloud SLA", "Automated Daily Backups & WAF", "24/7 Priority VIP Engineering Support"],
+            "cta": "EXPLORE ENTERPRISE HOSTING →"
+        }
+    ]
+    return {"status": "success", "personas": personas}
+
+
+@router.post("/hyperpersonalize/generate")
+async def generate_hyperpersonalized_campaign(request: Request):
+    """Synthesizes generational narrative copy and hyperpersonalized visual ad."""
+    body = await request.json()
+    persona_id = body.get("persona_id", "genz_vibecoder")
+    custom_goal = body.get("campaign_goal", "")
+    project_id = body.get("project_id", "proj_wp_speed")
+
+    from fastapi.concurrency import run_in_threadpool
+    
+    # Prompt synthesis
+    if persona_id == "genz_vibecoder":
+        prompt_text = f"Official SiteGround Gen Z Vibe Coder: {custom_goal or 'Ship your AI MVP at 3AM without server crashes. 190ms TTFB on Google Cloud Infrastructure. Zero cold starts, no cap.'}"
+    elif persona_id == "genz_creator":
+        prompt_text = f"Official SiteGround TikTok Viral Drop Engine: {custom_goal or 'Zero checkout lag during 10M+ viral traffic drops with 3X SuperCacher speed engine.'}"
+    elif persona_id == "neo_brutalist":
+        prompt_text = f"Official SiteGround Neo Brutalism: {custom_goal or 'Built different with 0 500 errors and 99.99% uptime. 83% promo blitz discount.'}"
+    elif persona_id == "enterprise_executive":
+        prompt_text = f"Official SiteGround Enterprise Clean White: {custom_goal or 'Enterprise-grade managed WordPress on Google Cloud global infrastructure with 99.99% uptime.'}"
+    else:
+        prompt_text = f"Official SiteGround 3X Speed Boost: {custom_goal or 'Boost checkout conversion by 24% with 190ms TTFB on Google Cloud.'}"
+
+    filename = await run_in_threadpool(generate_campaign_asset, asset_type=persona_id, prompt_text=prompt_text)
+    image_url = f"/media/{filename}"
+
+    return {
+        "status": "success",
+        "persona_id": persona_id,
+        "prompt_used": prompt_text,
+        "image_url": image_url,
+        "filename": filename
+    }
+
+
 @router.post("/images/upscale")
 async def upscale_image_endpoint(request: Request):
     """Upscales an image asset by 2X or 4X (Magnific AI style resolution detail enhancement)."""
@@ -1739,7 +1841,7 @@ async def generate_clip_from_pictures(request: Request):
 async def studio_assistant(request: Request):
     """Natural Language Studio Assistant for orchestrating workbench tasks."""
     body = await request.json()
-    message = (body.get("user_message") or "").strip()
+    message = (body.get("user_message") or body.get("message") or "").strip()
     project_id = body.get("project_id")
     msg_lower = message.lower()
 

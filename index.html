@@ -1319,6 +1319,21 @@
             color: #ffffff;
             box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
         }
+        .topbar-btn-export {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.32));
+            border: 1px solid rgba(16, 185, 129, 0.55);
+            color: #34d399;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+            white-space: nowrap;
+        }
+        .topbar-btn-export:hover {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.45), rgba(5, 150, 105, 0.55));
+            border-color: #10b981;
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+            transform: translateY(-1px);
+        }
 
         .fab-btn-secondary {
             background: rgba(30, 41, 59, 0.85);
@@ -1508,63 +1523,77 @@
                 </div>
             </div>
 
-            <!-- 2. CENTER GROUP: Cohesive Creative Canvas Tool Dock -->
+            <!-- 2. CENTER GROUP: Studio Pipeline & Specialized Flagship Suites -->
             <div class="topbar-dock-pill">
-                <!-- Asset Management -->
-                <button class="topbar-btn" onclick="openAssetsLibraryModal()" title="Open Centralized Assets Library & Media Storage">
-                    📚 Library
-                </button>
-                <button class="topbar-btn" onclick="document.getElementById('global-asset-file-input').click()" title="Upload Image, Video (MP4) or Audio (MP3)">
-                    📤 Upload
-                </button>
-                <input type="file" id="global-asset-file-input" multiple accept="image/*,video/*,audio/*" style="display:none;" onchange="handleGlobalAssetUpload(this.files)">
-
-                <div class="topbar-divider"></div>
-
-                <!-- Node Spawners in Natural Pipeline Order: Launcher -> Narrative -> Image -> Variations -> 8s Video -> Audio -> Combiner -->
-                <button class="topbar-btn topbar-btn-primary" onclick="spawnNewLauncherNode()" title="Spawn Campaign Project Board Launcher Node">
+                <!-- Core Pipeline Spawners -->
+                <button class="topbar-btn topbar-btn-primary" onclick="spawnNewLauncherNode()" title="Spawn Strategic Launcher Node">
                     🚀 + Launcher
                 </button>
                 <button class="topbar-btn" onclick="openCanvasActionPrompt('narratives')" title="Generate High-CTR Narrative Variants">
                     💡 Narrative
                 </button>
-                <button class="topbar-btn" onclick="openCanvasActionPrompt('images')" title="Generate Fluid Glassmorphic Image Assets">
+                <button class="topbar-btn" onclick="openCanvasActionPrompt('images')" title="Generate Visual Asset">
                     🖼️ Image
-                </button>
-                <button class="topbar-btn" onclick="openCanvasActionPrompt('variations')" title="Spawn Unified 50+ Creative Expansion Matrix Card">
-                    ⚡ 50+ Variations
                 </button>
                 <button class="topbar-btn" onclick="openCanvasActionPrompt('clip')" title="Produce 8s Motion Video Clip">
                     🎬 8s Video
                 </button>
-                <button class="topbar-btn" onclick="openCanvasActionPrompt('audio')" title="Synthesize Multilingual Audio Narrations">
-                    🎙️ Audio
+                <button class="topbar-btn topbar-btn-accent" onclick="openCanvasActionPrompt('stitch')" title="Master Video Stitcher">
+                    ⚡ Combiner
                 </button>
 
                 <div class="topbar-divider"></div>
 
-                <button class="topbar-btn topbar-btn-accent" onclick="openCanvasActionPrompt('stitch')" title="Master Video Combiner & Stitcher">
-                    ⚡ Combiner
+                <!-- Flagship Studio Suites -->
+                <button class="topbar-btn" onclick="openHyperpersonalizationModal()" title="Hyperpersonalization Generational Personas & Vibe Engine" style="border-color:rgba(168,85,247,0.4); color:#c084fc; background:rgba(168,85,247,0.1);">
+                    👥 Hyperpersonalize
+                </button>
+                <button class="topbar-btn" onclick="openAssetsLibraryModal()" title="Open Centralized Assets Library & Media Storage">
+                    📚 Assets
+                </button>
+                <button class="topbar-btn" onclick="openRoiEconomicsModal()" style="border-color:rgba(16,185,129,0.3); color:var(--sg-green);" title="View Vertex AI Real-Time Cloud Consumption & Unit ROI">
+                    💰 ROI ($0.18)
                 </button>
             </div>
 
-            <!-- 3. RIGHT GROUP: Canvas Viewport & Copilot Controls -->
+            <!-- 3. RIGHT GROUP: Primary Export, Smart Status, & Viewport Controls -->
             <div class="topbar-group">
-                <button class="topbar-btn" id="btn-toggle-minimap" onclick="toggleCanvasMinimap()" title="Toggle Canvas Radar / Mini-Map">
-                    🗺️ Radar
-                </button>
-                <button class="topbar-btn" onclick="resetCanvasView()" title="Fit View to 100%">
-                    🔍 Reset
-                </button>
-                
-                <div class="topbar-divider"></div>
-
-                <button class="topbar-btn" onclick="openRoiEconomicsModal()" style="border-color:rgba(16,185,129,0.4); color:var(--sg-green);" title="View Vertex AI Real-Time Cloud Consumption & ROI Breakdown">
-                    💰 Run Cost: $0.18
+                <!-- Primary Action Button -->
+                <button class="topbar-btn topbar-btn-export" onclick="openCanvasActionPrompt('variations')" title="Export 50 Multi-Format Asset Bundles">
+                    📦 Export 50x Assets
                 </button>
 
-                <div class="pill" style="height:32px; padding:0 10px; font-size:0.72rem; box-sizing:border-box; display:inline-flex; align-items:center; gap:6px; background:rgba(3,7,18,0.7); border:1px solid rgba(255,255,255,0.1);">
-                    <div class="dot" style="background:var(--sg-green); box-shadow:0 0 8px var(--sg-green);"></div> Gemini 3.7 Flash & Veo 3.1
+                <!-- Canvas Navigation Dock -->
+                <div style="display:flex; gap:2px; background:rgba(3,7,18,0.7); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:2px;">
+                    <button class="topbar-btn" style="height:26px; padding:0 6px;" onclick="zoomCanvas(-0.1)" title="Zoom Out">-</button>
+                    <button class="topbar-btn" style="height:26px; padding:0 6px; font-size:0.68rem;" onclick="resetCanvasView()" title="Fit 100%">100%</button>
+                    <button class="topbar-btn" style="height:26px; padding:0 6px;" onclick="zoomCanvas(0.1)" title="Zoom In">+</button>
+                    <button class="topbar-btn" id="btn-toggle-minimap" style="height:26px; padding:0 6px;" onclick="toggleCanvasMinimap()" title="Toggle Canvas Radar">🗺️</button>
+                </div>
+
+                <!-- Single Smart Telemetry Badge -->
+                <div class="pill" style="height:32px; padding:0 10px; font-size:0.72rem; display:inline-flex; align-items:center; gap:6px; background:rgba(3,7,18,0.8); border:1px solid rgba(150,203,76,0.3); color:#fff;" title="Vertex AI Multi-Model Stack: Gemini 2.5 Flash, Imagen 3, Veo 3.1 & BigQuery RAG Connected">
+                    <div class="dot" style="background:var(--sg-green); box-shadow:0 0 8px var(--sg-green);"></div>
+                    <span style="font-weight:700; color:var(--sg-green);">Vertex AI Live</span>
+                </div>
+
+                <!-- Safety Dropdown for Reset / Extra Tools -->
+                <div style="position:relative; display:inline-block;">
+                    <button class="topbar-btn" onclick="toggleSafetyDropdown(event)" style="height:32px; padding:0 8px; font-size:0.8rem;" title="More Options">
+                        •••
+                    </button>
+                    <div id="safety-more-dropdown" style="display:none; position:absolute; right:0; top:36px; background:#0f172a; border:1px solid rgba(255,255,255,0.15); border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.7); width:180px; z-index:9999; padding:4px 0;">
+                        <button style="width:100%; padding:8px 12px; background:none; border:none; color:#f1f5f9; font-size:0.75rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px;" onclick="autoLayoutDAG()">
+                            📐 Auto-Layout Graph
+                        </button>
+                        <button style="width:100%; padding:8px 12px; background:none; border:none; color:#f1f5f9; font-size:0.75rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px;" onclick="document.getElementById('global-asset-file-input').click()">
+                            📤 Upload Media
+                        </button>
+                        <div style="height:1px; background:rgba(255,255,255,0.1); margin:4px 0;"></div>
+                        <button style="width:100%; padding:8px 12px; background:none; border:none; color:#ef4444; font-size:0.75rem; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px;" onclick="cleanCanvasNodes()">
+                            🧹 Reset / Clean Canvas
+                        </button>
+                    </div>
                 </div>
                 
                 <button class="topbar-btn" id="btn-toggle-sidebar" onclick="toggleCopilotSidebar()" title="Toggle Studio Assistant Sidebar" style="background:rgba(56,189,248,0.12); border-color:rgba(56,189,248,0.3); color:#38bdf8;">
@@ -1864,6 +1893,116 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hyperpersonalization Generational Persona Studio Modal -->
+        <div id="hyperpersonalization-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(14px); z-index:99999; align-items:center; justify-content:center;">
+            <div class="card" style="width:960px; max-width:95%; max-height:90vh; display:flex; flex-direction:column; border:1.5px solid #c084fc; box-shadow:0 0 60px rgba(168,85,247,0.35); padding:0; overflow:hidden;">
+                <!-- Header -->
+                <div class="card-header" style="padding:16px 20px; border-bottom:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.95); flex-shrink:0;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="logo-badge" style="width:34px; height:34px; font-size:1.1rem; border-radius:10px; background:linear-gradient(135deg,#c084fc,#8b5cf6);">👥</div>
+                        <div>
+                            <div class="card-title" style="font-size:1.1rem; color:#fff; display:flex; align-items:center; gap:8px;">
+                                <span>Multi-Generational Hyperpersonalization Studio</span>
+                                <span class="badge" style="background:rgba(168,85,247,0.2); color:#c084fc; border:1px solid rgba(168,85,247,0.4); font-size:0.68rem;">5 Persona Engines</span>
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-sub);">Tailor creative copy, visual aesthetics & psychology triggers for Gen Z, Creators, Neo-Brutalists & SaaS Leaders.</div>
+                        </div>
+                    </div>
+                    <button class="btn-secondary" style="padding:4px 10px; font-size:0.9rem;" onclick="closeHyperpersonalizationModal()">✕</button>
+                </div>
+
+                <!-- Persona Grid Body -->
+                <div style="padding:18px 20px; display:flex; flex-direction:column; gap:14px; overflow-y:auto; max-height:calc(90vh - 80px);">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
+                        <!-- 1. Gen Z Vibe Coder -->
+                        <div style="background:rgba(10,16,30,0.9); border:1.5px solid rgba(56,189,248,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:#38bdf8;">🚀 GEN Z VIBE CODER</span>
+                                    <span style="font-size:0.62rem; background:rgba(56,189,248,0.2); color:#38bdf8; padding:2px 6px; border-radius:4px; font-weight:700;">18–26 Indie Dev</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Ship AI MVPs at 3AM without crashes"</div>
+                                <div style="font-size:0.72rem; color:#94a3b8; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Cyberpunk Glass Terminal (Neon Cyan & Emerald)<br>
+                                    • <b>Tone</b>: Technical, High-Velocity, Anti-Lag, Slang ('No Cap', 'Zero Cold Starts')<br>
+                                    • <b>Hook Proof</b>: 190ms TTFB on Google Cloud Infrastructure
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,#0284c7,#0369a1); border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('genz_vibecoder')">⚡ Generate Vibe Coder Campaign</button>
+                        </div>
+
+                        <!-- 2. Gen Z TikTok Creator -->
+                        <div style="background:rgba(15,10,30,0.9); border:1.5px solid rgba(163,230,53,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:#a3e635;">🔥 TIKTOK DROP CREATOR</span>
+                                    <span style="font-size:0.62rem; background:rgba(163,230,53,0.2); color:#a3e635; padding:2px 6px; border-radius:4px; font-weight:700;">18–27 Creator</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Zero Checkout Lag on Viral Drops"</div>
+                                <div style="font-size:0.72rem; color:#d8b4fe; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: TikTok Bento Grid (Acid Lime & Electric Violet)<br>
+                                    • <b>Tone</b>: High-Energy, Flash Drop Armor, 0s Checkout Lag<br>
+                                    • <b>Hook Proof</b>: 10M+ Viral traffic handling with 3X SuperCacher
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,#84cc16,#65a30d); color:#000; font-weight:800; border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('genz_creator')">🔥 Generate Creator Campaign</button>
+                        </div>
+
+                        <!-- 3. Neo-Brutalist Pop Art -->
+                        <div style="background:#fef08a; border:2px solid #000; border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:6px 6px 0 #000;">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:900; color:#000;">🎨 NEO-BRUTALIST / ALPHA</span>
+                                    <span style="font-size:0.62rem; background:#000; color:#fff; padding:2px 6px; border-radius:4px; font-weight:700;">16–25 Pop</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:900; color:#000; margin-bottom:4px;">"Never Crash at 2AM. Built Different."</div>
+                                <div style="font-size:0.72rem; color:#1e293b; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Bold Hard Black Shadows, Pop Stickers & Heavy Borders<br>
+                                    • <b>Tone</b>: Defiant, Quirky, High-Contrast Impact<br>
+                                    • <b>Hook Proof</b>: 0 500 errors guaranteed & 83% Promo Blitz
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:#4ade80; color:#000; font-weight:900; border:2px solid #000; padding:8px; box-shadow:3px 3px 0 #000;" onclick="applyHyperpersonalizedPersonaFromModal('neo_brutalist')">⚡ Generate Brutalist Campaign</button>
+                        </div>
+
+                        <!-- 4. Millennial SaaS Growth -->
+                        <div style="background:rgba(15,23,42,0.9); border:1.5px solid rgba(150,203,76,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:var(--sg-green);">💼 MILLENNIAL SAAS LEADER</span>
+                                    <span style="font-size:0.62rem; background:rgba(150,203,76,0.2); color:var(--sg-green); padding:2px 6px; border-radius:4px; font-weight:700;">28–42 Founder</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Boost Checkout Conversion by 24%"</div>
+                                <div style="font-size:0.72rem; color:#cbd5e1; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Modern Obsidian SaaS Glass & Core Web Vitals<br>
+                                    • <b>Tone</b>: Data-Driven, CAC/LTV Velocity, Conversion Proof<br>
+                                    • <b>Hook Proof</b>: 3X NVMe Speed Boost & 4.9 Trustpilot Rating
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,var(--sg-green),var(--sg-teal)); border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('millennial_growth')">📈 Generate SaaS Campaign</button>
+                        </div>
+
+                        <!-- 5. Enterprise Executive -->
+                        <div style="background:rgba(15,23,42,0.9); border:1.5px solid rgba(203,213,225,0.4); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:0.75rem; font-weight:800; color:#e2e8f0;">🛡️ ENTERPRISE VP / CTO</span>
+                                    <span style="font-size:0.62rem; background:rgba(255,255,255,0.15); color:#fff; padding:2px 6px; border-radius:4px; font-weight:700;">40+ Enterprise</span>
+                                </div>
+                                <div style="font-size:0.85rem; font-weight:700; color:#fff; margin-bottom:4px;">"Enterprise Google Cloud Architecture"</div>
+                                <div style="font-size:0.72rem; color:#94a3b8; line-height:1.4; margin-bottom:10px;">
+                                    • <b>Aesthetic</b>: Clean Editorial White & Security Trust Seals<br>
+                                    • <b>Tone</b>: Compliance, 99.999% SLA, SOC2, High Availability<br>
+                                    • <b>Hook Proof</b>: Global Edge Infrastructure & 24/7 VIP Engineering
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="width:100%; font-size:0.75rem; background:linear-gradient(135deg,#475569,#334155); border:none; padding:8px;" onclick="applyHyperpersonalizedPersonaFromModal('enterprise_executive')">🛡️ Generate Enterprise Campaign</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2215,6 +2354,21 @@
 
                                 <!-- Tab 1: Strategic Brief Content -->
                                 <div id="launcher-tab-brief-${node.id}" style="display:${activeTab === 'brief' ? 'flex' : 'none'}; flex-direction:column; gap:6px;">
+                                    <!-- Hyperpersonalization Generational Persona Selector -->
+                                    <div style="background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.3); border-radius:6px; padding:6px;">
+                                        <label style="font-size:0.68rem; font-weight:800; color:#c084fc; display:flex; justify-content:space-between; margin-bottom:4px;">
+                                            <span>👥 Hyperpersonalization Persona Engine:</span>
+                                            <span style="font-size:0.6rem; color:var(--sg-teal);">Multi-Gen Vibe</span>
+                                        </label>
+                                        <div style="display:flex; gap:3px; flex-wrap:wrap;">
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="selectGenerationalPersona('${node.id}', 'genz_vibecoder')" title="Cyberpunk IDE Terminal (18-26 Devs)">🚀 Gen Z Vibe Coder</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#a3e635; border-color:rgba(163,230,53,0.4);" onclick="selectGenerationalPersona('${node.id}', 'genz_creator')" title="TikTok Bento & Flash Drops">🔥 TikTok Creator</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#facc15; border-color:rgba(250,204,21,0.4);" onclick="selectGenerationalPersona('${node.id}', 'neo_brutalist')" title="Pop Stickers & Hard Black Shadows">🎨 Neo-Brutalist</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:var(--sg-green); border-color:rgba(150,203,76,0.4);" onclick="selectGenerationalPersona('${node.id}', 'millennial_growth')" title="SaaS Growth & Metrics">💼 SaaS Leader</button>
+                                            <button type="button" class="fab-btn fab-btn-secondary" style="height:20px; font-size:0.62rem; padding:0 5px; color:#cbd5e1; border-color:rgba(203,213,225,0.4);" onclick="selectGenerationalPersona('${node.id}', 'enterprise_executive')" title="Enterprise SOC2 & Google Cloud">🛡️ Enterprise</button>
+                                        </div>
+                                    </div>
+
                                     <div>
                                         <label style="font-size:0.72rem; font-weight:700; color:var(--sg-green);">Campaign Objective / Goal:</label>
                                         <input type="text" id="launch-goal-${node.id}" value="${selGoal}" oninput="handleLauncherBriefChange('${node.id}')" style="background:rgba(3,7,18,0.8); border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:6px; padding:5px 8px; font-size:0.78rem; width:100%; box-sizing:border-box;" placeholder="e.g. Win 20% EMEA market share with 3X NVMe speed">
@@ -2653,34 +2807,56 @@
                                     ` : ''}
                                 </div>
                                 
-                                <!-- Brand Color Guardrail & Compliance Gate -->
-                                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.7); padding:4px 8px; border-radius:6px; border:1px solid rgba(150,203,76,0.25);">
-                                    <span style="font-size:0.68rem; font-weight:700; color:var(--sg-green);" title="SiteGround Official Palette Guardrail Active">🛡️ 96% Brand Gate [✅ PASS]</span>
+                                <!-- 2-TIER SEGMENTED ACTION STRIP -->
+                                <!-- Tier 1: Generational Vibe Switcher -->
+                                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.85); padding:4px 6px; border-radius:6px; border:1px solid rgba(150,203,76,0.3); margin-top:4px;">
+                                    <span style="font-size:0.65rem; font-weight:800; color:var(--sg-green);">✨ VIBE:</span>
                                     <div style="display:flex; gap:3px;">
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem; color:#ec4899; border-color:rgba(236,72,153,0.4);" onclick="toggleGazeHeatmap('${node.id}')">👁️ Gaze</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'SiteGround Signature Green')">🌿 Green</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Deep Cobalt Navy')">🌌 Navy</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Emerald Speed Glow')">⚡ Emerald</button>
-                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Clean Editorial White')">☀️ White</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_vibecoder')" title="Gen Z Vibe Coder (Cyberpunk Terminal)">🚀 VibeCoder</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#a3e635; border-color:rgba(163,230,53,0.4);" onclick="quickReskinPalette('${node.id}', 'genz_creator')" title="Gen Z TikTok Creator (Bento Grid)">🔥 TikTok</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#facc15; border-color:rgba(250,204,21,0.4);" onclick="quickReskinPalette('${node.id}', 'neo_brutalist')" title="Neo-Brutalist Pop Art">🎨 Brutalist</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Clean Editorial White')" title="Enterprise Clean Editorial White">☀️ White</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem;" onclick="quickReskinPalette('${node.id}', 'Deep Cobalt Navy')" title="Obsidian Speed Navy">🌌 Navy</button>
                                     </div>
                                 </div>
 
-                                <label style="font-size:0.7rem; margin-top:2px; font-weight:700; color:var(--sg-green);">Gemini Omni Prompt:</label>
-                                <textarea id="prompt-${node.id}" style="width:100%; height:45px; min-height:45px; background:rgba(3,7,18,0.8); border:1px solid rgba(255,255,255,0.15); border-radius:6px; color:#fff; font-size:0.75rem; padding:6px; flex-shrink:0;">${node.data.prompt || 'Get 80% off ultra-fast Managed WordPress hosting with SuperCacher today! Use siteground branding colours, ensure no text is outside of the boxes'}</textarea>
-                                
-                                <div style="display:flex; gap:3px; flex-shrink:0;">
-                                    <button class="btn-secondary" id="btn-regen-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px;" onclick="regeneratePictureNode('${node.id}')" title="Regenerate from Prompt">⚡ Regen</button>
-                                    <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:#8b5cf6; color:#c4b5fd;" onclick="triggerCardUpscale('${node.id}')" title="2X 4K Upscale">🔍 2X Up</button>
-                                    <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:#38bdf8; color:#38bdf8;" onclick="spawnMatrixForImageNode('${node.id}')" title="50+ Variations Matrix">⚡ 50+ Matrix</button>
-                                    <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:#ec4899; color:#f472b6;" onclick="openInpaintModal('${node.id}')" title="Selective Inpaint">🖌️ Inpaint</button>
-                                    <button class="btn-secondary" id="btn-ratio-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:var(--sg-teal); color:#38bdf8;" onclick="toggleMultiRatioDrawer('${node.id}')" title="5 Aspect Ratios">📐 5 Ratios</button>
+                                <!-- Tier 2: Quality Tools & Multichannel Aspect Ratio Forks -->
+                                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,7,18,0.7); padding:4px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); margin-top:3px;">
+                                    <div style="display:flex; gap:3px;">
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#ec4899; border-color:rgba(236,72,153,0.4);" onclick="toggleGazeHeatmap('${node.id}')" title="Toggle 3s Gaze Fixation Heatmap">👁️ Gaze</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#f472b6; border-color:rgba(244,114,182,0.4);" onclick="openInpaintModal('${node.id}')" title="Selective Inpaint Area">🖌️ Inpaint</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:20px; padding:0 5px; font-size:0.62rem; color:#c4b5fd; border-color:rgba(196,181,253,0.4);" onclick="triggerCardUpscale('${node.id}')" title="2X 4K Upscale">🔍 Up</button>
+                                    </div>
+                                    <div style="display:flex; gap:2px; align-items:center;">
+                                        <span style="font-size:0.6rem; color:var(--text-muted); font-weight:700; margin-right:2px;">FORK:</span>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem;" onclick="forkAspectRatioCard('${node.id}', '1:1')" title="Fork Square (1:1)">1:1</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem; color:#c084fc; border-color:rgba(192,132,252,0.4);" onclick="forkAspectRatioCard('${node.id}', '9:16')" title="Fork Vertical Story (9:16)">9:16</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem; color:var(--sg-green); border-color:rgba(150,203,76,0.4);" onclick="forkAspectRatioCard('${node.id}', '16:9')" title="Fork Landscape Hero (16:9)">16:9</button>
+                                        <button class="fab-btn fab-btn-secondary" style="height:18px; padding:0 4px; font-size:0.58rem; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="forkAspectRatioCard('${node.id}', '4:5')" title="Fork Feed (4:5)">4:5</button>
+                                    </div>
                                 </div>
+
+                                <!-- COMPACT COLLAPSIBLE PROMPT ACCORDION -->
+                                <details style="background:rgba(3,7,18,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:4px 6px; margin-top:3px;">
+                                    <summary style="cursor:pointer; font-size:0.68rem; font-weight:700; color:var(--sg-green); display:flex; justify-content:space-between; align-items:center; outline:none; user-select:none;">
+                                        <span>⚡ Gemini Prompt & Parameters</span>
+                                        <span style="font-size:0.6rem; color:var(--text-sub);">Click to edit</span>
+                                    </summary>
+                                    <div style="margin-top:6px; display:flex; flex-direction:column; gap:4px;">
+                                        <textarea id="prompt-${node.id}" style="width:100%; height:45px; background:rgba(3,7,18,0.9); border:1px solid rgba(255,255,255,0.15); border-radius:4px; color:#fff; font-size:0.72rem; padding:4px;">${node.data.prompt || 'Official SiteGround WordPress hosting banner...'}</textarea>
+                                        <div style="display:flex; gap:4px;">
+                                            <button class="btn-secondary" id="btn-regen-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px;" onclick="regeneratePictureNode('${node.id}')">⚡ Regen Image</button>
+                                            <button class="btn-secondary" style="flex:1; font-size:0.68rem; padding:4px 2px; color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="spawnMatrixForImageNode('${node.id}')">⚡ 50+ Matrix</button>
+                                            <button class="btn-secondary" id="btn-ratio-${node.id}" style="flex:1; font-size:0.68rem; padding:4px 2px; border-color:var(--sg-teal); color:#38bdf8;" onclick="toggleMultiRatioDrawer('${node.id}')">📐 5 Ratios</button>
+                                        </div>
+                                    </div>
+                                </details>
 
                                 <!-- Collapsible Drawers -->
                                 ${drawerHtml}
                                 ${varDrawerHtml}
 
-                                <button class="btn-primary" id="btn-vid-${node.id}" style="width:100%; margin-top:4px; font-size:0.75rem; background:linear-gradient(135deg, #10b981, #059669); flex-shrink:0;" onclick="generateVideoFromImageNode('${node.id}')">
+                                <button class="btn-primary" id="btn-vid-${node.id}" style="width:100%; margin-top:4px; font-size:0.72rem; padding:5px 0; background:linear-gradient(135deg, #10b981, #059669); flex-shrink:0;" onclick="generateVideoFromImageNode('${node.id}')">
                                     🎬 Generate 8s Motion Video (Veo 3.1)
                                 </button>
                             </div>
@@ -3922,18 +4098,65 @@
             `);
         }
 
+        async function forkAspectRatioCard(nodeId, ratio) {
+            const node = canvasNodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            const childId = `ratio_${ratio.replace(':', '_')}_${Date.now()}`;
+            const childX = node.x + 440;
+            const childY = node.y + (Math.random() * 80 - 40);
+
+            canvasNodes.push({
+                id: childId,
+                type: 'image',
+                x: childX,
+                y: childY,
+                parentIds: [nodeId],
+                data: {
+                    file_path: node.data.file_path,
+                    prompt: `[Aspect Ratio ${ratio}] ${node.data.prompt || 'SiteGround High Performance Cloud'}`,
+                    versions: [{ ver: `v1 (${ratio})`, url: node.data.file_path, prompt: `Forked to ${ratio}` }],
+                    currentVersionIdx: 0
+                }
+            });
+            renderCanvasNodes();
+            appendBotChatMessage(`
+                <div style="font-weight:700; color:#38bdf8; font-size:0.78rem;">📐 Forked Aspect Ratio: ${escapeHtml(ratio)}</div>
+                <p style="margin:4px 0 0 0; font-size:0.8rem;">Spawned child card configured for <b>${escapeHtml(ratio)}</b> format on canvas.</p>
+                <div class="chat-preview-box">
+                    <img src="${node.data.file_path}">
+                    <div>
+                        <button class="chat-preview-btn" onclick="focusNode('${childId}')">🔍 Focus Ratio Card</button>
+                    </div>
+                </div>
+            `);
+        }
+
         async function quickReskinPalette(nodeId, paletteName) {
             const node = canvasNodes.find(n => n.id === nodeId);
             if (!node) return;
 
-            const newPrompt = `${node.data.prompt || 'SiteGround 3X Speed Boost UI'}. Make background ${paletteName.toLowerCase()}`;
+            let newPrompt = "";
+            let assetType = "speed";
+            if (paletteName === 'genz_vibecoder' || paletteName.toLowerCase().includes('vibecoder')) {
+                assetType = "genz_vibecoder";
+                newPrompt = `Official SiteGround Gen Z Vibe Coder: Ship AI MVPs at 3AM without crashes. 190ms TTFB on Google Cloud. Zero cold starts, no cap. ${node.data.prompt || ''}`;
+            } else if (paletteName === 'genz_creator' || paletteName.toLowerCase().includes('tiktok') || paletteName.toLowerCase().includes('creator')) {
+                assetType = "genz_creator";
+                newPrompt = `Official SiteGround TikTok Viral Drop Engine: Zero checkout lag during 10M+ viral traffic drops. 3X SuperCacher speed. ${node.data.prompt || ''}`;
+            } else if (paletteName === 'neo_brutalist' || paletteName.toLowerCase().includes('brutalist')) {
+                assetType = "neo_brutalist";
+                newPrompt = `Official SiteGround Neo Brutalism: Built different with 0 500 errors and 99.99% uptime. 83% promo blitz discount. ${node.data.prompt || ''}`;
+            } else {
+                newPrompt = `${node.data.prompt || 'SiteGround 3X Speed Boost UI'}. Make background ${paletteName.toLowerCase()}`;
+            }
             const activeProj = document.getElementById('project-select')?.value || 'proj_wp_speed';
 
             try {
                 const res = await fetch('/api/studio/images/regenerate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ asset_id: nodeId, asset_type: 'speed', prompt_text: newPrompt, old_url: node.data.file_path, project_id: activeProj })
+                    body: JSON.stringify({ asset_id: nodeId, asset_type: assetType, prompt_text: newPrompt, old_url: node.data.file_path, project_id: activeProj })
                 });
                 const data = await res.json();
                 if (data.status === 'success' && data.image_url) {
@@ -4111,12 +4334,7 @@
         function focusNode(nodeId) {
             const node = canvasNodes.find(n => n.id === nodeId);
             if (!node) return;
-            selectedNodeIds.clear();
-            selectedNodeIds.add(nodeId);
-            canvasPanX = 300 - (node.x * canvasZoom);
-            canvasPanY = 250 - (node.y * canvasZoom);
-            updateCanvasTransform();
-            renderCanvasNodes();
+            enterFocusMode(nodeId);
         }
 
         async function submitWorkbenchCopilotChat(overridePrompt = null) {
@@ -6410,6 +6628,19 @@
             renderCanvasNodes();
         }
 
+        function toggleSafetyDropdown(e) {
+            if (e) e.stopPropagation();
+            const dd = document.getElementById('safety-more-dropdown');
+            if (dd) dd.style.display = (dd.style.display === 'block') ? 'none' : 'block';
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('safety-more-dropdown');
+            if (dd && !e.target.closest('#safety-more-dropdown')) {
+                dd.style.display = 'none';
+            }
+        });
+
         function openRoiEconomicsModal() {
             const modal = document.getElementById('roi-economics-modal');
             if (modal) modal.style.display = 'flex';
@@ -6418,6 +6649,116 @@
         function closeRoiEconomicsModal() {
             const modal = document.getElementById('roi-economics-modal');
             if (modal) modal.style.display = 'none';
+        }
+
+        function openHyperpersonalizationModal() {
+            const modal = document.getElementById('hyperpersonalization-modal');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function closeHyperpersonalizationModal() {
+            const modal = document.getElementById('hyperpersonalization-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function selectGenerationalPersona(nodeId, personaId) {
+            const node = canvasNodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            const personaConfigs = {
+                genz_vibecoder: {
+                    goal: "Ship AI MVPs at 3AM with 190ms TTFB & zero cold starts",
+                    audience: "Gen Z Indie Hackers & Vibe Coders ($1,850 LTV)",
+                    feature: "Ultra-Fast Google Cloud Infrastructure"
+                },
+                genz_creator: {
+                    goal: "Zero checkout lag during 10M+ viral TikTok drops",
+                    audience: "TikTok Shop & Creator-Preneurs ($2,890 LTV)",
+                    feature: "3X SuperCacher Speed Boost"
+                },
+                neo_brutalist: {
+                    goal: "Built different with 0 500 errors and 99.99% uptime",
+                    audience: "Next-Gen Creative Agencies & Pop Brands ($1,450 LTV)",
+                    feature: "80% Off Managed WordPress Offer"
+                },
+                millennial_growth: {
+                    goal: "Boost checkout conversion by 24% with 3X NVMe speed",
+                    audience: "WooCommerce Merchants ($2,890 LTV)",
+                    feature: "3X SuperCacher Speed Boost"
+                },
+                enterprise_executive: {
+                    goal: "Enterprise Google Cloud security with 99.999% SLA",
+                    audience: "Enterprise Infrastructure Leads ($5,400 LTV)",
+                    feature: "Ultra-Fast Google Cloud Infrastructure"
+                }
+            };
+
+            const cfg = personaConfigs[personaId] || personaConfigs.genz_vibecoder;
+            node.data.goal = cfg.goal;
+            node.data.audience = cfg.audience;
+            node.data.feature = cfg.feature;
+            node.data.persona = personaId;
+
+            const goalInput = document.getElementById(`launch-goal-${nodeId}`);
+            if (goalInput) goalInput.value = cfg.goal;
+
+            renderCanvasNodes();
+            appendBotChatMessage(`
+                <div style="font-weight:700; color:#c084fc; font-size:0.78rem;">👥 Hyperpersonalization Persona Selected: ${escapeHtml(personaId)}</div>
+                <p style="margin:4px 0 0 0; font-size:0.8rem;">Strategic Brief & BigQuery Telemetry updated with <b>${escapeHtml(cfg.goal)}</b>.</p>
+            `);
+        }
+
+        async function applyHyperpersonalizedPersonaFromModal(personaId) {
+            closeHyperpersonalizationModal();
+            const activeProj = document.getElementById('project-select')?.value || 'proj_wp_speed';
+
+            try {
+                appendBotChatMessage(`
+                    <div style="font-weight:700; color:#c084fc; font-size:0.78rem;">👥 Synthesizing Hyperpersonalized Campaign (${escapeHtml(personaId)})...</div>
+                    <p style="margin:4px 0 0 0; font-size:0.8rem;">Generating tailored copy and custom generational visual assets.</p>
+                `);
+
+                const res = await fetch('/api/studio/hyperpersonalize/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        persona_id: personaId,
+                        project_id: activeProj
+                    })
+                });
+                const data = await res.json();
+                if (data.status === 'success' && data.image_url) {
+                    const newId = `img_hyper_${Date.now()}`;
+                    canvasNodes.push({
+                        id: newId,
+                        type: 'image',
+                        x: 820 + (Math.random() * 60),
+                        y: 120 + (Math.random() * 60),
+                        parentIds: [],
+                        data: {
+                            file_path: data.image_url,
+                            prompt: data.prompt_used,
+                            versions: [{ ver: `v1 (${personaId})`, url: data.image_url, prompt: data.prompt_used }],
+                            currentVersionIdx: 0
+                        }
+                    });
+                    renderCanvasNodes();
+
+                    appendBotChatMessage(`
+                        <div style="font-weight:700; color:var(--sg-green); font-size:0.78rem;">✨ Hyperpersonalized Asset Spawned on Canvas</div>
+                        <p style="margin:4px 0 0 0; font-size:0.8rem;">Persona: <b>${escapeHtml(personaId)}</b></p>
+                        <div class="chat-preview-box">
+                            <img src="${data.image_url}?t=${Date.now()}">
+                            <div>
+                                <button class="chat-preview-btn" onclick="focusNode('${newId}')">🔍 Focus Card</button>
+                            </div>
+                        </div>
+                    `);
+                }
+            } catch(e) {
+                console.error(e);
+            }
         }
 
         let dynamicRagDebounceTimer = null;
@@ -6503,24 +6844,35 @@
             selectedNodeIds.clear();
             selectedNodeIds.add(node.id);
 
-            // 1. Calculate Full-Frame Cinema Dynamic Zoom (Fills ~85% of central workspace)
-            const copilotSidebar = document.getElementById('copilot-sidebar-panel');
-            const isSidebarOpen = copilotSidebar && !copilotSidebar.classList.contains('copilot-sidebar-collapsed') && copilotSidebar.style.display !== 'none';
-            const leftMargin = isSidebarOpen ? (copilotSidebar.offsetWidth || 340) : 20;
-            const rightMargin = 440; // Slide-over inspector width
-            const availableW = Math.max(380, window.innerWidth - leftMargin - rightMargin);
-            const availableH = Math.max(300, window.innerHeight - 130); // Top bar (55px) + bottom HUD (75px)
+            // 1. Get exact container geometry (Canvas is inside infinite-canvas-container)
+            const container = document.getElementById('infinite-canvas-container');
+            const cWidth = container ? container.clientWidth : (window.innerWidth - 340);
+            const cHeight = container ? container.clientHeight : (window.innerHeight - 55);
 
-            const nodeW = node.width || (node.type === 'expansion_matrix' ? 480 : (node.type === 'image' ? 400 : (node.type === 'launcher' ? 480 : 450)));
-            const nodeH = node.height || (node.type === 'expansion_matrix' ? 480 : (node.type === 'launcher' ? 380 : 360));
+            // Inspector width is 440px on the right side of the window
+            const rightInspectorW = 440;
+            const bottomHudH = 75;
 
-            // Dynamic zoom factor to comfortably fill 82-86% of the available workspace
-            const zoomW = (availableW * 0.85) / nodeW;
-            const zoomH = (availableH * 0.85) / nodeH;
-            const targetZoom = Math.min(Math.max(1.35, Math.min(zoomW, zoomH)), 1.85);
+            // Available unobstructed space inside infinite-canvas-container
+            const visibleW = Math.max(300, cWidth - rightInspectorW);
+            const visibleH = Math.max(260, cHeight - bottomHudH);
 
-            const centerX = leftMargin + (availableW / 2);
-            const centerY = 55 + (availableH / 2);
+            // Center point in container-local coordinates
+            const centerX = visibleW / 2;
+            const centerY = visibleH / 2;
+
+            const el = document.getElementById('node-' + node.id);
+            const nodeW = (el && el.offsetWidth > 100) ? el.offsetWidth : (node.width || (node.type === 'expansion_matrix' ? 480 : (node.type === 'image' ? 400 : (node.type === 'launcher' ? 480 : 450))));
+            const nodeH = (el && el.offsetHeight > 100) ? el.offsetHeight : (node.height || (node.type === 'expansion_matrix' ? 480 : (node.type === 'launcher' ? 380 : 360)));
+
+            // Provide 48px clean padding so the node corners never touch or clip under borders
+            const safeW = Math.max(200, visibleW - 72);
+            const safeH = Math.max(200, visibleH - 72);
+
+            const zoomW = safeW / nodeW;
+            const zoomH = safeH / nodeH;
+            let targetZoom = Math.min(zoomW, zoomH);
+            targetZoom = Math.max(0.45, Math.min(targetZoom, 1.05));
 
             canvasZoom = targetZoom;
             canvasPanX = centerX - (node.x + nodeW / 2) * canvasZoom;
@@ -6542,8 +6894,10 @@
                     expansion_matrix: '⚡ 50+ Matrix',
                     master_video: '⚡ Master Ad Combiner'
                 };
-                document.getElementById('hud-node-badge').innerText = `${nodeTypeIcons[node.type] || 'Component'}`;
-                document.getElementById('hud-index-badge').innerText = `${idx + 1} / ${canvasNodes.length}`;
+                const badgeEl = document.getElementById('hud-node-badge');
+                if (badgeEl) badgeEl.innerText = `${nodeTypeIcons[node.type] || 'Component'}`;
+                const idxEl = document.getElementById('hud-index-badge');
+                if (idxEl) idxEl.innerText = `${idx + 1} / ${canvasNodes.length}`;
             }
 
             // 3. Open Slide-Over Studio Inspector Drawer & Populate Controls
