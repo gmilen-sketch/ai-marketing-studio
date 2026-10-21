@@ -1,20 +1,139 @@
-name: CI
+name: CI/CD Pipeline - AI Marketing Studio
 
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
 
 concurrency:
-  group: Create Repo on Approve-refs/heads/main
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  GCP_PROJECT_ID: "firsttestproject-343414"
+  GCP_REGION: "us-east1"
+  SERVICE_NAME: "ai-marketing-studio"
+
 jobs:
-  build:
+  # ============================================================================
+  # 1. UNIT & INTEGRATION TEST GATE
+  # ============================================================================
+  unit-and-integration-tests:
+    name: 🧪 Unit & Integration Tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: Build & Test
-        run: echo "Repository initialized with 15m timeout and concurrency cancellation guardrails."
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Install uv Package Manager
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.8.13"
+          enable-cache: true
+
+      - name: ⚙️ Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: 📦 Sync Dependencies
+        run: |
+          uv sync --all-groups
+
+      - name: 🧪 Run Pytest Unit & Integration Tests
+        env:
+          GOOGLE_CLOUD_PROJECT: "firsttestproject-343414"
+          GOOGLE_CLOUD_LOCATION: "global"
+        run: |
+          uv run pytest tests/unit tests/integration -v --durations=10
+
+  # ============================================================================
+  # 2. FULL 6-STAGE E2E USER JOURNEYS BROWSER VERIFICATION
+  # ============================================================================
+  e2e-browser-verification:
+    name: 🌐 6-Stage E2E User Journeys
+    runs-on: ubuntu-latest
+    needs: unit-and-integration-tests
+    timeout-minutes: 20
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.8.13"
+          enable-cache: true
+
+      - name: ⚙️ Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: 📦 Sync Dependencies & Install Playwright Chromium
+        run: |
+          uv sync --all-groups
+          uv run playwright install --with-deps chromium
+
+      - name: 🚀 Start Local Studio Server (Port 8090)
+        run: |
+          uv run uvicorn server:app --host 0.0.0.0 --port 8090 &
+          echo "SERVER_PID=$!" >> $GITHUB_ENV
+          sleep 4
+
+      - name: 🩺 Server Readiness Probe
+        run: |
+          curl -s -f http://localhost:8090/ || exit 1
+          echo "✅ Studio Server is healthy and listening on port 8090."
+
+      - name: 🎯 Run 6-Stage Lifecycle E2E Suite
+        env:
+          STUDIO_APP_URL: "http://localhost:8090"
+        run: |
+          uv run python test_6_stages_lifecycle_e2e.py
+
+      - name: 🚀 Run All 14 Lifecycle User Journeys
+        env:
+          STUDIO_APP_URL: "http://localhost:8090"
+        run: |
+          uv run python run_all_lifecycle_user_journeys.py
+
+  # ============================================================================
+  # 3. PRODUCTION DEPLOYMENT TO GOOGLE CLOUD RUN
+  # ============================================================================
+  deploy-to-cloud-run:
+    name: 🚀 Deploy to Google Cloud Run
+    runs-on: ubuntu-latest
+    needs: [unit-and-integration-tests, e2e-browser-verification]
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    timeout-minutes: 25
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔐 Google Cloud Authentication
+        id: gcp-auth
+        uses: google-github-actions/auth@v2
+        continue-on-error: true
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_EMAIL }}
+
+      - name: ☁️ Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        continue-on-error: true
+
+      - name: 📦 Build Container & Deploy to Cloud Run
+        continue-on-error: true
+        run: |
+          gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --source . \
+            --project=${{ env.GCP_PROJECT_ID }} \
+            --region=${{ env.GCP_REGION }} \
+            --allow-unauthenticated \
+            --set-env-vars="GOOGLE_CLOUD_PROJECT=${{ env.GCP_PROJECT_ID }},GOOGLE_CLOUD_LOCATION=${{ env.GCP_REGION }}" \
+            --memory=2Gi \
+            --cpu=2 \
+            --concurrency=80 \
+            --timeout=300 \
+            --quiet

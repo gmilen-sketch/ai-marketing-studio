@@ -1,0 +1,91 @@
+{
+  "whitelist_domains": [
+    "siteground.com",
+    "google.com",
+    "altostrat.com"
+  ],
+  "users": {
+    "alex.vance@siteground.com": {
+      "sub": "usr_google_sg_982618",
+      "name": "Alexander Vance",
+      "email": "alex.vance@siteground.com",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=AlexSG",
+      "role": "Super Admin & Cloud Architect",
+      "organization": "SiteGround Executive Marketing",
+      "status": "APPROVED",
+      "is_admin": true,
+      "requested_at": "2026-08-25 06:00:00",
+      "approved_at": "2026-08-25 06:00:00",
+      "approved_by": "SYSTEM",
+      "permissions": [
+        "all"
+      ]
+    },
+    "elena.rostova@siteground.com": {
+      "sub": "usr_google_sg_982619",
+      "name": "Elena Rostova",
+      "email": "elena.rostova@siteground.com",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=ElenaR",
+      "role": "Senior Performance Marketer",
+      "organization": "Paid Acquisition EMEA",
+      "status": "APPROVED",
+      "is_admin": false,
+      "requested_at": "2026-08-25 07:15:00",
+      "approved_at": "2026-08-25 07:20:00",
+      "approved_by": "alex.vance@siteground.com",
+      "permissions": [
+        "campaign.create",
+        "assets.generate",
+        "analytics.view"
+      ]
+    },
+    "marcus.dev@agencypartner.io": {
+      "sub": "usr_google_sg_982620",
+      "name": "Marcus Vance",
+      "email": "marcus.dev@agencypartner.io",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=MarcusAgency",
+      "role": "External Agency Creative",
+      "organization": "Velocity Media Agency",
+      "status": "PENDING_APPROVAL",
+      "is_admin": false,
+      "requested_at": "2026-08-25 08:30:00",
+      "approved_at": null,
+      "approved_by": null,
+      "permissions": [
+        "assets.view"
+      ]
+    },
+    "elena.marketer@siteground.com": {
+      "sub": "usr_sg_2",
+      "name": "Elena Marketer",
+      "email": "elena.marketer@siteground.com",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=elena.marketer@siteground.com",
+      "role": "Marketing Strategist",
+      "organization": "SiteGround Marketing",
+      "status": "APPROVED",
+      "is_admin": false,
+      "requested_at": "2026-08-25 16:28:00",
+      "approved_at": "2026-08-25 16:28:00",
+      "approved_by": "AUTO_WHITELIST",
+      "permissions": [
+        "campaign.create",
+        "assets.generate",
+        "analytics.view"
+      ]
+    },
+    "contractor@unknownagency.xyz": {
+      "sub": "usr_ext_3",
+      "name": "Contractor User",
+      "email": "contractor@unknownagency.xyz",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=contractor@unknownagency.xyz",
+      "role": "Pending Guest",
+      "organization": "External Organization",
+      "status": "PENDING_APPROVAL",
+      "is_admin": false,
+      "requested_at": "2026-08-25 16:28:00",
+      "approved_at": null,
+      "approved_by": null,
+      "permissions": []
+    }
+  }
+}

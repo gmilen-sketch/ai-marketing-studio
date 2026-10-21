@@ -2,11 +2,13 @@ import os
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from app.studio_api import router as studio_router
+from app.auth import router as auth_router
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = FastAPI(title="CloudHost AI Marketing Studio")
 app.include_router(studio_router)
+app.include_router(auth_router)
 
 @app.get("/")
 @app.get("/studio")

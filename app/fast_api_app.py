@@ -30,6 +30,7 @@ from app.app_utils.a2a import attach_a2a_routes
 from app.app_utils.telemetry import setup_telemetry
 from app.app_utils.typing import Feedback
 from app.studio_api import router as studio_router
+from app.auth import router as auth_router
 
 load_dotenv()
 setup_telemetry()
@@ -169,6 +170,7 @@ app.description = "API for interacting with the Agent test-quick-project"
 
 
 app.include_router(studio_router)
+app.include_router(auth_router)
 
 
 @app.get("/")

@@ -65,7 +65,7 @@ def generate_siteground_script(campaign_brief: str, category: str) -> str:
 
     try:
         response = client.models.generate_content(
-            model="gemini-3.7-flash", contents=[prompt]
+            model="gemini-3.8-flash", contents=[prompt]
         )
     except Exception:
         response = client.models.generate_content(
@@ -264,7 +264,7 @@ def compile_voiceover_and_video(
 root_agent = Agent(
     name="cloud_hosting_video_producer",
     model=Gemini(
-        model="gemini-3.7-flash",
+        model="gemini-3.8-flash",
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
     instruction="""

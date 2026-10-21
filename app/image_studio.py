@@ -172,7 +172,7 @@ def get_gemini_campaign_copy(prompt_text: str) -> dict:
         )
         try:
             response = client.models.generate_content(
-                model='gemini-3.7-flash',
+                model='gemini-3.8-flash',
                 contents=f"Generate marketing ad banner copy for this prompt: '{prompt_text}'. Respect any color rules specified (such as 'no red' or 'white background').",
                 config=dict(
                     system_instruction=system_instruction,

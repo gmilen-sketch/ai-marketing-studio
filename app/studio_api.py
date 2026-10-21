@@ -385,7 +385,7 @@ async def generate_scripts(request: Request):
         client = Client()
         try:
             return client.models.generate_content(
-                model="gemini-3.7-flash",
+                model="gemini-3.8-flash",
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json"
@@ -963,7 +963,7 @@ async def stitch_videos(request: Request):
         client = Client()
         try:
             omni_res = client.models.generate_content(
-                model="gemini-3.7-flash",
+                model="gemini-3.8-flash",
                 contents=omni_prompt,
                 config=types.GenerateContentConfig(response_mime_type="application/json")
             )
@@ -1211,7 +1211,7 @@ async def synthesize_audio(request: Request):
                 )
                 try:
                     res = client.models.generate_content(
-                        model="gemini-3.7-flash",
+                        model="gemini-3.8-flash",
                         contents=translation_prompt,
                     )
                 except Exception:
@@ -1993,6 +1993,285 @@ async def studio_assistant(request: Request):
             "action": "info",
             "reply": f"🤖 **SiteGround AI Studio Assistant**: I received your request: \"{message}\".\n\n**Try typing commands like**:\n- `Generate 3 narratives for 3X Speed Boost`\n- `Generate pictures for Narrative 1`\n- `Update picture prompt to 3X speed gauge glowing green`\n- `From pictures 1 and 2 create video clip showing speed acceleration`\n- `Stitch video clips into master ad`\n- `Deploy campaign to Google Ads`"
         }
+
+
+# ==============================================================================
+# STAGE 1: STRATEGY ENGINE ENDPOINTS
+# ==============================================================================
+@router.post("/strategy/dunford")
+async def api_dunford_positioning(request: Request):
+    from app.strategy_engine import generate_dunford_positioning
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_dunford_positioning(
+        product_name=body.get("product_name", "SiteGround Cloud & Managed WordPress"),
+        feature_focus=body.get("feature_focus", "3X SuperCacher & Ultra NVMe Storage"),
+        target_audience=body.get("target_audience", "US High-Traffic WooCommerce Stores"),
+        competitor_ref=body.get("competitor_ref", "Bluehost & WP Engine"),
+        campaign_goal=body.get("campaign_goal", "Win 20% market share and reduce customer churn")
+    )
+
+
+@router.post("/strategy/tows")
+async def api_tows_matrix(request: Request):
+    from app.strategy_engine import generate_tows_matrix
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_tows_matrix(
+        product_name=body.get("product_name", "SiteGround Cloud"),
+        market_context=body.get("market_context", "Growing e-commerce, Core Web Vitals SEO importance, rising cloud prices")
+    )
+
+
+@router.post("/strategy/5s_objectives")
+async def api_5s_objectives(request: Request):
+    from app.strategy_engine import generate_5s_objectives
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_5s_objectives(
+        campaign_goal=body.get("campaign_goal", "Win 20% market share and increase agency subscriptions")
+    )
+
+
+# ==============================================================================
+# STAGE 2: CREATIVE BRIEFING ENDPOINTS
+# ==============================================================================
+@router.post("/briefs/master")
+async def api_master_creative_brief(request: Request):
+    from app.briefing_engine import generate_master_creative_brief
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_master_creative_brief(
+        campaign_name=body.get("campaign_name", "SiteGround Speed Blitz 2026"),
+        product_focus=body.get("product_focus", "3X SuperCacher & NVMe Storage"),
+        target_audience=body.get("target_audience", "US High-Traffic WooCommerce Stores"),
+        positioning_input=body.get("positioning_input", None)
+    )
+
+
+@router.get("/briefs/spec_matrix")
+async def api_deliverable_spec_matrix():
+    from app.briefing_engine import generate_deliverable_spec_matrix
+    return {"matrix": generate_deliverable_spec_matrix()}
+
+
+@router.get("/briefs/raci")
+async def api_raci_matrix():
+    from app.briefing_engine import generate_raci_matrix
+    return generate_raci_matrix()
+
+
+@router.post("/briefs/export_markdown")
+async def api_export_executive_brief_markdown(request: Request):
+    from app.briefing_engine import (
+        format_executive_brief_markdown,
+        generate_master_creative_brief,
+        generate_raci_matrix
+    )
+    from app.strategy_engine import generate_dunford_positioning, generate_tows_matrix
+    
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    camp_name = body.get("campaign_name", "SiteGround Speed Blitz 2026")
+    dunford = body.get("dunford_positioning") or generate_dunford_positioning()
+    brief = body.get("master_brief") or generate_master_creative_brief(campaign_name=camp_name)
+    tows = body.get("tows_matrix") or generate_tows_matrix()
+    raci = body.get("raci_matrix") or generate_raci_matrix()
+
+    md_content = format_executive_brief_markdown(camp_name, dunford, brief, tows, raci)
+    return {
+        "status": "success",
+        "campaign_name": camp_name,
+        "filename": f"executive_brief_{camp_name.lower().replace(' ', '_')}.md",
+        "markdown_content": md_content
+    }
+
+
+# ==============================================================================
+# STAGE 4: MARTECH & PRIVACY ENDPOINTS
+# ==============================================================================
+@router.post("/martech/consent_mode")
+async def api_consent_mode(request: Request):
+    from app.martech_engine import generate_consent_mode_v2_snippet
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    mode = body.get("mode", "advanced")
+    return generate_consent_mode_v2_snippet(mode=mode)
+
+
+@router.get("/martech/sgtm_container")
+async def api_sgtm_container():
+    from app.martech_engine import generate_sgtm_container_json
+    return generate_sgtm_container_json()
+
+
+@router.post("/martech/utm_taxonomy")
+async def api_utm_taxonomy(request: Request):
+    from app.martech_engine import generate_utm_taxonomy_sheet
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_utm_taxonomy_sheet(
+        campaign_name=body.get("campaign_name", "speed_blitz_2026"),
+        base_url=body.get("base_url", "https://siteground.com/special-wp-speed")
+    )
+
+
+# ==============================================================================
+# STAGE 5: EXECUTION & LIFECYCLE ENDPOINTS
+# ==============================================================================
+@router.post("/execution/flighting")
+async def api_race_flighting(request: Request):
+    from app.execution_engine import generate_race_flighting_schedule
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_race_flighting_schedule(
+        total_budget_usd=float(body.get("total_budget_usd", 25000.0)),
+        flight_duration_weeks=int(body.get("flight_duration_weeks", 4))
+    )
+
+
+@router.post("/execution/lifecycle_emails")
+async def api_crm_lifecycle_emails(request: Request):
+    from app.execution_engine import generate_crm_lifecycle_emails
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_crm_lifecycle_emails(
+        campaign_name=body.get("campaign_name", "SiteGround Speed Blitz"),
+        product_focus=body.get("product_focus", "3X SuperCacher & Ultra NVMe")
+    )
+
+
+@router.get("/execution/dco_feed")
+async def api_dco_catalog_feed():
+    from app.execution_engine import generate_dco_catalog_feed
+    return generate_dco_catalog_feed()
+
+
+# ==============================================================================
+# STAGE 6: TRIANGULATION & MEASUREMENT ENDPOINTS
+# ==============================================================================
+@router.post("/measurement/lift_study")
+async def api_incremental_lift_study(request: Request):
+    from app.measurement_engine import calculate_incremental_lift
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return calculate_incremental_lift(
+        test_market_revenue=float(body.get("test_market_revenue", 148500.0)),
+        control_market_revenue=float(body.get("control_market_revenue", 112000.0)),
+        campaign_media_spend=float(body.get("campaign_spend", 18500.0)),
+        confidence_level=float(body.get("confidence_level", 0.95))
+    )
+
+
+@router.get("/measurement/triangulated_dashboard")
+async def api_triangulated_dashboard():
+    from app.measurement_engine import generate_triangulated_dashboard
+    return generate_triangulated_dashboard()
+
+
+@router.post("/measurement/creative_fatigue")
+async def api_creative_fatigue(request: Request):
+    from app.measurement_engine import predict_creative_fatigue
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return predict_creative_fatigue(
+        initial_ctr=float(body.get("initial_ctr", 0.088)),
+        daily_impressions=int(body.get("daily_impressions", 45000)),
+        audience_pool_size=int(body.get("audience_pool_size", 350000))
+    )
+
+
+@router.post("/measurement/post_mortem")
+async def api_post_mortem_report(request: Request):
+    from app.measurement_engine import generate_post_mortem_report
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_post_mortem_report(
+        campaign_name=body.get("campaign_name", "SiteGround Speed Blitz 2026")
+    )
+
+
+# ==============================================================================
+# MASTER 6-STAGE FULL FUNNEL CASCADE ENDPOINT
+# ==============================================================================
+@router.post("/pipeline/cascade_all")
+async def api_cascade_all_stages(request: Request):
+    """Executes full-funnel autonomous generation across all 6 stages simultaneously."""
+    from app.strategy_engine import generate_dunford_positioning, generate_tows_matrix, generate_5s_objectives
+    from app.briefing_engine import generate_master_creative_brief, generate_deliverable_spec_matrix, generate_raci_matrix
+    from app.martech_engine import generate_consent_mode_v2_snippet, generate_sgtm_container_json, generate_utm_taxonomy_sheet
+    from app.execution_engine import generate_race_flighting_schedule, generate_crm_lifecycle_emails, generate_dco_catalog_feed
+    from app.measurement_engine import calculate_incremental_lift, generate_triangulated_dashboard, predict_creative_fatigue, generate_post_mortem_report
+    
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    camp_name = body.get("campaign_name", "SiteGround Speed Blitz 2026")
+    feat = body.get("feature", "3X SuperCacher & NVMe Storage")
+    aud = body.get("audience", "US High-Traffic WooCommerce Stores")
+
+    # Stage 1: Strategy
+    dunford = generate_dunford_positioning(feature_focus=feat, target_audience=aud)
+    tows = generate_tows_matrix()
+    objs_5s = generate_5s_objectives()
+
+    # Stage 2: Briefing
+    brief = generate_master_creative_brief(campaign_name=camp_name, product_focus=feat, target_audience=aud, positioning_input=dunford)
+    specs = generate_deliverable_spec_matrix()
+    raci = generate_raci_matrix()
+
+    # Stage 4: MarTech
+    consent = generate_consent_mode_v2_snippet(mode="advanced")
+    sgtm = generate_sgtm_container_json()
+    utm = generate_utm_taxonomy_sheet(campaign_name=camp_name.lower().replace(" ", "_"))
+
+    # Stage 5: Execution
+    flighting = generate_race_flighting_schedule()
+    emails = generate_crm_lifecycle_emails(campaign_name=camp_name, product_focus=feat)
+    dco = generate_dco_catalog_feed()
+
+    # Stage 6: Triangulation
+    lift = calculate_incremental_lift()
+    triangulation = generate_triangulated_dashboard()
+    fatigue = predict_creative_fatigue()
+    post_mortem = generate_post_mortem_report(campaign_name=camp_name)
+
+    return {
+        "status": "success",
+        "pipeline_status": "FULL_CASCADE_COMPLETE",
+        "campaign_name": camp_name,
+        "stages": {
+            "stage_1_strategy": {"dunford": dunford, "tows": tows, "objectives_5s": objs_5s},
+            "stage_2_briefing": {"master_brief": brief, "specs": specs, "raci": raci},
+            "stage_4_martech": {"consent_mode_v2": consent, "sgtm_container": sgtm, "utm_taxonomy": utm},
+            "stage_5_execution": {"flighting": flighting, "lifecycle_emails": emails, "dco_feed": dco},
+            "stage_6_measurement": {"lift_study": lift, "triangulated_dashboard": triangulation, "fatigue": fatigue, "post_mortem": post_mortem}
+        }
+    }
+
+
+# ==============================================================================
+# DYNAMIC BIGQUERY RAG & INTERACTIVE CREATIVE CUSTOMIZATION ENDPOINTS
+# ==============================================================================
+@router.post("/strategy/dunford/query_bigquery")
+async def api_query_bigquery_strategy(request: Request):
+    from app.strategy_engine import generate_dunford_positioning
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_dunford_positioning(
+        product_name=body.get("product_name", "SiteGround Cloud"),
+        feature_focus=body.get("feature_focus", "3X SuperCacher & NVMe Storage"),
+        target_audience=body.get("target_audience", "US High-Traffic WooCommerce Stores"),
+        competitor_ref=body.get("competitor_ref", "Bluehost & WP Engine"),
+        campaign_goal=body.get("campaign_goal", "Win 20% market share"),
+        custom_prompt=body.get("custom_prompt", "")
+    )
+
+
+@router.post("/execution/emails/edit_step")
+async def api_edit_email_step(request: Request):
+    from app.execution_engine import generate_single_email_step_ai
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    step_num = int(body.get("step_number", 1))
+    prompt_txt = body.get("prompt", "")
+    prod = body.get("product_focus", "3X SuperCacher & Ultra NVMe")
+    tone = body.get("tone", "Empathetic Technical Expert")
+    return generate_single_email_step_ai(step_number=step_num, prompt_instruction=prompt_txt, product_focus=prod, tone=tone)
+
+
+@router.post("/execution/flighting/optimize_ltv")
+async def api_optimize_race_flighting(request: Request):
+    from app.execution_engine import optimize_race_flighting_from_bigquery
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    budget = float(body.get("total_budget_usd", 25000.0))
+    weeks = int(body.get("flight_duration_weeks", 4))
+    return optimize_race_flighting_from_bigquery(total_budget_usd=budget, flight_duration_weeks=weeks)
+
 
 
 

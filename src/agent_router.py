@@ -22,7 +22,7 @@ class SiteGroundVideoAgentNode(BaseNode):
         self._client = genai.Client()
         self._bq_client = bigquery.Client()
         self._script_model = "gemini-3.8-flash"
-        self._reasoning_model = "gemini-4-argon"
+        self._reasoning_model = "gemini-3.5-pro"
         self._video_model = "veo-3.1-lite"
         self._editor_model = "gemini-3.8-flash"
 
