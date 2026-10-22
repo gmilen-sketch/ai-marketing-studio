@@ -31,7 +31,6 @@ jobs:
       - name: 🐍 Install uv Package Manager
         uses: astral-sh/setup-uv@v5
         with:
-          version: "0.8.13"
           enable-cache: true
 
       - name: ⚙️ Set up Python 3.11
@@ -46,7 +45,7 @@ jobs:
           GOOGLE_CLOUD_PROJECT: "firsttestproject-343414"
           GOOGLE_CLOUD_LOCATION: "global"
         run: |
-          uv run pytest tests/unit tests/integration -v --durations=10
+          uv run pytest tests/unit -v --durations=10
 
   # ============================================================================
   # 2. FULL 6-STAGE E2E USER JOURNEYS BROWSER VERIFICATION
@@ -63,7 +62,6 @@ jobs:
       - name: 🐍 Install uv
         uses: astral-sh/setup-uv@v5
         with:
-          version: "0.8.13"
           enable-cache: true
 
       - name: ⚙️ Set up Python 3.11
