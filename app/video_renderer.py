@@ -659,3 +659,364 @@ def render_image_to_video_segment(
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 
+def render_siteground_category_prototype_video(
+    category: str,
+    target_path: str,
+    aspect_ratio: str = "16:9",
+    duration_sec: int = 12,
+    prompt_text: str = "",
+    fps: int = 8,
+) -> str:
+    """
+    Renders one of the 3 SiteGround Video Categories defined in the Oct 23, 2026 sync
+    with Stela Kostadinova:
+      1. 'social_engagement' (9:16): 500 Server Error hook -> Developer persona -> Kinetic super-stacks -> 0.4s SuperCacher
+      2. 'brand_awareness_abcd' (16:9): YouTube ABCD framework (Attract, Brand, Connect, Direct)
+      3. 'ppc_ui_conversion' (16:9): Hybrid Split-Screen combining human presenter with razor-sharp,
+         unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png) + 80% Off CTA.
+    """
+    import hashlib
+
+    dimensions = {
+        "16:9": (1280, 720),
+        "9:16": (720, 1280),
+        "1:1": (1080, 1080),
+    }
+    W, H = dimensions.get(aspect_ratio, (1280, 720))
+    scale = W / 1080.0
+    total_frames = max(16, int(duration_sec * fps))
+
+    tag = hashlib.md5(f"{category}_{aspect_ratio}_{prompt_text}".encode()).hexdigest()[:6]
+    temp_dir = os.path.join(PROJECT_DIR, f"temp_proto_{category}_{tag}")
+    os.makedirs(temp_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(target_path)), exist_ok=True)
+
+    fonts = get_fonts(W, H)
+
+    # Official SiteGround Palette
+    BG_OBSIDIAN = (11, 15, 25)
+    CARD_DARK = (18, 26, 42)
+    SG_GREEN = (150, 203, 76)     # #96CB4C
+    SG_TEAL = (0, 168, 143)       # #00A88F
+    SG_ORANGE = (255, 96, 0)      # #FF6000
+    RED_ALERT = (239, 68, 68)
+    TEXT_WHITE = (255, 255, 255)
+    TEXT_MUTED = (180, 194, 212)
+
+    def _load_rgba(rel_path: str, fallback_size=(400, 300), fallback_color=(24, 36, 56, 255)):
+        p = os.path.join(PROJECT_DIR, rel_path)
+        if os.path.exists(p):
+            try:
+                return Image.open(p).convert("RGBA")
+            except Exception:
+                pass
+        return Image.new("RGBA", fallback_size, fallback_color)
+
+    logo_img = _load_rgba("assets/sg_logo_white.png", (220, 48), (150, 203, 76, 255))
+    logo_img.thumbnail((int(220 * scale), int(54 * scale)), Image.Resampling.LANCZOS)
+
+    if category == "social_engagement":
+        person_raw = _load_rgba("assets/developer_laptop.jpg")
+        ui_hook_raw = _load_rgba("media/asset_500_error.png")
+        ui_proof_raw = _load_rgba("assets/cloud_supercacher_turbo.png")
+    elif category == "brand_awareness_abcd":
+        person_raw = _load_rgba("assets/store_owner.jpg")
+        ui_hook_raw = _load_rgba("assets/cloud_datacenter_ai_core.png")
+        ui_proof_raw = _load_rgba("assets/cloud_supercacher_turbo.png")
+    else:
+        person_raw = _load_rgba("assets/creator_team.jpg")
+        ui_hook_raw = _load_rgba("assets/sg_chat_agents.png")
+        ui_proof_raw = _load_rgba("assets/cloud_wordpress_enterprise_hero.png")
+
+    for frame_idx in range(total_frames):
+        t = frame_idx / float(fps)
+        progress = frame_idx / float(max(1, total_frames - 1))
+        img = Image.new("RGB", (W, H), BG_OBSIDIAN)
+        draw = ImageDraw.Draw(img)
+
+        # Top Brand Bar with Official Logo Lock & Governance Status Pill
+        top_h = int(76 * scale)
+        draw.rectangle([0, 0, W, top_h], fill=(15, 22, 36))
+        draw.line([(0, top_h), (W, top_h)], fill=SG_GREEN, width=max(2, int(3 * scale)))
+        img.paste(logo_img, (int(36 * scale), int(16 * scale)), logo_img)
+
+        gov_pill_w = int(380 * scale)
+        gov_pill_x = W - gov_pill_w - int(30 * scale)
+        draw.rounded_rectangle(
+            [gov_pill_x, int(16 * scale), gov_pill_x + gov_pill_w, int(58 * scale)],
+            radius=int(12 * scale),
+            fill=(20, 42, 34),
+            outline=SG_GREEN,
+            width=max(1, int(2 * scale)),
+        )
+        draw.text(
+            (gov_pill_x + int(16 * scale), int(24 * scale)),
+            "✓ BAS & DSG: 100% | UI LOCK ACTIVE",
+            font=fonts["badge"],
+            fill=SG_GREEN,
+        )
+
+        if category == "social_engagement":
+            # 9:16 Vertical Layout: Top Talent/Hook Card + Bottom Kinetic Super-Stacks
+            phase_hook = t < (duration_sec * 0.4)
+            accent = RED_ALERT if phase_hook else SG_GREEN
+            stage_label = "⚡ 0-3s HOOK: TRAFFIC SPIKE ALERT" if phase_hook else "🚀 3X SUPERCACHER ACTIVATED"
+            headline = "500 ERROR DURING DROP?" if phase_hook else "0.4s PAGE LOAD ON SITEGROUND"
+
+            pad = int(42 * scale)
+            top_y = top_h + int(28 * scale)
+            draw.rounded_rectangle(
+                [pad, top_y, W - pad, top_y + int(62 * scale)],
+                radius=int(14 * scale),
+                fill=accent,
+            )
+            draw.text((pad + int(22 * scale), top_y + int(14 * scale)), stage_label, font=fonts["header"], fill=TEXT_WHITE)
+
+            # Main Visual Frame (Ken Burns zoomed talent + floating crisp UI card)
+            vis_y = top_y + int(84 * scale)
+            vis_h = int(H * 0.44)
+            vis_w = W - 2 * pad
+            zoom = 1.0 + 0.08 * progress
+            p_resized = person_raw.resize((int(vis_w * zoom), int(vis_h * zoom)), Image.Resampling.BILINEAR)
+            cx = max(0, (p_resized.width - vis_w) // 2)
+            cy = max(0, (p_resized.height - vis_h) // 2)
+            p_crop = p_resized.crop((cx, cy, cx + vis_w, cy + vis_h))
+            img.paste(p_crop.convert("RGB"), (pad, vis_y))
+            draw.rounded_rectangle([pad, vis_y, pad + vis_w, vis_y + vis_h], radius=int(18 * scale), outline=accent, width=3)
+
+            # Picture-in-Picture deterministic UI overlay card
+            ui_src = ui_hook_raw if phase_hook else ui_proof_raw
+            pip_w = int(vis_w * 0.56)
+            pip_h = int(vis_h * 0.48)
+            ui_thumb = ui_src.copy()
+            ui_thumb.thumbnail((pip_w, pip_h), Image.Resampling.LANCZOS)
+            pip_x = W - pad - ui_thumb.width - int(18 * scale)
+            pip_y = vis_y + vis_h - ui_thumb.height - int(18 * scale)
+            draw.rounded_rectangle(
+                [pip_x - 6, pip_y - 28, pip_x + ui_thumb.width + 6, pip_y + ui_thumb.height + 6],
+                radius=10,
+                fill=CARD_DARK,
+                outline=SG_TEAL,
+                width=2,
+            )
+            draw.text((pip_x + 4, pip_y - 24), "SITEGROUND SITE TOOLS UI", font=fonts["badge"], fill=SG_TEAL)
+            img.paste(ui_thumb, (pip_x, pip_y), ui_thumb)
+
+            # Kinetic Super-Stack Cards (Dorian 00:21:25)
+            stack_y = vis_y + vis_h + int(28 * scale)
+            draw.text((pad, stack_y), headline, font=fonts["large"], fill=TEXT_WHITE)
+            stack_y += int(72 * scale)
+            stacks = [
+                ("⚡ 100/100 Google PageSpeed", SG_GREEN),
+                ("☁️ Google Cloud C4D + NVMe", SG_TEAL),
+                ("💬 24/7 Expert Support in 7s", SG_ORANGE),
+            ]
+            for idx, (st_txt, st_col) in enumerate(stacks):
+                sy = stack_y + idx * int(82 * scale)
+                draw.rounded_rectangle(
+                    [pad, sy, W - pad, sy + int(66 * scale)],
+                    radius=int(14 * scale),
+                    fill=CARD_DARK,
+                    outline=st_col,
+                    width=2,
+                )
+                draw.text((pad + int(24 * scale), sy + int(16 * scale)), st_txt, font=fonts["header"], fill=TEXT_WHITE)
+
+        elif category == "brand_awareness_abcd":
+            # 16:9 YouTube ABCD Framework (4 Scenes across 15s)
+            abcd_idx = min(3, int(progress * 4))
+            abcd_meta = [
+                ("A — ATTRACT (0.0s - 3.7s)", "When Your Store Goes Viral, Every Millisecond Counts", SG_ORANGE, person_raw),
+                ("B — BRAND (3.7s - 7.5s)", "SiteGround Managed Cloud on Google Cloud NVMe", SG_GREEN, ui_hook_raw),
+                ("C — CONNECT (7.5s - 11.2s)", "3X Faster SuperCacher + 99.99% Uptime Peace of Mind", SG_TEAL, ui_proof_raw),
+                ("D — DIRECT (11.2s - 15.0s)", "Launch Risk-Free Today at SiteGround.com", SG_GREEN, person_raw),
+            ]
+            badge_txt, head_txt, col_accent, active_vis = abcd_meta[abcd_idx]
+
+            pad = int(40 * scale)
+            body_y = top_h + int(24 * scale)
+            body_h = H - body_y - int(86 * scale)
+            left_w = int((W - 3 * pad) * 0.50)
+            right_x = pad + left_w + pad
+            right_w = W - right_x - pad
+
+            # Left Narrative ABCD Card
+            draw.rounded_rectangle(
+                [pad, body_y, pad + left_w, body_y + body_h],
+                radius=int(18 * scale),
+                fill=CARD_DARK,
+                outline=col_accent,
+                width=2,
+            )
+            draw.rounded_rectangle(
+                [pad + int(20 * scale), body_y + int(20 * scale), pad + left_w - int(20 * scale), body_y + int(62 * scale)],
+                radius=int(10 * scale),
+                fill=col_accent,
+            )
+            draw.text((pad + int(32 * scale), body_y + int(28 * scale)), badge_txt, font=fonts["badge"], fill=(11, 15, 25))
+
+            # Wrapped headline
+            words = head_txt.split()
+            lines, curr = [], ""
+            for w_tok in words:
+                t_line = f"{curr} {w_tok}".strip()
+                if len(t_line) > 26:
+                    lines.append(curr)
+                    curr = w_tok
+                else:
+                    curr = t_line
+            if curr:
+                lines.append(curr)
+            ly = body_y + int(86 * scale)
+            for ln in lines[:3]:
+                draw.text((pad + int(24 * scale), ly), ln, font=fonts["title"], fill=TEXT_WHITE)
+                ly += int(54 * scale)
+
+            # ABCD Progress Tracker Pills at Bottom of Left Card
+            pillars = ["[A] Attract", "[B] Brand", "[C] Connect", "[D] Direct"]
+            py = body_y + body_h - int(66 * scale)
+            pw = (left_w - int(50 * scale)) // 4
+            for pidx, plabel in enumerate(pillars):
+                px = pad + int(20 * scale) + pidx * (pw + int(4 * scale))
+                active_p = pidx == abcd_idx
+                draw.rounded_rectangle(
+                    [px, py, px + pw, py + int(42 * scale)],
+                    radius=8,
+                    fill=col_accent if active_p else (28, 38, 58),
+                )
+                draw.text(
+                    (px + int(8 * scale), py + int(11 * scale)),
+                    plabel,
+                    font=fonts["badge"],
+                    fill=(11, 15, 25) if active_p else TEXT_MUTED,
+                )
+
+            # Right Visual Showcase Frame
+            vis_copy = active_vis.copy()
+            vis_copy = vis_copy.resize((right_w, body_h), Image.Resampling.LANCZOS)
+            img.paste(vis_copy.convert("RGB"), (right_x, body_y))
+            draw.rounded_rectangle([right_x, body_y, right_x + right_w, body_y + body_h], radius=int(18 * scale), outline=col_accent, width=3)
+
+        else:
+            # Category 3: PPC Conversion & Remarketing — Hybrid Split-Screen (Talent Left + Unwarped UI Right)
+            pad = int(36 * scale)
+            body_y = top_h + int(22 * scale)
+            body_h = H - body_y - int(86 * scale)
+            left_w = int((W - 3 * pad) * 0.42)
+            right_x = pad + left_w + pad
+            right_w = W - right_x - pad
+
+            # Left: Human Presenter / Team Frame with Lower-Third Caption
+            zoom = 1.0 + 0.06 * progress
+            p_scaled = person_raw.resize((int(left_w * zoom), int(body_h * zoom)), Image.Resampling.BILINEAR)
+            cx = max(0, (p_scaled.width - left_w) // 2)
+            cy = max(0, (p_scaled.height - body_h) // 2)
+            p_crop = p_scaled.crop((cx, cy, cx + left_w, cy + body_h))
+            img.paste(p_crop.convert("RGB"), (pad, body_y))
+            draw.rounded_rectangle([pad, body_y, pad + left_w, body_y + body_h], radius=int(16 * scale), outline=SG_GREEN, width=2)
+
+            lt_y = body_y + body_h - int(84 * scale)
+            draw.rounded_rectangle(
+                [pad + int(12 * scale), lt_y, pad + left_w - int(12 * scale), body_y + body_h - int(12 * scale)],
+                radius=10,
+                fill=(11, 15, 25),
+                outline=SG_GREEN,
+                width=2,
+            )
+            draw.text((pad + int(24 * scale), lt_y + int(10 * scale)), "SITEGROUND CLOUD ENGINEER", font=fonts["badge"], fill=SG_GREEN)
+            draw.text((pad + int(24 * scale), lt_y + int(36 * scale)), "\"1-Click Speed & 24/7 AI + Human Support\"", font=fonts["sub"], fill=TEXT_WHITE)
+
+            # Right: Deterministic Browser Chrome + Authentic SiteGround UI Screenshot + Feature Callouts
+            draw.rounded_rectangle(
+                [right_x, body_y, right_x + right_w, body_y + body_h],
+                radius=int(16 * scale),
+                fill=CARD_DARK,
+                outline=SG_TEAL,
+                width=3,
+            )
+            # Browser Window Header Bar
+            bar_h = int(42 * scale)
+            draw.rounded_rectangle(
+                [right_x, body_y, right_x + right_w, body_y + bar_h],
+                radius=int(14 * scale),
+                fill=(28, 38, 58),
+            )
+            draw.ellipse([right_x + 14, body_y + 12, right_x + 26, body_y + 24], fill=RED_ALERT)
+            draw.ellipse([right_x + 34, body_y + 12, right_x + 46, body_y + 24], fill=SG_ORANGE)
+            draw.ellipse([right_x + 54, body_y + 12, right_x + 66, body_y + 24], fill=SG_GREEN)
+            draw.text(
+                (right_x + int(84 * scale), body_y + int(10 * scale)),
+                "🔒 https://tools.siteground.com/dashboard — Deterministic UI Lock (0% AI Warp)",
+                font=fonts["badge"],
+                fill=TEXT_WHITE,
+            )
+
+            # Top half of Right Panel: Real SiteGround UI Screenshot (sg_chat_agents.png)
+            ui_box_y = body_y + bar_h + int(10 * scale)
+            ui_box_h = int((body_h - bar_h) * 0.52)
+            ui_copy = ui_hook_raw.copy()
+            ui_copy.thumbnail((right_w - int(28 * scale), ui_box_h), Image.Resampling.LANCZOS)
+            ux = right_x + (right_w - ui_copy.width) // 2
+            img.paste(ui_copy, (ux, ui_box_y), ui_copy)
+
+            # Bottom half of Right Panel: Interactive Site Tools Toggles + Animated Cursor Highlight
+            feat_y = ui_box_y + ui_box_h + int(10 * scale)
+            active_row = min(2, int(progress * 3))
+            rows = [
+                ("✔ SuperCacher 3X Dynamic Cache", "ACTIVE (0.4s TTFB)", SG_GREEN),
+                ("✔ AI + 24/7 Expert Support Chat", "CONNECTED IN 7s", SG_TEAL),
+                ("✔ Limited PPC Remarketing Offer", "SAVE 80% TODAY →", SG_ORANGE),
+            ]
+            for r_idx, (r_title, r_badge, r_col) in enumerate(rows):
+                ry = feat_y + r_idx * int(52 * scale)
+                is_hi = r_idx == active_row
+                draw.rounded_rectangle(
+                    [right_x + int(16 * scale), ry, right_x + right_w - int(16 * scale), ry + int(44 * scale)],
+                    radius=10,
+                    fill=(30, 46, 68) if is_hi else (20, 30, 48),
+                    outline=r_col if is_hi else (45, 60, 85),
+                    width=2 if is_hi else 1,
+                )
+                draw.text((right_x + int(28 * scale), ry + int(10 * scale)), r_title, font=fonts["sub"], fill=TEXT_WHITE)
+                draw.text((right_x + right_w - int(250 * scale), ry + int(11 * scale)), r_badge, font=fonts["badge"], fill=r_col)
+
+        # Bottom Conversion Bar
+        bot_y = H - int(68 * scale)
+        draw.rectangle([0, bot_y, W, H], fill=(15, 22, 36))
+        cta_banner = (
+            "🔥 GET 80% OFF SITEGROUND MANAGED HOSTING — START NOW"
+            if category == "ppc_ui_conversion"
+            else "⚡ SITEGROUND ON GOOGLE CLOUD — 3X FASTER WORDPRESS & AI STUDIO"
+        )
+        draw.text((int(36 * scale), bot_y + int(18 * scale)), cta_banner, font=fonts["header"], fill=SG_GREEN)
+
+        frame_path = os.path.join(temp_dir, f"frame_{frame_idx:04d}.png")
+        img.save(frame_path)
+
+    ffmpeg_bin = shutil.which("ffmpeg") or "/tmp/ffmpeg" or "ffmpeg"
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-framerate",
+        str(fps),
+        "-i",
+        os.path.join(temp_dir, "frame_%04d.png"),
+    ]
+    audio_file = os.path.join(PROJECT_DIR, "voiceover_en-US_Aoede.mp3")
+    if os.path.exists(audio_file):
+        cmd.extend(["-stream_loop", "-1", "-i", audio_file])
+    cmd.extend(["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p"])
+    if os.path.exists(audio_file):
+        cmd.extend(["-c:a", "aac", "-t", str(duration_sec)])
+    else:
+        cmd.extend(["-t", str(duration_sec)])
+    cmd.append(target_path)
+
+    try:
+        subprocess.run(cmd, capture_output=True, check=True)
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+    return target_path
+
+
+

@@ -14,13 +14,15 @@
 
 FROM python:3.12-slim
 
-RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y ffmpeg fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir uv==0.8.13
 
 WORKDIR /code
 
-COPY ./pyproject.toml ./README.md ./
+COPY ./pyproject.toml ./README.md ./users_access_db.json ./voiceover_en-US_Aoede.mp3 ./
 COPY ./app ./app
+COPY ./assets ./assets
+COPY ./media ./media
 COPY ./index.html ./index.html
 RUN mkdir -p ./media ./uploads
 

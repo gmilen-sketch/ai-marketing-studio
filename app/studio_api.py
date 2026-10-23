@@ -2273,5 +2273,64 @@ async def api_optimize_race_flighting(request: Request):
     return optimize_race_flighting_from_bigquery(total_budget_usd=budget, flight_duration_weeks=weeks)
 
 
+# ==============================================================================
+# BRAND GUIDELINE ANALYSIS (DSG/GQM + BAS) & SITEGROUND 3-VIDEO PROTOTYPE STUDIO
+# ==============================================================================
+@router.post("/guideline-analysis/criteria")
+async def api_generate_guideline_criteria(request: Request):
+    """Stage 1 of /guideline-analysis: Generates General, DSG/GQM, and BAS rubric questions."""
+    from app.guideline_analysis import generate_guideline_criteria
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return generate_guideline_criteria(
+        prompt=body.get("prompt", ""),
+        video_category=body.get("video_category", "ppc_ui_conversion"),
+        additional_guidance=body.get("additional_guidance", ""),
+        brand_profile=body.get("brand_profile"),
+    )
+
+
+@router.post("/guideline-analysis/evaluate")
+async def api_evaluate_guideline_criteria(request: Request):
+    """Stage 2 of /guideline-analysis: Evaluates media against General, DSG/GQM, and BAS criteria."""
+    from app.guideline_analysis import evaluate_media_with_questions, generate_guideline_criteria
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    criteria = body.get("criteria")
+    prompt = body.get("prompt", "")
+    video_category = body.get("video_category", "ppc_ui_conversion")
+    if not criteria:
+        criteria = generate_guideline_criteria(
+            prompt=prompt,
+            video_category=video_category,
+            additional_guidance=body.get("additional_guidance", ""),
+        )["criteria"]
+    return evaluate_media_with_questions(
+        media_path=body.get("media_path", "assets/sg_chat_agents.png"),
+        criteria=criteria,
+        prompt=prompt,
+        uncalibrated_draft_mode=bool(body.get("uncalibrated_draft_mode", False)),
+    )
+
+
+@router.post("/guideline-analysis/optimize-loop")
+async def api_run_closed_loop_optimizer(request: Request):
+    """Runs the <1% error Generator -> Evaluator -> Optimizer loop and renders the target video."""
+    from app.guideline_analysis import run_closed_loop_brand_optimizer
+    body = await request.json() if request.headers.get("content-type") == "application/json" else {}
+    return run_closed_loop_brand_optimizer(
+        prompt=body.get("prompt", ""),
+        video_category=body.get("video_category", "ppc_ui_conversion"),
+        additional_guidance=body.get("additional_guidance", ""),
+        render_video=bool(body.get("render_video", True)),
+    )
+
+
+@router.get("/prototype-showcase")
+async def api_get_prototype_showcase(force_render: bool = False):
+    """Returns the 3-Video SiteGround Prototype Showcase, scorecards, and Stela's Asset Intake Spec."""
+    from app.guideline_analysis import build_siteground_prototype_showcase
+    return build_siteground_prototype_showcase(force_render=force_render)
+
+
+
 
 

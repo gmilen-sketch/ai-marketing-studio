@@ -22,6 +22,7 @@ stitched_master_*.mp4
 clip_*.mp4
 
 # Artifacts & System Caches
+.gemini/
 artifacts/
 .DS_Store
 .coverage

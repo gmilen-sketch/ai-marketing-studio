@@ -1,9 +1,9 @@
 .git
+.gemini/
 .venv
 __pycache__
 .pytest_cache
 .ruff_cache
 artifacts/
-media/
 uploads/
 uv.lock
