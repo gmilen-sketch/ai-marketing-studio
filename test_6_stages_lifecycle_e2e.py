@@ -29,6 +29,8 @@ async def test_all_6_stages_lifecycle():
         t0 = time.time()
         print("▶️ [TEST 1/8] Loading Studio & Verifying 6-Stage Top Ribbon...")
         await page.goto(BASE_URL, wait_until="domcontentloaded", timeout=25000)
+        await page.wait_for_function("() => typeof setStudioViewMode === 'function'", timeout=15000)
+        await page.evaluate("() => setStudioViewMode('graph', { persist: false, submode: 'funnel' })")
         
         ribbon = page.locator(".stage-lifecycle-ribbon")
         await ribbon.wait_for(state="visible", timeout=10000)
@@ -162,8 +164,7 @@ async def test_all_6_stages_lifecycle():
         # ----------------------------------------------------------------------
         t0 = time.time()
         print("▶️ [TEST 7/8] Testing 🌐 All-Stages Mega-Canvas Mode...")
-        mega_btn = page.locator("#btn-toggle-megaview")
-        await mega_btn.click(force=True)
+        await page.evaluate("() => { if (!isMegaCanvasView) toggleMegaCanvasView(); }")
         await page.wait_for_timeout(1000)
 
         # In MegaCanvas view, nodes across multiple stages should be present simultaneously

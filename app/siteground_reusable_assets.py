@@ -390,11 +390,37 @@ def _resolve_video_2_revamped_source_path() -> str:
     candidates = [
         os.path.join(MEDIA_DIR, "sg_studio_native_produced_1080p.mp4"),
         os.path.join(MEDIA_DIR, "video_sg_revamped_tech_16_9.mp4"),
+        os.path.join(MEDIA_DIR, "sg_produced_revamped_tech_16x9.mp4"),
+        os.path.join(MEDIA_DIR, "sg_revamped_technology_video_16x9.mp4"),
+        os.path.join(MEDIA_DIR, "stela_outdated_video_for_revamping.mp4"),
     ]
     for c in candidates:
         if os.path.exists(c):
             return c
     return candidates[0]
+
+
+def _probe_video_duration_sec(video_path: str) -> float:
+    """Returns video duration in seconds via ffprobe, or 0.0 if unavailable."""
+    ffprobe_bin = shutil.which("ffprobe") or "/usr/bin/ffprobe" or "ffprobe"
+    try:
+        out = subprocess.check_output(
+            [
+                ffprobe_bin,
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=nw=1:nk=1",
+                video_path,
+            ],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        return max(0.0, float(out or 0.0))
+    except Exception:
+        return 0.0
 
 
 def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[str, Any]:
@@ -424,9 +450,22 @@ def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[
         if not os.path.exists(src_video):
             continue
         effective_force = bool(force and allow_force_overwrite)
+        src_dur = _probe_video_duration_sec(src_video)
+        max_spec_end = max((float(s["end_sec"]) for s in specs), default=0.0)
+        time_scale = (
+            min(1.0, (src_dur - 0.15) / max_spec_end)
+            if (src_dur > 1.0 and max_spec_end > 0.0 and src_dur < max_spec_end)
+            else 1.0
+        )
         for spec in specs:
             img_out = os.path.join(MEDIA_DIR, spec["image_filename"])
             seg_out = os.path.join(MEDIA_DIR, spec["segment_filename"])
+            start_t = float(spec["start_sec"]) * time_scale
+            end_t = max(start_t + 0.5, float(spec["end_sec"]) * time_scale)
+            if src_dur > 0.5:
+                end_t = min(end_t, max(0.5, src_dur - 0.05))
+                start_t = min(start_t, max(0.0, end_t - 0.5))
+            kf_t = min(max(start_t, float(spec["keyframe_sec"]) * time_scale), max(0.0, end_t - 0.05))
             dur = round(float(spec["end_sec"]) - float(spec["start_sec"]), 2)
 
             if (effective_force or not os.path.exists(img_out) or os.path.getsize(img_out) < 1024):
@@ -438,7 +477,7 @@ def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[
                     "-i",
                     src_video,
                     "-ss",
-                    f"{spec['keyframe_sec']:.2f}",
+                    f"{kf_t:.2f}",
                     "-frames:v",
                     "1",
                     "-vf",
@@ -456,9 +495,9 @@ def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[
                     "-i",
                     src_video,
                     "-ss",
-                    f"{spec['start_sec']:.2f}",
+                    f"{start_t:.2f}",
                     "-to",
-                    f"{spec['end_sec']:.2f}",
+                    f"{end_t:.2f}",
                     "-vf",
                     "scale=1920:1080:flags=lanczos,setsar=1,fps=30",
                     "-c:v",

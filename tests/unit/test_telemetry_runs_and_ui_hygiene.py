@@ -272,13 +272,16 @@ def test_frontend_xss_hygiene_models_and_dock_contracts():
 
 def test_root_directory_hygiene_preserves_referenced_assets():
     for keep in (
-        "plugin.json",
-        "slide.png",
-        "test_guideline_analysis_and_prototype.py",
-        "voiceover_en-US_Puck.mp3",
-        "voiceover_fr-FR_Aoede.mp3",
+        "index.html",
+        "server.py",
+        "pyproject.toml",
+        "Dockerfile",
+        "media/slide.png",
+        "media/SiteGround-logo.png",
+        "media/voiceover_en-US_Aoede.mp3",
+        "media/voiceover_fr-FR_Aoede.mp3",
     ):
-        assert (PROJECT_ROOT / keep).is_file(), f"Missing preserved root asset: {keep}"
+        assert (PROJECT_ROOT / keep).is_file(), f"Missing preserved repo asset: {keep}"
 
     stale_bulk_orphans = (
         list(PROJECT_ROOT.glob("asset_inpaint_*.png"))
