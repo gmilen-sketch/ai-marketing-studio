@@ -22,7 +22,37 @@ stitched_master_*.mp4
 clip_*.mp4
 
 # Artifacts & System Caches
+.gemini/
 artifacts/
 .DS_Store
 .coverage
 htmlcov/
+
+# Local session logs & FFmpeg concat lists
+HANDOVER.md
+PROMPTS_HISTORY.md
+docs/SITEGROUND_RECEIVED_ASSETS_AUDIT.md
+media/concat_*.mp4.txt
+media/*_concat_list.txt
+
+# Local sidecar/plugin manifests & temporary runtime dumps
+plugin.json
+sidecars/
+temp_ref_graphics_video/
+uploads/
+asset_custom_*.png
+slide.png
+video_segment_*.mp4
+voiceover_*.mp3
+test_guideline_analysis_and_prototype.py
+
+# Generated large media caches & render intermediates (keep git repo lean)
+media/*.sha256
+media/*.timings.json
+media/*.srt
+media/video_segment_*.mp4
+media/stitch_clip_*.mp4
+media/upload_*
+assets/*.sha256
+assets/*.timings.json
+

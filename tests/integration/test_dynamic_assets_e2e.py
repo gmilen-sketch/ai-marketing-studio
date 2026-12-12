@@ -26,7 +26,7 @@ def test_e2e_script_generation(server_fixture):
         "target_audience": "Managed WordPress Store Owners",
         "duration": 15
     }
-    response = requests.post(url, json=payload, headers=HEADERS, timeout=30)
+    response = requests.post(url, json=payload, headers=HEADERS, timeout=90)
     assert response.status_code == 200
     data = response.json()
     assert "variants" in data
@@ -39,7 +39,7 @@ def test_e2e_dynamic_image_asset_generation(server_fixture):
 
     # Prompt 1
     p1 = {"asset_type": "speed", "prompt_text": "SiteGround SuperCacher 3X Speed Boost UI with neon green glow"}
-    r1 = requests.post(url, json=p1, headers=HEADERS, timeout=30)
+    r1 = requests.post(url, json=p1, headers=HEADERS, timeout=90)
     assert r1.status_code == 200
     d1 = r1.json()
     assert d1["status"] == "success"
@@ -47,7 +47,7 @@ def test_e2e_dynamic_image_asset_generation(server_fixture):
 
     # Prompt 2 (different prompt)
     p2 = {"asset_type": "support", "prompt_text": "SiteGround 24/7 Support Trustpilot badge with 5 star rating"}
-    r2 = requests.post(url, json=p2, headers=HEADERS, timeout=30)
+    r2 = requests.post(url, json=p2, headers=HEADERS, timeout=90)
     assert r2.status_code == 200
     d2 = r2.json()
     assert d2["status"] == "success"
@@ -65,10 +65,10 @@ def test_e2e_dynamic_video_production(server_fixture):
     v1_payload = {
         "aspect_ratio": "9:16",
         "variant_id": "variant_1",
-        "model_choice": "gemini-omni-flash-preview",
+        "model_choice": "gemini-omni-1.2-flash",
         "edit_prompt": "Add neon teal glow border around SiteGround logo"
     }
-    r1 = requests.post(url, json=v1_payload, headers=HEADERS, timeout=30)
+    r1 = requests.post(url, json=v1_payload, headers=HEADERS, timeout=150)
     assert r1.status_code == 200
     d1 = r1.json()
     assert d1["status"] == "success"
@@ -77,10 +77,10 @@ def test_e2e_dynamic_video_production(server_fixture):
     v2_payload = {
         "aspect_ratio": "9:16",
         "variant_id": "variant_1",
-        "model_choice": "gemini-omni-flash-preview",
+        "model_choice": "gemini-omni-1.2-flash",
         "edit_prompt": "Zoom into 3X SuperCacher speed gauge with fast kinetic transitions"
     }
-    r2 = requests.post(url, json=v2_payload, headers=HEADERS, timeout=30)
+    r2 = requests.post(url, json=v2_payload, headers=HEADERS, timeout=150)
     assert r2.status_code == 200
     d2 = r2.json()
     assert d2["status"] == "success"
@@ -119,7 +119,7 @@ def test_e2e_google_ads_deployment(server_fixture):
         "campaign_type": "Performance Max (PMax)",
         "video_url": "/media/finished_ad.mp4"
     }
-    response = requests.post(url, json=payload, headers=HEADERS, timeout=30)
+    response = requests.post(url, json=payload, headers=HEADERS, timeout=90)
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "activated"

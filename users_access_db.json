@@ -1,0 +1,77 @@
+{
+  "allowed_domains": [
+    "example.com"
+  ],
+  "users": {
+    "admin@example.com": {
+      "sub": "usr_studio_admin",
+      "name": "Studio Admin",
+      "email": "admin@example.com",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=StudioAdmin",
+      "role": "Super Admin & Principal Architect",
+      "organization": "Example Workspace",
+      "account_type": "Google Workspace (@example.com)",
+      "status": "APPROVED",
+      "is_admin": true,
+      "requested_at": "2026-10-30 21:00:00",
+      "approved_at": "2026-10-30 21:00:00",
+      "approved_by": "SYSTEM",
+      "permissions": [
+        "all"
+      ]
+    },
+    "alex.vance@example.com": {
+      "sub": "usr_demo_admin_001",
+      "name": "Alexander Vance",
+      "email": "alex.vance@example.com",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=AlexVance",
+      "role": "Super Admin & Cloud Architect",
+      "organization": "Example Executive Marketing",
+      "account_type": "Google Workspace (@example.com)",
+      "status": "APPROVED",
+      "is_admin": true,
+      "requested_at": "2026-08-25 06:00:00",
+      "approved_at": "2026-08-25 06:00:00",
+      "approved_by": "SYSTEM",
+      "permissions": [
+        "all"
+      ]
+    },
+    "elena.rostova@example.com": {
+      "sub": "usr_demo_marketer_002",
+      "name": "Elena Rostova",
+      "email": "elena.rostova@example.com",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=ElenaR",
+      "role": "Senior Performance Marketer",
+      "organization": "Paid Acquisition Team",
+      "account_type": "Google Workspace (@example.com)",
+      "status": "APPROVED",
+      "is_admin": false,
+      "requested_at": "2026-08-25 07:15:00",
+      "approved_at": "2026-08-25 07:20:00",
+      "approved_by": "admin@example.com",
+      "permissions": [
+        "campaign.create",
+        "assets.generate",
+        "analytics.view"
+      ]
+    },
+    "marcus.dev@partner.example.org": {
+      "sub": "usr_demo_partner_003",
+      "name": "Marcus Vance",
+      "email": "marcus.dev@partner.example.org",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=MarcusAgency",
+      "role": "External Agency Creative",
+      "organization": "Example Media Agency",
+      "account_type": "Google Workspace (@partner.example.org)",
+      "status": "PENDING_APPROVAL",
+      "is_admin": false,
+      "requested_at": "2026-08-25 08:30:00",
+      "approved_at": null,
+      "approved_by": null,
+      "permissions": [
+        "assets.view"
+      ]
+    }
+  }
+}

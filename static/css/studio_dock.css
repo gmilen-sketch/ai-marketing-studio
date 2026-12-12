@@ -1,0 +1,346 @@
+/* SiteGround-Themed Live Telemetry Dock & Command Drawer (Phase 3)
+ * Solid emerald palette, >=12px font, 28px/32px control heights, WCAG >=4.5 contrast.
+ */
+
+#ams-bottom-dock {
+    position: fixed;
+    right: 16px;
+    left: auto;
+    bottom: 16px;
+    z-index: 940;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    max-width: calc(100vw - 32px);
+    background-color: #0B231C;
+    border: 1px solid #1C604A;
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.3;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    box-sizing: border-box;
+}
+
+#ams-bottom-dock.ams-dock-left {
+    left: 16px;
+    right: auto;
+    bottom: 16px;
+    gap: 6px;
+    padding: 5px 8px;
+}
+
+#ams-bottom-dock.ams-dock-left .ams-dock-status {
+    max-width: 110px;
+}
+
+#ams-bottom-dock.ams-dock-left .ams-dock-select {
+    max-width: 132px;
+}
+
+#ams-bottom-dock.ams-dock-shifted {
+    left: 368px;
+    right: auto;
+    bottom: 58px;
+    gap: 6px;
+    padding: 5px 8px;
+}
+
+#ams-bottom-dock.ams-dock-shifted .ams-dock-status {
+    max-width: 110px;
+}
+
+#ams-bottom-dock.ams-dock-shifted .ams-dock-select {
+    max-width: 132px;
+}
+
+.ams-select-host {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+}
+
+.ams-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #34d399;
+    flex-shrink: 0;
+}
+
+.ams-status-dot.is-running {
+    background-color: #94C84C;
+}
+
+.ams-status-dot.is-error {
+    background-color: #f87171;
+}
+
+.ams-dock-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f1f5f9;
+    white-space: nowrap;
+}
+
+.ams-dock-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a7f3d0;
+    white-space: nowrap;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ams-dock-select {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f9;
+    background-color: #103227;
+    border: 1px solid #2E8566;
+    border-radius: 6px;
+    cursor: pointer;
+    max-width: 210px;
+    box-sizing: border-box;
+}
+
+.ams-dock-input {
+    height: 32px;
+    width: 100%;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #f1f5f9;
+    background-color: #103227;
+    border: 1px solid #2E8566;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.ams-dock-input::placeholder {
+    color: #cbd5e1;
+}
+
+.ams-dock-btn {
+    height: 28px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    color: #f1f5f9;
+    background-color: #103227;
+    border: 1px solid #2E8566;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.ams-dock-btn:hover {
+    background-color: #1C604A;
+    border-color: #94C84C;
+    color: #ffffff;
+}
+
+.ams-dock-btn-lg {
+    height: 32px;
+    padding: 0 12px;
+}
+
+.ams-dock-btn-accent {
+    height: 32px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0B231C;
+    background-color: #94C84C;
+    border: 1px solid #94C84C;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.ams-dock-btn-accent:hover {
+    background-color: #a6d663;
+}
+
+#ams-dock-drawer {
+    position: fixed;
+    right: 16px;
+    left: auto;
+    bottom: 60px;
+    z-index: 941;
+    width: 520px;
+    max-width: calc(100vw - 32px);
+    max-height: 440px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background-color: #0B231C;
+    border: 1px solid #1C604A;
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+}
+
+#ams-dock-drawer.is-open {
+    display: flex;
+}
+
+#ams-dock-drawer.ams-dock-left {
+    left: 16px;
+    right: auto;
+    bottom: 60px;
+}
+
+#ams-dock-drawer.ams-dock-shifted {
+    left: 368px;
+    right: auto;
+    bottom: 102px;
+}
+
+.ams-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1C604A;
+}
+
+.ams-drawer-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ams-tab-btn.is-active {
+    background-color: #1C604A;
+    border-color: #94C84C;
+    color: #ffffff;
+}
+
+.ams-panel {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.ams-panel.is-active {
+    display: flex;
+}
+
+.ams-toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ams-search-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+    align-items: center;
+}
+
+.ams-scroll-body {
+    max-height: 270px;
+    overflow-y: auto;
+    background-color: #071813;
+    border: 1px solid #1C604A;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ams-log-entry {
+    border-bottom: 1px solid rgba(28, 96, 74, 0.45);
+    padding-bottom: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #e2e8f0;
+}
+
+.ams-log-entry:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.ams-log-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94C84C;
+}
+
+.ams-log-thought {
+    margin-top: 3px;
+    padding: 4px 6px;
+    background-color: #0B231C;
+    border-left: 2px solid #2E8566;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.ams-vault-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    background-color: #103227;
+    border: 1px solid #1C604A;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.ams-vault-title {
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.ams-vault-sub {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.ams-catalog-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(28, 96, 74, 0.4);
+    font-size: 12px;
+}
+
+.ams-catalog-key {
+    color: #a7f3d0;
+    font-weight: 600;
+}
+
+.ams-catalog-val {
+    color: #f1f5f9;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

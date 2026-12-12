@@ -1,8 +1,27 @@
+from pathlib import Path
+
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
 from google.cloud import bigquery
-from google.genai import Client, types
+from google.genai import types
+
+from app.antigravity_sdk_engine import (
+    get_antigravity_sdk_status,
+    run_closed_loop_antigravity_self_grill,
+)
+from app.model_router import (
+    create_genai_client,
+    get_agent_model,
+    get_fallback_model,
+    with_genai_retry,
+)
+
+
+def inspect_antigravity_motion_sdk_status() -> dict:
+    """Returns the Google Antigravity SDK + Skills status and MotionSDK capabilities for AI Marketing Studio."""
+    return get_antigravity_sdk_status()
+
 
 
 # Keep our native, high-performance tools inside our class-free ADK function signatures
@@ -43,7 +62,7 @@ def fetch_pmax_telemetry(category: str) -> str:
 
 
 def generate_siteground_script(campaign_brief: str, category: str) -> str:
-    """Generates three high-converting ad script options using live Gemini 3.5 Flash.
+    """Generates three high-converting ad script options using the configured agent Gemini tier.
 
     Args:
         campaign_brief: The prompt or core message to highlight.
@@ -52,7 +71,7 @@ def generate_siteground_script(campaign_brief: str, category: str) -> str:
     Returns:
         A multi-variant formatted script response.
     """
-    client = Client()
+    client = create_genai_client()
     telemetry_context = fetch_pmax_telemetry(category)
     prompt = (
         f"Historical top performance contexts:\n{telemetry_context}\n\n"
@@ -64,12 +83,16 @@ def generate_siteground_script(campaign_brief: str, category: str) -> str:
     )
 
     try:
-        response = client.models.generate_content(
-            model="gemini-3.7-flash", contents=[prompt]
+        response = with_genai_retry(
+            lambda: client.models.generate_content(
+                model=get_agent_model(), contents=[prompt]
+            )
         )
     except Exception:
-        response = client.models.generate_content(
-            model="gemini-3.6-flash", contents=[prompt]
+        response = with_genai_retry(
+            lambda: client.models.generate_content(
+                model=get_fallback_model(), contents=[prompt]
+            )
         )
     return response.text
 
@@ -92,7 +115,9 @@ def compile_voiceover_and_video(
     from gtts import gTTS
     from PIL import Image, ImageDraw
 
-    output_dir = "/mnt/data/projects/test-quick-project"
+    output_dir = os.environ.get(
+        "AMS_PROJECT_DIR", str(Path(__file__).resolve().parent.parent)
+    )
     os.makedirs(output_dir, exist_ok=True)
 
     audio_path = os.path.join(output_dir, "voiceover.mp3")
@@ -264,7 +289,7 @@ def compile_voiceover_and_video(
 root_agent = Agent(
     name="cloud_hosting_video_producer",
     model=Gemini(
-        model="gemini-3.7-flash",
+        model=get_agent_model(),
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
     instruction="""
@@ -285,6 +310,7 @@ root_agent = Agent(
         fetch_pmax_telemetry,
         generate_siteground_script,
         compile_voiceover_and_video,
+        inspect_antigravity_motion_sdk_status,
     ],
 )
 

@@ -1,8 +1,13 @@
 """Local LLM-as-judge for `custom_response_quality` (see eval_config.yaml)."""
 
-from google import genai
-from google.genai import types
 from pydantic import BaseModel
+
+from app.model_router import (
+    build_generate_content_config,
+    create_genai_client,
+    get_fast_model,
+    with_genai_retry,
+)
 
 
 class _Verdict(BaseModel):
@@ -30,15 +35,18 @@ def evaluate(instance):
         prompt += f"Expected Answer (ground truth): {reference}\n"
     prompt += f"Full Agent Trace: {instance.get('agent_data', '')}\n"
 
-    client = genai.Client()  # AI Studio (GEMINI_API_KEY) or Agent Platform (ADC)
-    response = client.models.generate_content(
-        model="gemini-flash-latest",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0,  # deterministic grading
-            response_mime_type="application/json",
-            response_schema=_Verdict,  # guaranteed schema-valid JSON
-        ),
+    client = create_genai_client()
+    model_name = get_fast_model()
+    response = with_genai_retry(
+        lambda: client.models.generate_content(
+            model=model_name,
+            contents=prompt,
+            config=build_generate_content_config(
+                model_name,
+                response_mime_type="application/json",
+                response_schema=_Verdict,
+            ),
+        )
     )
     verdict = response.parsed
     if verdict is None:  # model returned nothing usable

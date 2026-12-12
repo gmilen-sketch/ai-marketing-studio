@@ -19,5 +19,13 @@ data processing, and other core components of your application.
 
 
 def test_dummy() -> None:
-    """Placeholder - replace with real tests."""
-    assert 1 == 1
+    """Verifies Full HD 1080p Skia Canvas2D HTML builders include optical frosted glass and V-chevron wipe."""
+    from app.skia_canvas_video_engine import (
+        _build_ref_graphics_canvas_html,
+        _build_revamped_tech_canvas_html,
+    )
+
+    h1 = _build_ref_graphics_canvas_html(1920, 1080, 30, 450, "Premium Hosting", "Enterprise-level features", "2.99 a month", "GET THE DEAL", "", [])
+    h2 = _build_revamped_tech_canvas_html(1920, 1080, 30, 480, "LESS TALK. MORE TECH.", "2.99 a month", "GET THE DEAL", "")
+    assert "drawOpticalFrostedGlassPill" in h1 and "drawAuthenticSiteGroundSpiral" in h1
+    assert "drawOrigamiPinwheel8Blade" in h2 and "apexY" in h2

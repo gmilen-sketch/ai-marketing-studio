@@ -8,6 +8,13 @@ from google.adk.workflow._errors import NodeInterruptedError
 from google.cloud import bigquery
 from google.genai import types
 
+from app.model_router import (
+    create_genai_client,
+    get_agent_model,
+    get_strategy_critic_model,
+    get_video_model,
+)
+
 
 class SiteGroundVideoAgentNode(BaseNode):
     """
@@ -19,11 +26,12 @@ class SiteGroundVideoAgentNode(BaseNode):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         # Use private attributes (prefixed with '_') to avoid Pydantic field validation errors on BaseNode
-        self._client = genai.Client()
+        self._client = create_genai_client(client_cls=genai.Client)
         self._bq_client = bigquery.Client()
-        self._script_model = "gemini-3.5-flash"
-        self._video_model = "models/veo-3.2-creative-generate-002;backend_beyond"
-        self._editor_model = "gemini-omni-flash-preview"
+        self._script_model = get_agent_model()
+        self._reasoning_model = get_strategy_critic_model()
+        self._video_model = get_video_model()
+        self._editor_model = get_agent_model()
 
     def fetch_pmax_telemetry(self, campaign_category: str) -> str:
         """Fetch past top-performing campaign hooks from BigQuery."""
@@ -105,9 +113,7 @@ class SiteGroundVideoAgentNode(BaseNode):
                 },
             }
             # Terminate current node loop execution with standard Interrupted exception
-            raise NodeInterruptedError(
-                "Awaiting explicit human approval on script storyboard."
-            )
+            raise NodeInterruptedError(interrupt_ids={"hitl_script_approval"})
 
         approved_script = consent_state["approved_script"]
         yield {

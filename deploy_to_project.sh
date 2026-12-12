@@ -14,7 +14,7 @@
 set -euo pipefail
 
 # Default Parameters
-RAW_TARGET_PROJECT="secondtestproject"
+RAW_TARGET_PROJECT="${GOOGLE_CLOUD_PROJECT:-your-gcp-project-id}"
 REGION="us-east1"
 SERVICE_NAME="ai-marketing-studio"
 MODE="deploy"
@@ -43,7 +43,7 @@ while [[ $# -gt 0 ]]; do
             echo "Usage: $0 [TARGET_GCP_PROJECT_ID] [REGION] [OPTIONS]"
             echo ""
             echo "Arguments:"
-            echo "  TARGET_GCP_PROJECT_ID  GCP Project ID or alias (default: second-test-project-393510 / secondtestproject)"
+            echo "  TARGET_GCP_PROJECT_ID  GCP Project ID or alias (default: \$GOOGLE_CLOUD_PROJECT or your-gcp-project-id)"
             echo "  REGION                 GCP Region (default: us-east1)"
             echo ""
             echo "Options:"
@@ -190,7 +190,7 @@ gcloud run deploy "${SERVICE_NAME}" \
     --project="${TARGET_PROJECT}" \
     --region="${REGION}" \
     --allow-unauthenticated \
-    --set-env-vars="GOOGLE_CLOUD_PROJECT=${TARGET_PROJECT},GOOGLE_CLOUD_LOCATION=${REGION}" \
+    --set-env-vars="GOOGLE_CLOUD_PROJECT=${TARGET_PROJECT},GOOGLE_CLOUD_LOCATION=global" \
     --memory=2Gi \
     --cpu=2 \
     --concurrency=80 \

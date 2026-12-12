@@ -1,0 +1,741 @@
+/* Guided Studio ("App Mode") — Self-Grilled 4-Step Linear UI over All-Google 4-Model DAG
+ * Strict hygiene: >=12px font floor, 0 CSS gradients, 0 purple/pink tokens,
+ * unified 32px/28px button heights, single primary CTA per step, zero dock occlusion.
+ */
+
+.mode-switcher-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    margin-right: 6px;
+}
+
+button.mode-switch-btn {
+    height: 28px !important;
+    padding: 0 12px !important;
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button.mode-switch-btn:hover {
+    color: #f8fafc !important;
+    background: #1e293b !important;
+}
+
+/* Segmented active state (never competes with solid emerald primary CTA) */
+button.mode-switch-btn.active {
+    background: #132a23 !important;
+    border-color: #10b981 !important;
+    color: #ecfdf5 !important;
+    font-weight: 700 !important;
+}
+
+html,
+body.studio-mode-guided,
+body.studio-mode-graph.pro-submode-dag {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+}
+
+body.studio-mode-guided header,
+body.studio-mode-guided .topbar-dock-pill,
+body.studio-mode-guided .topbar-group,
+body.studio-mode-graph.pro-submode-dag header,
+body.studio-mode-graph.pro-submode-dag .topbar-dock-pill,
+body.studio-mode-graph.pro-submode-dag .topbar-group {
+    max-width: 100% !important;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Hide legacy 6-stage chrome in Guided Studio */
+body.studio-mode-guided #infinite-canvas-container,
+body.studio-mode-guided #pro-dag-workspace,
+body.studio-mode-guided #copilot-sidebar-panel,
+body.studio-mode-guided .stage-lifecycle-ribbon,
+body.studio-mode-guided .zoom-group,
+body.studio-mode-guided #studio-creative-inspector,
+body.studio-mode-guided .topbar-project-wrap,
+body.studio-mode-guided #btn-new-project,
+body.studio-mode-guided #btn-open-personas,
+body.studio-mode-guided #btn-open-roi,
+body.studio-mode-guided #btn-open-admin-access,
+body.studio-mode-guided #btn-open-presenter-studio,
+body.studio-mode-guided #btn-safety-more,
+body.studio-mode-guided #btn-toggle-sidebar,
+body.studio-mode-guided #pro-submode-switcher {
+    display: none !important;
+}
+
+/* Hide Guided Studio shell when in Pro Graph */
+body.studio-mode-graph #guided-studio-shell {
+    display: none !important;
+}
+
+/* Compact non-intrusive telemetry dock in Guided Studio & Pro DAG (removes stale truncated campaign select) */
+body.studio-mode-guided #ams-bottom-dock .ams-select-host,
+body.studio-mode-guided #ams-bottom-dock #ams-dock-save-btn,
+body.studio-mode-guided #ams-bottom-dock #ams-dock-profile,
+body.studio-mode-graph.pro-submode-dag #ams-bottom-dock .ams-select-host,
+body.studio-mode-graph.pro-submode-dag #ams-bottom-dock #ams-dock-save-btn,
+body.studio-mode-graph.pro-submode-dag #ams-bottom-dock #ams-dock-profile {
+    display: none !important;
+}
+
+body.studio-mode-guided #ams-bottom-dock,
+body.studio-mode-graph.pro-submode-dag #ams-bottom-dock {
+    padding: 5px 10px;
+    gap: 8px;
+    bottom: 12px;
+    right: 16px;
+    background-color: #0d1b2a;
+    border-color: #1e3a32;
+}
+
+#guided-studio-shell {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #0b1120;
+    color: #e2e8f0;
+    padding: 20px 28px 116px 28px;
+    box-sizing: border-box;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+.gs-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gs-hero-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+}
+
+.gs-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.gs-hero-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.25;
+}
+
+.gs-hero-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+.gs-engine-ribbon {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.4;
+}
+
+.gs-engine-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.gs-engine-badge strong {
+    color: #34d399;
+    font-weight: 700;
+}
+
+.gs-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.gs-actions-between {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+button.gs-btn-primary,
+a.gs-download-link {
+    height: 32px !important;
+    padding: 0 16px !important;
+    border: 1px solid #10b981 !important;
+    border-radius: 7px !important;
+    background: #047857 !important;
+    color: #ffffff !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+button.gs-btn-primary:hover,
+a.gs-download-link:hover {
+    background: #065f46 !important;
+    border-color: #34d399 !important;
+    color: #ffffff !important;
+}
+
+button.gs-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button.gs-btn-secondary {
+    height: 32px !important;
+    padding: 0 14px !important;
+    border: 1px solid #334155 !important;
+    border-radius: 7px !important;
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+button.gs-btn-secondary:hover {
+    background: #334155 !important;
+    border-color: #475569 !important;
+    color: #ffffff !important;
+}
+
+/* 4-Step Wizard Stepper — explicitly overrides global index.html button height:32px! */
+.gs-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 820px) {
+    .gs-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+button.gs-step-tab {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    height: auto !important;
+    min-height: 76px !important;
+    max-height: none !important;
+    padding: 12px 14px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    background: #111827 !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 10px !important;
+    color: #94a3b8 !important;
+    cursor: pointer;
+    text-align: left !important;
+    box-sizing: border-box !important;
+    width: 100%;
+    overflow: visible !important;
+}
+
+button.gs-step-tab:hover {
+    border-color: #334155 !important;
+    background: #162032 !important;
+}
+
+button.gs-step-tab.active {
+    background: #10241f !important;
+    border-color: #10b981 !important;
+    color: #f8fafc !important;
+}
+
+.gs-step-num {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #34d399;
+    line-height: 1.25;
+}
+
+.gs-step-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.3;
+}
+
+.gs-step-role {
+    font-size: 12px;
+    font-weight: 500;
+    color: #94a3b8;
+    line-height: 1.35;
+}
+
+.gs-panel {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gs-panel.active {
+    display: flex;
+}
+
+.gs-section-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.gs-section-hint {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.gs-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 720px) {
+    .gs-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.gs-field-full {
+    grid-column: 1 / -1;
+}
+
+.gs-field label,
+.gs-micro-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+    line-height: 1.3;
+}
+
+.gs-input,
+.gs-textarea,
+.gs-select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 13px;
+    font-family: inherit;
+    line-height: 1.45;
+}
+
+.gs-input:focus,
+.gs-textarea:focus,
+.gs-select:focus {
+    outline: none;
+    border-color: #10b981;
+}
+
+/* Auto-expanding textareas: zero ugly resize handles, zero cramped scrollbars */
+.gs-textarea {
+    min-height: 64px;
+    resize: none;
+    overflow-y: hidden;
+    field-sizing: content;
+}
+
+.gs-beats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 960px) {
+    .gs-beats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gs-beat-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.gs-beat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gs-beat-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gs-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #1e293b;
+    color: #cbd5e1;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.gs-pill-pass {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.gs-pill-repair {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.gs-pill-cached {
+    background: #172554;
+    color: #93c5fd;
+}
+
+/* Step 4 Responsive Layout: 2-column split for 9:16 portrait (eliminates dead pillarbox space) */
+.gs-step4-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gs-step4-layout.is-portrait {
+    display: grid;
+    grid-template-columns: 356px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+@media (max-width: 920px) {
+    .gs-step4-layout.is-portrait {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gs-step4-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.gs-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.gs-step4-layout.is-portrait .gs-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 820px) {
+    .gs-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.gs-kpi-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.gs-kpi-label {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.gs-kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-top: 4px;
+}
+
+.gs-criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 760px) {
+    .gs-criteria-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gs-criterion-row {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gs-criterion-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.gs-bar-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #1e293b;
+    overflow: hidden;
+}
+
+.gs-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #10b981;
+}
+
+.gs-bar-fill-warn {
+    background: #f59e0b;
+}
+
+.gs-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gs-log-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.gs-alert-error {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #450a0a;
+    border: 1px solid #b91c1c;
+    color: #fecaca;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.gs-alert-error.visible {
+    display: block;
+}
+
+.gs-beat-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+button.gs-icon-btn {
+    height: 28px !important;
+    padding: 0 9px !important;
+    border-radius: 6px !important;
+    border: 1px solid #334155 !important;
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+button.gs-icon-btn:hover:not(:disabled) {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+button.gs-icon-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.gs-media-thumb {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #020617;
+    display: block;
+}
+
+.gs-beat-video {
+    width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #020617;
+    display: block;
+}
+
+.gs-master-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gs-master-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.gs-master-video-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #020617;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.gs-step4-layout.is-portrait .gs-master-video-wrap {
+    padding: 10px;
+    background: #080f1e;
+    border: 1px solid #334155;
+    border-radius: 16px;
+}
+
+.gs-master-video {
+    width: 100%;
+    max-height: 410px;
+    border-radius: 6px;
+    background: #000000;
+    display: block;
+}
+
+.gs-step4-layout.is-portrait .gs-master-video {
+    width: auto;
+    max-width: 100%;
+    max-height: 520px;
+    border-radius: 10px;
+}
+
+.gs-master-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+a.gs-download-link.hidden {
+    display: none !important;
+}
