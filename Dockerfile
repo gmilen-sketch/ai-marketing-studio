@@ -23,10 +23,12 @@ COPY ./pyproject.toml ./README.md ./users_access_db.json ./voiceover_en-US_Aoede
 COPY ./app ./app
 COPY ./assets ./assets
 COPY ./media ./media
+COPY ./static ./static
 COPY ./index.html ./index.html
 RUN mkdir -p ./media ./uploads
 
 RUN uv sync --default-index https://pypi.org/simple
+RUN uv run playwright install --with-deps chromium
 
 ARG COMMIT_SHA=""
 ENV COMMIT_SHA=${COMMIT_SHA}

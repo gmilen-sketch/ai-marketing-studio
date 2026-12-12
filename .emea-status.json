@@ -2,8 +2,8 @@
   "name": "AI Marketing Studio",
   "status": "active",
   "version": "1.2.0",
-  "owner": "mgenchev",
-  "repository": "https://github.com/cloud-gtm/ai-marketing-studio",
+  "owner": "oss-maintainers",
+  "repository": "https://github.com/example-org/ai-marketing-studio",
   "dimensions": [
     "02 Hands on building",
     "03 Connecting tech to business outcomes"

@@ -7,7 +7,10 @@ Implements:
 """
 
 import json
+import os
 from typing import Any, Dict, List
+
+from app.model_router import get_gcp_project
 
 def generate_consent_mode_v2_snippet(mode: str = "advanced") -> Dict[str, Any]:
     """Generates production-grade Google Consent Mode v2 scripts with DataLayer defaults."""
@@ -103,7 +106,7 @@ def generate_sgtm_container_json(
                     "type": "meta_capi_server",
                     "parameter": [
                         {"type": "TEMPLATE", "key": "pixelId", "value": "719302849102"},
-                        {"type": "TEMPLATE", "key": "apiAccessToken", "value": "EAAG_SERVER_TOKEN_SECURE_AUTH"},
+                        {"type": "TEMPLATE", "key": "apiAccessToken", "value": os.environ.get("META_CAPI_ACCESS_TOKEN", "<META_CAPI_ACCESS_TOKEN>")},
                         {"type": "BOOLEAN", "key": "sendUserDataHash", "value": "true"}
                     ]
                 },
@@ -111,7 +114,7 @@ def generate_sgtm_container_json(
                     "name": "BigQuery Raw Streaming Telemetry",
                     "type": "bigquery_stream",
                     "parameter": [
-                        {"type": "TEMPLATE", "key": "projectId", "value": "firsttestproject-343414"},
+                        {"type": "TEMPLATE", "key": "projectId", "value": os.environ.get("AMS_BQ_PROJECT") or get_gcp_project() or "demo-marketing-studio"},
                         {"type": "TEMPLATE", "key": "datasetId", "value": "siteground_marketing_analytics"},
                         {"type": "TEMPLATE", "key": "tableId", "value": "pmax_creative_telemetry"}
                     ]

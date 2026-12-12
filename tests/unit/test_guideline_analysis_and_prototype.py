@@ -15,14 +15,17 @@ from app.guideline_analysis import (
     build_siteground_prototype_showcase,
     evaluate_media_with_questions,
     generate_guideline_criteria,
+    produce_siteground_sample_style_video,
     run_closed_loop_brand_optimizer,
 )
+from app.auth import router as auth_router
 from app.studio_api import router as studio_router
 
 
 def _build_client() -> TestClient:
     api_app = FastAPI()
     api_app.include_router(studio_router)
+    api_app.include_router(auth_router)
     return TestClient(api_app)
 
 
@@ -105,3 +108,101 @@ def test_render_all_three_siteground_category_videos_and_api():
     assert resp.status_code == 200
     payload = resp.json()
     assert len(payload["categories"]) == 3
+
+
+def test_produce_siteground_sample_style_videos_and_api():
+    """Verify the user journeys producing videos modeled on both SiteGround sample videos ('reference video - graphics only.mp4' & 'video-for-revamping.mp4')."""
+    client = _build_client()
+    for style_key, expected_url, expected_scenes in [
+        ("reference_graphics_style", "/media/sg_produced_reference_graphics_16x9.mp4", 6),
+        ("revamped_tech_explainer_style", "/media/sg_produced_revamped_tech_16x9.mp4", 6),
+    ]:
+        res = produce_siteground_sample_style_video(
+            template_style=style_key,
+            headline="Premium Cloud Hosting",
+            offer_price="2.99 a month",
+            cta_text="GET THE DEAL",
+            render_video=False,
+        )
+        assert res["status"] == "success"
+        assert res["video_url"] == expected_url
+        assert len(res["scene_breakdown"]) == expected_scenes
+        assert res["final_compliance_pct"] == 100.0
+        assert res["final_margin_of_error_pct"] == 0.0
+        assert res["meets_sub_1pct_error_gate"] is True
+
+        api_resp = client.post(
+            "/api/studio/siteground-video-producer/generate",
+            json={"template_style": style_key, "render_video": False},
+        )
+        assert api_resp.status_code == 200
+        assert api_resp.json()["video_url"] == expected_url
+
+
+def test_google_account_auth_and_primary_admin():
+    """Verify Google Account / Gmail / Google Workspace authentication and primary admin protection."""
+    from app.auth import PRIMARY_ADMIN_EMAIL
+
+    client = _build_client()
+    r_me = client.get("/api/auth/me")
+    assert r_me.status_code == 200
+    me_payload = r_me.json()
+    assert me_payload["status"] == "success"
+    assert me_payload["user"]["email"] == PRIMARY_ADMIN_EMAIL
+    assert me_payload["user"]["is_admin"] is True
+
+    # Add a Gmail account and a Workspace account
+    r_add = client.post(
+        "/api/auth/admin/add_user",
+        json={
+            "email": "unit.test.user@gmail.com, unit.workspace@company.io",
+            "name": "Unit Test User",
+            "role": "Senior Performance Marketer",
+        },
+    )
+    assert r_add.status_code == 200
+    assert r_add.json()["count"] == 2
+
+    # Sign in with Google account
+    r_signin = client.post(
+        "/api/auth/google/signin",
+        json={"email": "unit.test.user@gmail.com", "name": "Unit Test User"},
+    )
+    assert r_signin.status_code == 200
+    assert r_signin.json()["user"]["account_type"] == "Google Account (Personal Gmail)"
+    assert r_signin.json()["user"]["status"] == "APPROVED"
+
+    # Switch back to PRIMARY_ADMIN_EMAIL and clean up
+    client.post("/api/auth/google/signin", json={"email": PRIMARY_ADMIN_EMAIL})
+    for email_addr in ("unit.test.user@gmail.com", "unit.workspace@company.io"):
+        r_del = client.post("/api/auth/admin/remove_user", json={"email": email_addr})
+        assert r_del.status_code == 200
+
+
+def test_parameterized_studio_6beat_specs_in_scripts_generate():
+    """Verify /api/studio/scripts/generate returns general-purpose 6-beat 1080p @ 30 FPS scene_specs."""
+    client = _build_client()
+    r = client.post(
+        "/api/studio/scripts/generate",
+        json={
+            "feature": "Google Cloud C4D + Ultrafast PHP + Coderick AI",
+            "audience": "Scaling E-Commerce & SaaS Brands",
+            "hook_style": "Result-First",
+            "duration": 27,
+        },
+    )
+    assert r.status_code == 200
+    payload = r.json()
+    assert payload["status"] == "success"
+    specs = payload.get("studio_6beat_scene_specs", [])
+    assert len(specs) == 6
+    assert sum(int(s["frames"]) for s in specs) == 810
+    assert [s["template"] for s in specs] == [
+        "customer_reviews",
+        "cloud_stack",
+        "container_cube",
+        "paper_airplanes",
+        "speed_gauge_ui",
+        "brand_endcard",
+    ]
+

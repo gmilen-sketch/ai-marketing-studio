@@ -1,7 +1,7 @@
 import os
 from google.cloud import bigquery
 
-PROJECT_ID = "firsttestproject-343414"
+PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "your-gcp-project-id")
 DATASET_ID = "siteground_marketing_analytics"
 
 def setup_marketing_analytics_dataset():

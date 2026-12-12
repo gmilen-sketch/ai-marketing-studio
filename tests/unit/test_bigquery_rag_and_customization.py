@@ -26,7 +26,7 @@ def test_bigquery_strategic_telemetry():
 
 def test_dunford_with_custom_prompt_and_bigquery():
     pos = generate_dunford_positioning(
-        custom_prompt="Focus heavily on WooCommerce checkout speed vs Kinsta and WP Engine"
+        custom_prompt="Focus heavily on WooCommerce checkout speed vs LegacyHost and CloudHost"
     )
     assert "market_category" in pos
     assert "positioning_statement" in pos

@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GCP_PROJECT_ID: "firsttestproject-343414"
+  GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'your-gcp-project-id' }}
   GCP_REGION: "us-east1"
   SERVICE_NAME: "ai-marketing-studio"
 
@@ -42,7 +42,7 @@ jobs:
 
       - name: 🧪 Run Pytest Unit & Integration Tests
         env:
-          GOOGLE_CLOUD_PROJECT: "firsttestproject-343414"
+          GOOGLE_CLOUD_PROJECT: "demo-project-id"
           GOOGLE_CLOUD_LOCATION: "global"
         run: |
           uv run pytest tests/unit -v --durations=10
@@ -129,7 +129,7 @@ jobs:
             --project=${{ env.GCP_PROJECT_ID }} \
             --region=${{ env.GCP_REGION }} \
             --allow-unauthenticated \
-            --set-env-vars="GOOGLE_CLOUD_PROJECT=${{ env.GCP_PROJECT_ID }},GOOGLE_CLOUD_LOCATION=${{ env.GCP_REGION }}" \
+            --set-env-vars="GOOGLE_CLOUD_PROJECT=${{ env.GCP_PROJECT_ID }},GOOGLE_CLOUD_LOCATION=global" \
             --memory=2Gi \
             --cpu=2 \
             --concurrency=80 \

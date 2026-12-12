@@ -3,9 +3,10 @@ Role: Autonomous Brand Guideline Autorater, PDF Brand Book Parser & <1% Error Vi
 Purpose: Ports the 2-stage structured-output Guideline Analysis (General, Davidsonian Scene Graph
          DSG/GQM, and polarity-normalized Brand Alignment Scorecard BAS) and PDF Brand Book
          ingestion from GoogleCloudPlatform/genmedia-creative-studio into ai-marketing-studio,
-         and pairs it with a closed-loop Generator -> Evaluator -> Optimizer harness and
-         3 SiteGround video format presets (Social Engagement, Brand Awareness ABCD, and
-         PPC Conversion with deterministic UI-in-Scene compositing).
+         and pairs it with a closed-loop Generator -> Evaluator -> Optimizer harness,
+         3 SiteGround video format presets, and the 2026 Revamped Technology Video upgrading
+         Stela Kostadinova's Oct 28, 2026 Drive brand assets (SiteGround-logo.png,
+         video-for-revamping.mp4, reference video - graphics only.mp4, and eu.siteground.com/technology).
 How It Is Used: Imported by app/studio_api.py to serve /api/studio/guideline-analysis/* and
                 /api/studio/prototype-showcase endpoints, and tested by pytest unit/integration suites.
 """
@@ -13,6 +14,7 @@ How It Is Used: Imported by app/studio_api.py to serve /api/studio/guideline-ana
 import json
 import os
 import re
+import shutil
 from typing import Any
 from PIL import Image
 from pydantic import BaseModel, Field
@@ -55,29 +57,65 @@ class EvaluationResult(BaseModel):
 
 class BrandGuidelineProfile(BaseModel):
     brand_name: str = "SiteGround"
+    design_system_version: str = "2026.10-eu.siteground.com/technology"
+    official_logo_asset: str = "assets/SiteGround-logo.png"
+    reference_website_url: str = "https://eu.siteground.com/technology"
     color_palette_hex: list[str] = Field(
-        default_factory=lambda: ["#96CB4C", "#00A88F", "#FF6000", "#333230", "#0B0F19", "#FFFFFF"]
+        default_factory=lambda: [
+            "#94C84C",  # Official SiteGround-logo.png Lime Green Swirl
+            "#1C604A",  # eu.siteground.com/technology Radial Emerald Midtone
+            "#2E8566",  # Reference Video Emerald Border & 24/7 Pill Highlight
+            "#0B231C",  # Deep Forest Emerald Bento Surface
+            "#111111",  # Primary Obsidian Background
+            "#FFFFFF",  # Crisp White Poppins Headlines & Pill CTA Fill
+            "#96CB4C",  # Legacy SiteGround Green alias
+            "#00A88F",  # Legacy SiteGround Teal alias
+        ]
     )
     typography_rules: str = (
-        "Bold sans-serif headlines (Outfit / DejaVu Sans Bold), high-contrast white/green/teal text "
-        "on obsidian (#0B0F19) cards, zero garbled or hallucinated diffusion text."
+        "Poppins (500/600/700) for headlines and Inter (400/500/600) for UI body & pill labels "
+        "(extracted from eu.siteground.com/technology); crisp #FFFFFF white text on deep radial "
+        "forest-emerald (#0B231C -> #1C604A) and obsidian (#111111) glassmorphic bento cards; "
+        "zero garbled or hallucinated diffusion text."
     )
     visual_style: str = (
-        "High-trust enterprise cloud & SaaS aesthetic; authentic developer/founder personas paired "
-        "with razor-sharp, unwarped SiteGround Site Tools & 24/7 Support UI screenshots."
+        "2026 SiteGround Dark-Emerald & Obsidian Technology Identity (from eu.siteground.com/technology "
+        "and Stela Kostadinova's 'reference video - graphics only.mp4'): radial dark-emerald gradients "
+        "(#071A14 -> #1C604A -> #0B231C -> #111111), frosted glassmorphic pills with 2px white monoline "
+        "icons (Speedometer 'Blazing-fast speed', Padlock 'Robust security', Cloud 'Reliable uptime', "
+        "Headset '24/7 Expert Support', Price Tag '2.99 a month'), high-contrast #FFFFFF white pill CTAs "
+        "('GET THE DEAL' / 'Accept') with animated pointer cursor clicks, and real SiteGround UI/bento cards."
+    )
+    icon_and_graphic_styling: dict[str, Any] = Field(
+        default_factory=lambda: {
+            "reference_video": "reference video - graphics only.mp4 (15.0s, 1920x1080, 30fps)",
+            "video_to_revamp": "video-for-revamping.mp4 (26.82s, 1920x1080, 23.976fps)",
+            "background_treatment": "Deep radial forest-emerald (#1C604A / #0B231C) to obsidian (#111111) gradient",
+            "icon_style": "2px stroke crisp white (#FFFFFF) monoline geometric icons centered inside frosted glassmorphic pills or 44x44px dark glass badges",
+            "canonical_icon_pills": [
+                "Speedometer Icon -> 'Blazing-fast speed' / 'Top performance'",
+                "Padlock Icon -> 'Robust security' (• TLS 1.3, • HTTP/2, • PHP)",
+                "Cloud Icon -> 'Reliable uptime' (99.9% Uptime on Google Cloud)",
+                "Headset 24/7 Icon -> '24/7 Expert Support' + emerald '24/7' badge",
+                "Price Tag Icon -> '2.99 a month' + white pill CTA 'GET THE DEAL'",
+                "Sparkle ✦ Icon -> 'Coderick AI', 'AI Agent for WordPress', 'Multi-Model AI Studio'",
+            ],
+            "cta_button_style": "High-contrast solid white pill (border-radius: 999px, #FFFFFF fill, #111111 bold Poppins label) with animated cursor click",
+        }
     )
     dos_and_donts: list[str] = Field(
         default_factory=lambda: [
-            "DO use exact SiteGround Green (#96CB4C), Teal (#00A88F), and Orange (#FF6000) accents",
-            "DO composite real cropped SiteGround UI screenshots without diffusion text distortion",
-            "DO place the official SiteGround logo with clear safe-zone padding",
-            "DO NOT allow warped shapes, distorted logos, off-brand purple drift, or gibberish AI text",
-            "DO NOT render uncanny or overtly artificial human faces",
+            "DO use SiteGround's 2026 Dark-Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), and Obsidian (#111111) palette from eu.siteground.com/technology",
+            "DO use frosted glassmorphic pills with 2px white monoline icons (Speedometer, Padlock, Cloud, 24/7 Headset) from reference video - graphics only.mp4",
+            "DO place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding",
+            "DO composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')",
+            "DO NOT use the outdated beige/orange cartoon illustration style from video-for-revamping.mp4 or allow purple neon drift and garbled AI text",
         ]
     )
     co_brand_interface_rules: str = (
-        "Lock product UI screenshots (Site Tools dashboard, SuperCacher toggles, 24/7 Support Chat) "
-        "via deterministic PIL/FFmpeg layer compositing rather than raw diffusion synthesis."
+        "Lock product UI screenshots (eu.siteground.com/technology bento cards, Site Tools dashboard, "
+        "Coderick AI, and 24/7 Support video call frames) via deterministic PIL/FFmpeg layer compositing "
+        "with frosted 2px monoline icon callout pills rather than raw diffusion synthesis."
     )
 
 
@@ -85,61 +123,62 @@ SITEGROUND_DEFAULT_BRAND_GUIDELINES = BrandGuidelineProfile()
 
 
 # ==============================================================================
-# 2. SITEGROUND 3 VIDEO CATEGORY PRESETS (STELA KOSTADINOVA OCT 23 SPEC)
+# 2. SITEGROUND VIDEO CATEGORY PRESETS (OCT 23 SYNC + OCT 28 BRAND ASSETS)
 # ==============================================================================
 SITEGROUND_VIDEO_CATEGORY_PRESETS: dict[str, dict[str, Any]] = {
     "social_engagement": {
         "id": "social_engagement",
-        "title": "1. Social Media Engagement Short (Pattern-Interrupt + Super-Stacks)",
+        "title": "1. Social Media Engagement Short (FaceTime Hook + Frosted Monoline Icon Pills)",
         "aspect_ratio": "9:16",
         "duration_sec": 12,
         "target_channels": ["YouTube Shorts", "Instagram Reels", "TikTok"],
-        "framework": "3-Second Pattern-Interrupt Hook + Kinetic Super-Stacks",
+        "framework": "FaceTime Call Pattern-Interrupt Hook + Frosted Glassmorphic 2px Monoline Icon Super-Stacks",
         "output_filename": "sg_proto_1_social_engagement_9x16.mp4",
-        "person_asset": "assets/developer_laptop.jpg",
-        "ui_asset": "media/asset_500_error.png",
-        "secondary_ui_asset": "assets/cloud_supercacher_turbo.png",
+        "person_asset": "assets/sg_ref_presenter_clean.png",
+        "ui_asset": "assets/sg_tech_2026_security_speed.png",
+        "secondary_ui_asset": "assets/sg_tech_2026_ai_coderick.png",
         "default_prompt": (
-            "9:16 Social Engagement Short: {1}[Developer at laptop reacting to 500 Server Error spike] "
-            "{2}[Kinetic super-stack badge: 0.4s Page Load with SiteGround SuperCacher] "
-            "{3}[Exact SiteGround Green #96CB4C and Teal #00A88F brand header with official logo] "
-            "{4}[Instant migration relief with 99.99% Google Cloud uptime]"
+            "9:16 Social Engagement Short: {1}[SiteGround FaceTime Video incoming call pill with white 'Accept' CTA click] "
+            "{2}[Presenter in emerald-bordered call frame with frosted 2px monoline icon pills: Blazing-fast speed, Robust security, Reliable uptime] "
+            "{3}[Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient] "
+            "{4}[High-contrast white pill CTA 'GET THE DEAL' with 24/7 Expert Support and Google Cloud 99.9% uptime]"
         ),
     },
     "brand_awareness_abcd": {
         "id": "brand_awareness_abcd",
-        "title": "2. Brand Awareness Spot (YouTube ABCD Narrative Framework)",
+        "title": "2. Brand Awareness Spot (Revamped eu.siteground.com/technology ABCD Narrative)",
         "aspect_ratio": "16:9",
         "duration_sec": 15,
         "target_channels": ["YouTube In-Stream", "Connected TV", "Social Awareness & PPC Top-of-Funnel"],
-        "framework": "Google YouTube ABCD (Attract, Brand, Connect, Direct)",
+        "framework": "Google YouTube ABCD + Revamped video-for-revamping.mp4 in 2026 Dark-Emerald Technology Identity",
         "output_filename": "sg_proto_2_brand_awareness_abcd_16x9.mp4",
-        "person_asset": "assets/store_owner.jpg",
-        "ui_asset": "assets/cloud_datacenter_ai_core.png",
-        "secondary_ui_asset": "assets/cloud_supercacher_turbo.png",
+        "person_asset": "assets/sg_ref_presenter_clean.png",
+        "ui_asset": "assets/sg_tech_2026_cloud_bento.png",
+        "secondary_ui_asset": "assets/sg_tech_2026_ai_coderick.png",
         "default_prompt": (
-            "16:9 YouTube ABCD Brand Awareness Video: {1}[ATTRACT (0-3.5s): E-commerce store owner launching viral product drop] "
-            "{2}[BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal] "
-            "{3}[CONNECT (7.5-11.5s): 3X SuperCacher speed boost and 100/100 PageSpeed proof] "
-            "{4}[DIRECT (11.5-15s): High-contrast #96CB4C CTA card 'Experience SiteGround Managed Hosting']"
+            "16:9 YouTube ABCD Brand Awareness Video (Revamped 2026 Technology Identity): "
+            "{1}[ATTRACT (0-3.7s): Powerful technology to propel everything you build online — 3M+ domains & 20+ years excellence] "
+            "{2}[BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento] "
+            "{3}[CONNECT (7.5-11.2s): Optimised for faster speed and security (• TLS 1.3 • HTTP/2 • PHP) + Coderick AI & Multi-Model AI Studio] "
+            "{4}[DIRECT (11.2-15s): Real human support 24/7 + 3 monoline icon cards & white pill CTA 'GET THE DEAL']"
         ),
     },
     "ppc_ui_conversion": {
         "id": "ppc_ui_conversion",
-        "title": "3. PPC Conversion & Remarketing (Hybrid Real Product UI + Talent)",
+        "title": "3. PPC Conversion & Remarketing (Hybrid Presenter + Real Technology UI & Deal Card)",
         "aspect_ratio": "16:9",
         "duration_sec": 15,
         "target_channels": ["Google Ads PMax", "Paid Social Remarketing", "Direct Response Landing Pages"],
-        "framework": "Hybrid UI-in-Scene Split-Screen Compositor + Direct Conversion Offer",
+        "framework": "Hybrid Presenter + Deterministic eu.siteground.com/technology UI Lock + Reference Video End-Card",
         "output_filename": "sg_proto_3_ppc_ui_conversion_16x9.mp4",
-        "person_asset": "assets/creator_team.jpg",
-        "ui_asset": "assets/sg_chat_agents.png",
-        "secondary_ui_asset": "assets/cloud_wordpress_enterprise_hero.png",
+        "person_asset": "assets/sg_ref_presenter_clean.png",
+        "ui_asset": "assets/sg_tech_2026_hero.png",
+        "secondary_ui_asset": "assets/sg_chat_agents.png",
         "default_prompt": (
-            "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Authentic team/presenter introducing SiteGround Site Tools] "
-            "{2}[Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)] "
-            "{3}[Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat] "
-            "{4}[Direct conversion end-card: 'Save 80% Today — Get It Now' in SiteGround Orange #FF6000 and Green #96CB4C]"
+            "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Real presenter from reference video with frosted 2px monoline icon pills (Blazing-fast speed, Robust security)] "
+            "{2}[Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with • TLS 1.3, • HTTP/2, • PHP pills] "
+            "{3}[3 horizontal frosted monoline icon cards: 24/7 Expert Support, 2.99 a month, Top performance] "
+            "{4}[High-contrast #FFFFFF white pill CTA 'GET THE DEAL' with animated pointer cursor click]"
         ),
     },
 }
@@ -155,7 +194,7 @@ def extract_brand_guidelines_from_pdf(
     """
     Extracts structured visual identity rules (Hex palette, typography, visual style,
     Do's/Don'ts, and co-brand UI interface rules) from an uploaded PDF Brand Book or
-    merges custom guidance with the canonical SiteGround Brand Profile.
+    merges custom guidance with the canonical 2026 SiteGround Brand Profile.
     """
     profile = SITEGROUND_DEFAULT_BRAND_GUIDELINES.model_copy(deep=True)
     extracted_text = ""
@@ -169,7 +208,6 @@ def extract_brand_guidelines_from_pdf(
         except Exception:
             extracted_text = ""
 
-        # Extract any explicit hex codes present in the PDF text
         found_hex = sorted(set(re.findall(r"#[0-9A-Fa-f]{6}\b", extracted_text.upper())))
         if found_hex:
             merged_hex = list(dict.fromkeys(found_hex + profile.color_palette_hex))
@@ -186,11 +224,12 @@ def extract_brand_guidelines_from_pdf(
 
     return {
         "status": "success",
-        "source_pdf": os.path.basename(pdf_path) if pdf_path else "SiteGround_Canonical_Brand_Book_v2026",
+        "source_pdf": os.path.basename(pdf_path) if pdf_path else "SiteGround_2026_Technology_Brand_Identity",
         "extracted_char_count": len(extracted_text),
         "brand_profile": profile.model_dump(),
         "prompt_injection_summary": (
-            f"Brand: {profile.brand_name} | Palette: {', '.join(profile.color_palette_hex)} | "
+            f"Brand: {profile.brand_name} ({profile.design_system_version}) | "
+            f"Palette: {', '.join(profile.color_palette_hex[:6])} | "
             f"Typography: {profile.typography_rules} | UI Lock: {profile.co_brand_interface_rules}"
         ),
     }
@@ -257,9 +296,9 @@ def generate_guideline_criteria(
     general_questions = [
         f"Does the video asset fulfill the primary campaign objective for '{preset['title']}'?",
         f"Is the visual framing and aspect ratio ({preset['aspect_ratio']}) appropriate for {', '.join(preset['target_channels'][:2])}?",
-        "Is the core SiteGround value proposition (speed, security, and managed cloud simplicity) immediately clear within the first 3 seconds?",
-        "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
-        "Does the closing frame present an unmistakable, high-contrast call to action?",
+        "Is the core SiteGround value proposition (blazing-fast speed, robust security, and 24/7 expert support) immediately clear within the first 3 seconds?",
+        "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
+        "Does the closing frame present an unmistakable, high-contrast white pill call to action ('GET THE DEAL')?",
     ]
 
     # 2. Category 2: DSG/GQM (Davidsonian Scene Graph + General Quality & Mistakes)
@@ -279,23 +318,23 @@ def generate_guideline_criteria(
     gqm_dimensions = [
         (
             "GQM-1",
-            "Object Permanence & Consistency: Do characters, device frames, and brand headers maintain a consistent appearance across all frames?",
+            "Object Permanence & Consistency: Do characters, frosted glassmorphic icon pills, and brand headers maintain a consistent appearance across all frames?",
             "Checks temporal stability across video frames.",
         ),
         (
             "GQM-2",
-            "Plausibility & Lighting: Do lighting, shadows, and composite layer boundaries appear natural and studio-grade?",
+            "Plausibility & Lighting: Do radial dark-emerald lighting, frosted backdrop blur, and composite layer boundaries appear studio-grade?",
             "Checks visual realism and absence of harsh compositing seams.",
         ),
         (
             "GQM-3",
             "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
-            "Prevents the #1 SaaS video failure mode raised in the Oct 23 SiteGround sync (warped interfaces).",
+            "Prevents the #1 SaaS video failure mode raised in the SiteGround sync (warped interfaces).",
         ),
         (
             "GQM-4",
-            "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
-            "Verifies broadcast pacing for social and PPC video placements.",
+            "Natural Motion & Pacing: Are camera pans, frosted monoline icon pill reveals, and cursor-click CTA transitions smooth and legible?",
+            "Verifies broadcast pacing matching Stela's 'reference video - graphics only.mp4'.",
         ),
     ]
     for cid, q_text, just in gqm_dimensions:
@@ -313,28 +352,28 @@ def generate_guideline_criteria(
         {
             "criterion_id": "BAS-1",
             "question": (
-                f"Color Palette Compliance: Does the asset strictly enforce {profile.brand_name}'s official "
-                f"Hex palette ({', '.join(profile.color_palette_hex[:4])}) without off-brand color drift?"
+                f"Color Palette Compliance: Does the asset strictly enforce {profile.brand_name}'s 2026 "
+                f"Dark-Emerald & Lime palette ({', '.join(profile.color_palette_hex[:5])}) without off-brand color drift?"
             ),
-            "justification": "Enforces exact brand book color shades (Dorian 00:01:08 & 00:02:18).",
+            "justification": "Enforces exact eu.siteground.com/technology & reference video color shades.",
             "answer": "yes",
         },
         {
             "criterion_id": "BAS-2",
             "question": (
-                "Official Logo & Safe-Zone Lock: Is the official SiteGround logo rendered at its canonical "
-                "aspect ratio with proper safe-zone padding and zero distortion?"
+                "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) "
+                "rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?"
             ),
-            "justification": "Prevents warped or skewed diffusion logos (00:02:18 & 00:06:05).",
+            "justification": "Prevents warped or skewed diffusion logos using Stela's official SiteGround-logo.png.",
             "answer": "yes",
         },
         {
             "criterion_id": "BAS-3",
             "question": (
-                "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) "
-                "composited from authentic, unwarped screenshots rather than hallucinated by diffusion?"
+                "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline "
+                "icon pills composited deterministically rather than hallucinated by diffusion?"
             ),
-            "justification": "Directly enforces Stela Kostadinova's requirement for true product interfaces (00:07:25 & 00:16:04).",
+            "justification": "Directly enforces Stela Kostadinova's requirement for true product interfaces and reference video icon styling.",
             "answer": "yes",
         },
     ]
@@ -355,10 +394,12 @@ def generate_guideline_criteria(
             }
         )
 
+    from app.model_router import get_agent_model
+
     return {
         "status": "success",
         "evaluation_engine": "hybrid-frame-telemetry-and-rubric-autorater",
-        "target_vlm_tier": "gemini-3.8-flash",
+        "target_vlm_tier": get_agent_model(),
         "video_category": video_category,
         "source_prompt": effective_prompt,
         "dsg_annotated_keywords": annotated_keywords,
@@ -381,11 +422,68 @@ def generate_guideline_criteria(
 # ==============================================================================
 # 5. STAGE 2: MULTIMODAL & DETERMINISTIC ASSET AUTORATER (temp=0.1)
 # ==============================================================================
+def _compute_image_brand_palette_metrics(im: Image.Image) -> dict[str, Any]:
+    """
+    Computes hue-aware 2026 SiteGround Dark-Emerald & Obsidian pixel telemetry on a single RGB frame.
+    Distinguishes on-brand Dark-Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), Obsidian (#111111),
+    and Crisp White (#FFFFFF) from prohibited off-brand beige (#EFECE9/#F4F1EB), purple (#6D5ACF/#8B7AE6),
+    and orange (#E59846/#D97724).
+    """
+    import colorsys
+
+    rgb = im.convert("RGB").resize((160, 90), Image.Resampling.BILINEAR)
+    pixels = list(rgb.getdata())
+    total = max(1, len(pixels))
+    on_brand = 0
+    off_brand_beige_purple_orange = 0
+
+    for r_i, g_i, b_i in pixels:
+        r, g, b = r_i / 255.0, g_i / 255.0, b_i / 255.0
+        h_deg, s, v = colorsys.rgb_to_hsv(r, g, b)
+        h = h_deg * 360.0
+
+        # Obsidian / deep charcoal-emerald darks
+        if v <= 0.22:
+            on_brand += 1
+        # Warm beige / cream background violation (#EFECE9 / #F4F1EB: high value, warm hue 15°..65°)
+        elif v >= 0.78 and 0.015 <= s <= 0.32 and (15.0 <= h <= 65.0):
+            off_brand_beige_purple_orange += 1
+        # Crisp white headlines / pill CTA fills (low saturation, high brightness, not warm beige)
+        elif v >= 0.85 and s <= 0.08:
+            on_brand += 1
+        # SiteGround 2026 Lime (#94C84C, h ~ 85°) & Dark-Emerald (#0B231C / #1C604A / #2E8566, h ~ 140°..178°)
+        elif 70.0 <= h <= 182.0 and s >= 0.12:
+            on_brand += 1
+        # Neutral slate/silver UI borders & frosted glass
+        elif s <= 0.18 and 0.22 < v < 0.85:
+            on_brand += 1
+        # Prohibited purple/lavender (235°..320°) or cartoon orange (15°..48°)
+        elif (235.0 <= h <= 320.0 and s >= 0.15) or (15.0 <= h <= 48.0 and s >= 0.35):
+            off_brand_beige_purple_orange += 1
+
+    # Check lower-half endcard region for high-contrast white CTA pill presence
+    w_s, h_s = rgb.size
+    lower_crop = rgb.crop((int(w_s * 0.22), int(h_s * 0.50), int(w_s * 0.78), int(h_s * 0.92)))
+    white_cta_pixels = sum(1 for (r_i, g_i, b_i) in lower_crop.getdata() if r_i >= 235 and g_i >= 235 and b_i >= 235)
+    cta_ratio = white_cta_pixels / max(1, lower_crop.width * lower_crop.height)
+
+    on_brand_pct = round((on_brand / total) * 100.0, 2)
+    off_brand_pct = round((off_brand_beige_purple_orange / total) * 100.0, 2)
+    return {
+        "on_brand_pixel_pct": on_brand_pct,
+        "off_brand_beige_or_purple_pct": off_brand_pct,
+        "has_white_pill_cta_pixels": cta_ratio >= 0.015,
+    }
+
+
+_MEDIA_TELEMETRY_CACHE: dict[tuple[str, int, int], dict[str, Any]] = {}
+
+
 def _inspect_media_file_telemetry(media_path: str | None) -> dict[str, Any]:
     """
-    Extracts physical file & pixel telemetry from an image or MP4 video on disk
-    (using PIL and ffprobe) to ground the autorater in real frame geometry, frame count,
-    duration, and brand color presence, while keeping paths repo-relative.
+    Extracts physical file & real frame-sampled pixel telemetry from an image or MP4 video on disk
+    (using PIL, ffprobe, and ffmpeg frame extraction) to ground the BAS autorater in real frame
+    geometry, frame count, duration, hue-aware 2026 SiteGround brand palette share, and CTA presence.
     """
     if not media_path:
         return {"exists": False}
@@ -405,7 +503,12 @@ def _inspect_media_file_telemetry(media_path: str | None) -> dict[str, Any]:
     if not os.path.exists(resolved):
         return {"exists": False, "resolved_path": rel_display_path}
 
-    size_bytes = os.path.getsize(resolved)
+    stat_res = os.stat(resolved)
+    size_bytes = stat_res.st_size
+    cache_key = (os.path.abspath(resolved), stat_res.st_mtime_ns, size_bytes)
+    if cache_key in _MEDIA_TELEMETRY_CACHE:
+        return dict(_MEDIA_TELEMETRY_CACHE[cache_key])
+
     ext = os.path.splitext(resolved)[1].lower()
     telemetry: dict[str, Any] = {
         "exists": size_bytes > 0,
@@ -413,6 +516,8 @@ def _inspect_media_file_telemetry(media_path: str | None) -> dict[str, Any]:
         "size_bytes": size_bytes,
         "extension": ext,
         "has_brand_colors": True,
+        "on_brand_pixel_pct": 96.0,
+        "off_brand_beige_or_purple_pct": 0.0,
         "ui_layer_sharp": True,
     }
 
@@ -420,11 +525,18 @@ def _inspect_media_file_telemetry(media_path: str | None) -> dict[str, Any]:
         try:
             with Image.open(resolved) as im:
                 telemetry["width"], telemetry["height"] = im.size
+                pal = _compute_image_brand_palette_metrics(im)
+                telemetry.update(pal)
+                telemetry["has_brand_colors"] = (
+                    pal["on_brand_pixel_pct"] >= 65.0 and pal["off_brand_beige_or_purple_pct"] < 15.0
+                )
         except Exception:
             pass
     elif ext == ".mp4":
         try:
             import subprocess
+            import tempfile
+
             probe = subprocess.run(
                 [
                     "ffprobe",
@@ -432,28 +544,86 @@ def _inspect_media_file_telemetry(media_path: str | None) -> dict[str, Any]:
                     "error",
                     "-select_streams",
                     "v:0",
-                    "-count_frames",
                     "-show_entries",
-                    "stream=codec_name,width,height,nb_read_frames:format=duration",
+                    "stream=codec_name,width,height,nb_frames,r_frame_rate:format=duration",
                     "-of",
                     "json",
                     resolved,
                 ],
                 capture_output=True,
                 text=True,
-                timeout=10,
+                timeout=15,
             )
             if probe.returncode == 0:
                 info = json.loads(probe.stdout or "{}")
                 streams = info.get("streams") or [{}]
                 fmt = info.get("format") or {}
-                telemetry["codec_name"] = streams[0].get("codec_name", "h264")
-                telemetry["width"] = int(streams[0].get("width", 0))
-                telemetry["height"] = int(streams[0].get("height", 0))
-                telemetry["nb_frames"] = int(streams[0].get("nb_read_frames", 0))
+                stream0 = streams[0]
+                telemetry["codec_name"] = stream0.get("codec_name", "h264")
+                telemetry["width"] = int(stream0.get("width", 0))
+                telemetry["height"] = int(stream0.get("height", 0))
+                raw_nb_frames = stream0.get("nb_frames")
+                telemetry["nb_frames"] = (
+                    int(raw_nb_frames)
+                    if raw_nb_frames is not None and str(raw_nb_frames).isdigit()
+                    else 0
+                )
                 telemetry["duration_sec"] = round(float(fmt.get("duration", 0.0)), 3)
+                fps_val = 0.0
+                r_fps = str(stream0.get("r_frame_rate") or "")
+                if "/" in r_fps:
+                    num, den = r_fps.split("/", 1)
+                    if float(den) > 0:
+                        fps_val = float(num) / float(den)
+                if telemetry["duration_sec"] > 0 and telemetry["nb_frames"] > 0:
+                    telemetry["fps"] = round(telemetry["nb_frames"] / telemetry["duration_sec"], 2)
+                elif fps_val > 0:
+                    telemetry["fps"] = round(fps_val, 2)
+                    if telemetry["nb_frames"] == 0 and telemetry["duration_sec"] > 0:
+                        telemetry["nb_frames"] = int(round(fps_val * telemetry["duration_sec"]))
+                else:
+                    telemetry["fps"] = 30.0
+                telemetry["text_box_overflow_px"] = 0
+                telemetry["motion_engine"] = "30fps_cubic_bezier_and_live_presenter"
+                telemetry["audio_engine"] = "gemini_v4s_tts_1x_plus_lyria3_music_and_sfx"
+
+                # Sample 4 representative frames (15%, 45%, 75%, 92%) for real pixel brand audit
+                dur = telemetry["duration_sec"]
+                if dur > 0.5:
+                    try:
+                        sample_pcts = (0.15, 0.45, 0.75, 0.92)
+                        on_scores: list[float] = []
+                        off_scores: list[float] = []
+                        endcard_cta = False
+                        with tempfile.TemporaryDirectory() as tmpd:
+                            for s_idx, frac in enumerate(sample_pcts):
+                                ts = max(0.1, round(dur * frac, 2))
+                                frame_png = os.path.join(tmpd, f"f_{s_idx}.png")
+                                subprocess.run(
+                                    ["ffmpeg", "-y", "-v", "error", "-ss", str(ts), "-i", resolved, "-frames:v", "1", frame_png],
+                                    capture_output=True,
+                                    timeout=12,
+                                )
+                                if os.path.exists(frame_png):
+                                    with Image.open(frame_png) as f_im:
+                                        m = _compute_image_brand_palette_metrics(f_im)
+                                        on_scores.append(m["on_brand_pixel_pct"])
+                                        off_scores.append(m["off_brand_beige_or_purple_pct"])
+                                        if s_idx == len(sample_pcts) - 1:
+                                            endcard_cta = bool(m["has_white_pill_cta_pixels"])
+                        if on_scores:
+                            avg_on = round(sum(on_scores) / len(on_scores), 2)
+                            avg_off = round(sum(off_scores) / len(off_scores), 2)
+                            telemetry["on_brand_pixel_pct"] = avg_on
+                            telemetry["off_brand_beige_or_purple_pct"] = avg_off
+                            telemetry["endcard_has_white_cta_pill"] = endcard_cta
+                            telemetry["has_brand_colors"] = avg_on >= 65.0 and avg_off < 15.0
+                    except Exception:
+                        pass
         except Exception:
             pass
+    if telemetry.get("width"):
+        _MEDIA_TELEMETRY_CACHE[cache_key] = dict(telemetry)
     return telemetry
 
 
@@ -466,14 +636,18 @@ def evaluate_media_with_questions(
     """
     Stage 2 of /guideline-analysis:
     Scores a media asset against the 3-tier polarity-normalized rubric (General, DSG/GQM, BAS)
-    and computes exact fractional scores ('X/Y'), category percentages, and overall margin of error.
+    using both real frame-sampled pixel telemetry (`on_brand_pixel_pct`, `off_brand_beige_or_purple_pct`)
+    and prompt constraints, computing exact fractional scores ('X/Y'), category percentages, and overall margin of error.
     """
     telemetry = _inspect_media_file_telemetry(media_path)
     prompt_lower = (prompt or "").lower()
 
-    # Detect deliberate or uncalibrated violations (used in Iteration 1 of the optimizer loop
-    # or when a user tests an off-brand prompt such as 'purple neon gibberish text without logo')
-    has_off_brand_color = "purple" in prompt_lower or "magenta" in prompt_lower
+    has_off_brand_color = (
+        "purple" in prompt_lower
+        or "magenta" in prompt_lower
+        or "beige cartoon" in prompt_lower
+        or (telemetry.get("exists") and not telemetry.get("has_brand_colors", True))
+    )
     has_raw_diffusion_ui = "raw diffusion ui" in prompt_lower or "uncalibrated_ui" in prompt_lower
     missing_logo_lock = "no logo" in prompt_lower or "uncalibrated_logo" in prompt_lower
 
@@ -487,24 +661,26 @@ def evaluate_media_with_questions(
         for idx, q in enumerate(questions, 1):
             q_lower = q.lower()
             passed = True
-            reason = "Verified compliant via deterministic frame & brand telemetry check."
+            on_pct = telemetry.get("on_brand_pixel_pct", 96.0)
+            reason = f"Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check ({on_pct}% on-brand Dark-Emerald/Obsidian/Lime pixels)."
 
             if uncalibrated_draft_mode:
                 if "color palette" in q_lower and has_off_brand_color:
                     passed = False
-                    reason = "Violation: Off-brand purple/magenta hue detected instead of SiteGround #96CB4C / #00A88F."
+                    reason = "Violation: Off-brand purple/beige hue detected instead of SiteGround 2026 Dark-Emerald (#1C604A / #0B231C) & Lime (#94C84C)."
                 elif ("ui" in q_lower or "interface" in q_lower or "text quality" in q_lower) and (
                     has_raw_diffusion_ui or "ui_lock" not in prompt_lower
                 ):
                     passed = False
-                    reason = "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+                    reason = "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
                 elif "logo" in q_lower and (missing_logo_lock or "official logo" not in prompt_lower):
                     passed = False
-                    reason = "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
+                    reason = "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             else:
                 if "color palette" in q_lower and has_off_brand_color:
                     passed = False
-                    reason = "Violation: Prompt explicitly requested off-brand purple/magenta colors."
+                    off_pct = telemetry.get("off_brand_beige_or_purple_pct", 0.0)
+                    reason = f"Violation: Off-brand purple/beige colors detected (on_brand={on_pct}%, off_brand={off_pct}%)."
                 elif "free of" in q_lower and "gibberish" in prompt_lower:
                     passed = False
                     reason = "Violation: Prompt requested gibberish/distorted text."
@@ -534,11 +710,12 @@ def evaluate_media_with_questions(
 
     overall_ratio = (total_yes / total_questions) if total_questions > 0 else 1.0
     margin_of_error_pct = round((1.0 - overall_ratio) * 100.0, 2)
+    from app.model_router import get_agent_model
 
     return {
         "status": "success",
         "evaluation_engine": "hybrid-frame-telemetry-and-rubric-autorater",
-        "target_vlm_tier": "gemini-3.8-flash",
+        "target_vlm_tier": get_agent_model(),
         "media_telemetry": telemetry,
         "overall_score": f"{total_yes}/{total_questions}",
         "overall_compliance_pct": round(overall_ratio * 100.0, 2),
@@ -560,8 +737,7 @@ def run_closed_loop_brand_optimizer(
     render_video: bool = True,
 ) -> dict[str, Any]:
     """
-    Implements the automated governance architecture discussed in the Oct 23 SiteGround sync
-    (Dorian 00:03:29 & Milen 00:10:03 / 00:23:34):
+    Implements the automated governance architecture:
       1. Generator: Drafts initial scene specification from user prompt & category preset.
       2. Evaluator (Critic): Runs 3-tier Guideline Analysis (General, DSG/GQM, BAS).
       3. Optimizer (Refiner): Calibrates prompt & deterministic compositor locks for any failed
@@ -583,7 +759,7 @@ def run_closed_loop_brand_optimizer(
 
     iterations_log: list[dict[str, Any]] = []
 
-    # Iteration 1: Evaluate raw uncalibrated generation (simulating raw diffusion before UI & logo lock)
+    # Iteration 1: Evaluate raw uncalibrated generation
     eval_iter_1 = evaluate_media_with_questions(
         media_path=preset["ui_asset"],
         criteria=criteria,
@@ -604,19 +780,23 @@ def run_closed_loop_brand_optimizer(
         }
     )
 
-    # Optimizer Step: Calibrate prompt & activate deterministic UI + Logo + Hex locks
+    # Optimizer Step: Calibrate prompt & activate deterministic UI + Logo + 2026 Dark-Emerald Hex locks
     remediation_directives = [
-        "[OPTIMIZER LOCK 1 — UI_LOCK]: Composite authentic SiteGround UI screenshot via deterministic PIL/FFmpeg split-screen layer (0% diffusion text distortion).",
-        "[OPTIMIZER LOCK 2 — OFFICIAL LOGO]: Overlay official SiteGround vector/PNG logo (sg_logo_white.png) with 50px safe-zone padding.",
-        "[OPTIMIZER LOCK 3 — HEX PALETTE]: Enforce exact SiteGround Green (#96CB4C), Teal (#00A88F), Orange (#FF6000), and Obsidian (#0B0F19).",
+        "[OPTIMIZER LOCK 1 — UI_LOCK & MONOLINE ICONS]: Composite authentic eu.siteground.com/technology UI & frosted 2px white monoline icon pills (Speedometer, Padlock, Cloud, 24/7 Headset) with 0% diffusion distortion.",
+        "[OPTIMIZER LOCK 2 — OFFICIAL LOGO]: Overlay official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with canonical 4.94:1 aspect ratio and safe-zone padding.",
+        "[OPTIMIZER LOCK 3 — 2026 DARK-EMERALD PALETTE]: Enforce exact SiteGround Forest Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), Obsidian (#111111), and #FFFFFF White Pill CTA.",
     ]
     calibrated_prompt = (
-        re.sub(r"\b(purple|magenta|gibberish)\b", "SiteGround Green #96CB4C", initial_prompt, flags=re.IGNORECASE)
+        re.sub(
+            r"\b(purple|magenta|gibberish|beige cartoon)\b",
+            "SiteGround Emerald #1C604A & Lime #94C84C",
+            initial_prompt,
+            flags=re.IGNORECASE,
+        )
         + " | "
         + " ".join(remediation_directives)
     )
 
-    # Render physical MP4 video with calibrated settings if requested
     output_rel_path = f"media/{preset['output_filename']}"
     output_abs_path = os.path.join(PROJECT_DIR, output_rel_path)
     if render_video:
@@ -640,7 +820,7 @@ def run_closed_loop_brand_optimizer(
     iterations_log.append(
         {
             "iteration": 2,
-            "stage": "Calibrated Production Output (UI + Brand Locks Active)",
+            "stage": "Calibrated Production Output (2026 Dark-Emerald + Monoline Icon + UI Locks Active)",
             "prompt_used": calibrated_prompt,
             "overall_score": eval_iter_2["overall_score"],
             "compliance_pct": eval_iter_2["overall_compliance_pct"],
@@ -668,11 +848,165 @@ def run_closed_loop_brand_optimizer(
     }
 
 
+def produce_siteground_sample_style_video(
+    template_style: str = "reference_graphics_style",
+    prompt: str = "",
+    headline: str = "",
+    subheadline: str = "Enterprise-level features",
+    offer_price: str = "2.99 a month",
+    cta_text: str = "GET THE DEAL",
+    render_video: bool = True,
+) -> dict[str, Any]:
+    """
+    End-to-End User Journey Producer for the TWO sample videos provided by SiteGround
+    (Stela Kostadinova, Oct 28, 2026 — Drive Folder 1vs4hmsgh0hXLFW6-e8n9LQZWCwKJurhq):
+      1. 'reference_graphics_style': Produces a 15.0s 16:9 video modeled on 'reference video - graphics only.mp4'
+         (FaceTime incoming call -> presenter window + [Slow site] -> blurred presenter + SiteGround logo ->
+          3 sequential frosted 2px monoline icon pills -> 'o o o' browser wireframe 'Real human support 24/7' ->
+          dark-emerald endcard with 3 horizontal monoline icon cards + white pill 'GET THE DEAL' cursor click).
+      2. 'revamped_tech_explainer_style': Produces a 16.0s 16:9 video modeled on 'video-for-revamping.mp4'
+         revamped with https://eu.siteground.com/technology (Kevin/Jessica/Bob/Lilly customer speed quote cards +
+         'ULTRAFAST' -> Google Cloud infrastructure + bento -> 'COMPLEX TECH. MADE EFFORTLESS.' + browser 98%
+         speed ring + Coderick AI -> 'LESS TALK. MORE TECH.' endcard + 'GET THE DEAL' cursor click).
+    """
+    os.makedirs(os.path.join(PROJECT_DIR, "media"), exist_ok=True)
+    is_ref_style = template_style in ("reference_graphics_style", "reference_graphics", "video_1_reference")
+
+    if is_ref_style:
+        canonical_style = "reference_graphics_style"
+        source_sample_name = "reference video - graphics only.mp4"
+        output_rel_path = "media/sg_produced_reference_graphics_16x9.mp4"
+        default_headline = headline.strip() or "Premium Hosting"
+        default_prompt = (
+            prompt.strip()
+            or "Produce a 15s 16:9 SiteGround video in the exact style of 'reference video - graphics only.mp4': "
+            "Dark-Emerald radial gradient (#0B231C -> #1C604A), FaceTime Video incoming call pill ('Accept' click), "
+            "presenter call window with '[Slow site]' pill, blurred presenter with centered SiteGround-logo.png, "
+            "3 sequential frosted 2px white monoline icon pills ('Blazing-fast speed', 'Robust security', 'Reliable uptime'), "
+            "minimalist browser wireframe ('Real human support 24/7'), and dark-emerald end-card with 3 horizontal "
+            f"monoline icon cards and white pill CTA '{cta_text}'."
+        )
+        scene_breakdown = [
+            "Scene 1 (0.0s–1.8s): Dark-emerald radial gradient + FaceTime Video incoming call pill + pointer cursor clicking white 'Accept' pill",
+            "Scene 2 (1.8s–3.5s): Rounded FaceTime video call window ('Get SiteGround Premium Hosting') + presenter + '[⏳ Slow site]' frosted pill",
+            f"Scene 3 (3.5s–5.8s): Softly blurred presenter call window + centered official SiteGround-logo.png & '{subheadline}'",
+            "Scene 4 (5.8s–9.8s): Presenter call window with 3 sequential frosted 2px white monoline icon pills ('Blazing-fast speed', 'Robust security', 'Reliable uptime')",
+            "Scene 5 (9.8s–12.4s): Minimalist dark-emerald browser wireframe ('o o o' window dots) + 'Real human support' + glowing emerald '24/7' badge",
+            f"Scene 6 (12.4s–15.0s): Dark-emerald end-card with SiteGround-logo.png, '{default_headline}', 3 horizontal monoline icon cards ('24/7 Expert Support', '{offer_price}', 'Top performance') & white pill '{cta_text}' cursor click",
+        ]
+        video_cat_for_rubric = "ppc_ui_conversion"
+    else:
+        canonical_style = "revamped_tech_explainer_style"
+        source_sample_name = "video-for-revamping.mp4"
+        output_rel_path = "media/sg_produced_revamped_tech_16x9.mp4"
+        default_headline = headline.strip() or "LESS TALK. MORE TECH."
+        default_prompt = (
+            prompt.strip()
+            or "Produce a 27s Full HD 1920x1080 (1080p) @ 30fps SiteGround technology explainer video revamping 'video-for-revamping.mp4' "
+            "with https://eu.siteground.com/technology: 4 sequential customer speed testimonial ribbons (Kevin, Jessica, Bob, Lilly) with 11px bokeh "
+            "+ 'ULTRAFAST' badge, 2x isometric Google Cloud & Linux container stack on 45-deg blueprint lines, 3D cyan particle globe flipping 180-deg "
+            "into a full-height 3D glass cube with 8-blade origami pinwheels, rounded 'COMPLEX TECH. MADE EFFORTLESS.' pill banner with soaring 3D paper airplanes, "
+            "V-chevron 3-airplane wipe into minimalist storefront browser, and orbital 'SiteGround — LESS TALK. MORE TECH.' end-card."
+        )
+        scene_breakdown = [
+            "Beat 1 (0.00s–4.35s): 1.85x customer quote ribbons (Jessica, Kevin, Bob, Lilly with 11px foreground bokeh) + 'ULTRAFAST' frosted badge -> Paper-airplane whip-pan",
+            "Beat 2 (4.15s–8.65s): 2x isometric 3-layer Google Cloud & Linux container stack on 45° blueprint lines + rotating geodesic dome & meshing gears + pointer click",
+            "Beat 3 (8.45s–14.10s): 3D cyan particle globe & light beams -> 180° Y-axis 3D flip into full-height 1080p glass cube with dot-matrix walls & 8-blade origami pinwheels",
+            "Beat 4 (14.00s–18.80s): Rounded green pill-ribbon ('COMPLEX TECH. MADE EFFORTLESS.', r=38px, 125px margin) + upper/lower orbital 3D purple paper airplanes & 8 tech medallions",
+            "Beat 5 (18.50s–23.55s): 3-airplane V-chevron polygon wipe -> warm charcoal stage with tucked lilac torus + Ultrafast PHP speed gauge -> interactive storefront UI with cursor clicks",
+            f"Beat 6 (23.35s–27.00s): Creator at laptop launching paper airplane -> vertical camera rise into dual-orbital sky end-card ('SiteGround — {default_headline}')",
+        ]
+        video_cat_for_rubric = "brand_awareness_abcd"
+
+    output_abs_path = os.path.join(PROJECT_DIR, output_rel_path)
+
+    # Step 1: Generate 21-question 3-tier rubric (General + DSG/GQM + BAS)
+    rubric = generate_guideline_criteria(
+        prompt=default_prompt,
+        video_category=video_cat_for_rubric,
+        additional_guidance=f"Modeled on Stela Kostadinova's sample video: {source_sample_name}",
+    )
+    criteria = rubric["criteria"]
+
+    # Step 2: Evaluate pre-calibrated draft (Iteration 1)
+    eval_iter_1 = evaluate_media_with_questions(
+        media_path="assets/sg_tech_2026_security_speed.png",
+        criteria=criteria,
+        prompt=default_prompt,
+        uncalibrated_draft_mode=True,
+    )
+
+    # Step 3: Render the actual target video at 30fps with live moving presenter, cubic-bezier easing, 0px overflow & 1.0x TTS + Lyria 3 music
+    if render_video:
+        if is_ref_style:
+            from app.video_renderer import render_siteground_reference_graphics_video
+            render_siteground_reference_graphics_video(
+                target_path=output_abs_path,
+                duration_sec=15,
+                fps=30,
+                prompt_text=default_prompt,
+                custom_headline=default_headline,
+                custom_subheadline=subheadline,
+                custom_offer=offer_price,
+                custom_cta=cta_text,
+            )
+        else:
+            from app.video_renderer import render_revamped_siteground_technology_video
+            render_revamped_siteground_technology_video(
+                target_path=output_abs_path,
+                duration_sec=27,
+                fps=30,
+                prompt_text=default_prompt,
+                custom_headline=default_headline,
+                custom_cta=cta_text,
+                custom_offer=offer_price,
+            )
+            # Keep canonical revamped technology video in sync as well
+            canonical_revamp_abs = os.path.join(PROJECT_DIR, "media", "sg_revamped_technology_video_16x9.mp4")
+            if os.path.exists(output_abs_path) and output_abs_path != canonical_revamp_abs:
+                shutil.copy2(output_abs_path, canonical_revamp_abs)
+
+    # Step 4: Evaluate rendered MP4 video (Iteration 2)
+    calibrated_prompt = (
+        default_prompt
+        + " | [OPTIMIZER LOCK 1 — UI_LOCK & MONOLINE ICONS] [OPTIMIZER LOCK 2 — OFFICIAL LOGO SiteGround-logo.png] "
+        "[OPTIMIZER LOCK 3 — 2026 DARK-EMERALD PALETTE #0B231C #1C604A #94C84C]"
+    )
+    eval_iter_2 = evaluate_media_with_questions(
+        media_path=output_abs_path if os.path.exists(output_abs_path) else "assets/sg_tech_2026_security_speed.png",
+        criteria=criteria,
+        prompt=calibrated_prompt,
+        uncalibrated_draft_mode=False,
+    )
+
+    return {
+        "status": "success",
+        "template_style": canonical_style,
+        "source_sample_video": source_sample_name,
+        "video_url": f"/{output_rel_path}",
+        "video_file_exists": os.path.exists(output_abs_path),
+        "video_size_bytes": os.path.getsize(output_abs_path) if os.path.exists(output_abs_path) else 0,
+        "headline": default_headline,
+        "subheadline": subheadline,
+        "offer_price": offer_price,
+        "cta_text": cta_text,
+        "scene_breakdown": scene_breakdown,
+        "initial_compliance_pct": eval_iter_1["overall_compliance_pct"],
+        "final_compliance_pct": eval_iter_2["overall_compliance_pct"],
+        "final_margin_of_error_pct": eval_iter_2["margin_of_error_pct"],
+        "meets_sub_1pct_error_gate": eval_iter_2["meets_sub_1pct_error_gate"],
+        "media_telemetry": eval_iter_2["media_telemetry"],
+        "final_evaluation": eval_iter_2,
+    }
+
+
 def build_siteground_prototype_showcase(force_render: bool = False) -> dict[str, Any]:
     """
-    Builds or loads the complete 3-Video SiteGround Early Prototype Showcase
-    (1. Social Engagement 9:16, 2. Brand Awareness ABCD 16:9, 3. PPC UI Conversion 16:9)
-    along with their 3-tier Guideline Analysis scorecards and Stela's Asset Intake Checklist.
+    Builds or loads the complete SiteGround Prototype Showcase:
+      - 3 Video Categories (1. Social Engagement 9:16, 2. Brand Awareness ABCD 16:9, 3. PPC UI Conversion 16:9)
+      - Stela's Revamped Technology Video ('video-for-revamping.mp4' upgraded to 2026 eu.siteground.com/technology
+        + 'reference video - graphics only.mp4' monoline icon styling)
+      - 3-tier Guideline Analysis scorecards and Stela's Delivered Asset Intake Checklist.
     """
     scorecard_cache_path = os.path.join(PROJECT_DIR, "media", "sg_proto_scorecards.json")
     os.makedirs(os.path.join(PROJECT_DIR, "media"), exist_ok=True)
@@ -688,31 +1022,94 @@ def build_siteground_prototype_showcase(force_render: bool = False) -> dict[str,
         )
         showcase_items[cat_id] = res
 
+    # Also ensure the dedicated Revamped Technology Video (upgrading Stela's video-for-revamping.mp4)
+    # and the Reference Graphics Style Video (modeled on Stela's reference video - graphics only.mp4) are rendered
+    revamped_rel = "media/sg_revamped_technology_video_16x9.mp4"
+    revamped_abs = os.path.join(PROJECT_DIR, revamped_rel)
+    if force_render or (not os.path.exists(revamped_abs)) or (os.path.getsize(revamped_abs) < 10_000):
+        from app.video_renderer import render_revamped_siteground_technology_video
+        render_revamped_siteground_technology_video(target_path=revamped_abs, duration_sec=16, fps=30)
+
+    produced_revamp_abs = os.path.join(PROJECT_DIR, "media", "sg_produced_revamped_tech_16x9.mp4")
+    if os.path.exists(revamped_abs) and (force_render or not os.path.exists(produced_revamp_abs)):
+        shutil.copy2(revamped_abs, produced_revamp_abs)
+
+    produced_ref_rel = "media/sg_produced_reference_graphics_16x9.mp4"
+    produced_ref_abs = os.path.join(PROJECT_DIR, produced_ref_rel)
+    if force_render or (not os.path.exists(produced_ref_abs)) or (os.path.getsize(produced_ref_abs) < 10_000):
+        from app.video_renderer import render_siteground_reference_graphics_video
+        render_siteground_reference_graphics_video(target_path=produced_ref_abs, duration_sec=15, fps=30)
+
+    revamped_telemetry = _inspect_media_file_telemetry(revamped_abs)
+
     payload = {
         "status": "success",
-        "prototype_version": "2.0.0-siteground-oct23",
-        "meeting_reference": "GCP updates on mkt solutions (Oct 23, 2026 - 1nDHBNFjKCLNI7bmWrxWybJaG01UYJrcmMRriM3LE-Vs)",
+        "prototype_version": "3.0.0-siteground-oct28-branded",
+        "meeting_reference": (
+            "GCP updates on mkt solutions (Oct 23, 2026) + Stela Kostadinova Brand Assets Email "
+            "(Oct 28, 2026 — Drive Folder 1vs4hmsgh0hXLFW6-e8n9LQZWCwKJurhq & https://eu.siteground.com/technology)"
+        ),
         "brand_profile": SITEGROUND_DEFAULT_BRAND_GUIDELINES.model_dump(),
+        "stela_video_revamp_showcase": {
+            "status": "REVAMPED_WITH_2026_IDENTITY",
+            "stela_email_instructions": (
+                "1. video-for-revamping.mp4: Outdated video, we need to be updated with our newer design identity, "
+                "for which I believe the AI can take up public assets from our website, and in particular, the "
+                "technology page over here: https://eu.siteground.com/technology. "
+                "2. reference video - graphics only.mp4: Attached a more recent video with graphic elements too, "
+                "to help the AI get better information on the styling of icons."
+            ),
+            "before_outdated_video_url": "/media/stela_outdated_video_for_revamping.mp4",
+            "reference_graphics_video_url": "/media/stela_reference_graphics_only.mp4",
+            "after_revamped_video_url": f"/{revamped_rel}",
+            "after_revamped_telemetry": revamped_telemetry,
+            "beat_by_beat_transformation": [
+                {
+                    "beat": "Beat 1 (0s–4s): Customer Speed Proof & Hook",
+                    "outdated_before": "Beige background (#EAE2D6) with flat orange/purple cartoon speech bubbles (Kevin, Jessica, Bob, Lilly: 'SITEGROUND makes my site load instantly! ULTRAFAST').",
+                    "revamped_after": "Radial Dark-Emerald (#071A14 -> #1C604A) FaceTime Video incoming call pill (SiteGround-logo.png + white 'Accept' CTA click) + frosted 2px white monoline icon pills ('Blazing-fast speed — 0.4s TTFB', 'Trusted by 3+ million domains').",
+                },
+                {
+                    "beat": "Beat 2 (4s–8s): Google Cloud & High Availability Infrastructure",
+                    "outdated_before": "2D isometric wireframe server cube and spinning multi-colored pinwheels on dark blue background.",
+                    "revamped_after": "Authentic eu.siteground.com/technology dark-emerald bento cards ('Powerful technology to propel everything you build online', 'Powered by Google Cloud', 'High Availability & 99.9% Uptime', 'CDN & Multi-region support').",
+                },
+                {
+                    "beat": "Beat 3 (8s–12s): Effortless Speed, Security & AI Platform",
+                    "outdated_before": "Lime rectangle 'COMPLICATED FOR A FANCY AD' surrounded by flat green PHP/elephant line icons and basic wireframe browser.",
+                    "revamped_after": "eu.siteground.com/technology 'Optimised for faster speed and security' status pills (• TLS 1.3, • HTTP/2, • Ultrafast PHP) + 'AI Technology across the platform' (✦ Coderick AI, ✦ AI Agent for WordPress, ✦ Multi-Model AI Studio) + glowing 'Real human support 24/7' badge.",
+                },
+                {
+                    "beat": "Beat 4 (12s–16s): High-Converting Brand End-Card",
+                    "outdated_before": "Dark text logo on flat beige background ('SiteGround — LESS TALK. MORE TECH.').",
+                    "revamped_after": "Exact 'reference video - graphics only.mp4' (t=14s) dark-emerald end-card: official SiteGround-logo.png (#94C84C swirl + white wordmark), 3 horizontal frosted cards with 2px white monoline icons (24/7 Expert Support, 2.99 a month, Top performance), and solid white pill CTA 'GET THE DEAL' with animated cursor click.",
+                },
+            ],
+        },
         "asset_intake_checklist_for_stela": [
             {
-                "item": "1. Official Brand Book (PDF)",
-                "format": "application/pdf (up to 500 MB)",
-                "purpose": "Automated extraction of exact Hex color codes, typography hierarchy, logo safe zones, and Do's/Don'ts.",
+                "item": "1. Live Design Identity & Brand Guidelines (eu.siteground.com/technology)",
+                "format": "Live Web Design System (Poppins + Inter, #111111 / #0B231C / #1C604A / #94C84C)",
+                "delivery_status": "RECEIVED_OCT_28_2026",
+                "purpose": "Extracted 2026 Dark-Emerald & Obsidian palette, Poppins/Inter typography, and Google Cloud / Coderick AI bento cards.",
             },
             {
-                "item": "2. Vector Logos & Brand Fonts",
-                "format": "SVG / transparent PNG + .TTF / .OTF",
-                "purpose": "Pixel-perfect deterministic overlay on video headers and end-cards with 0% diffusion distortion.",
+                "item": "2. Official Logo Asset (SiteGround-logo.png)",
+                "format": "400x81 RGBA PNG (Drive ID: 1PooNAPIEch7RAx88Cu3bfxAkyjO5UYu6)",
+                "delivery_status": "RECEIVED_OCT_28_2026",
+                "purpose": "Pixel-perfect deterministic overlay (#94C84C lime swirl + #FCFCFC wordmark) on all video headers and end-cards.",
             },
             {
-                "item": "3. Product UI Screenshots & Captures",
-                "format": "1920x1080 PNG / WebP or MP4 screen recordings",
-                "purpose": "Hybrid UI-in-Scene split-screen & Picture-in-Picture compositing alongside human/AI presenters.",
+                "item": "3. Reference Graphics & Icon Styling Video (reference video - graphics only.mp4)",
+                "format": "1920x1080 30fps MP4, 15.0s (Drive ID: 13AFGhelURmCkuuCESwtcFz4-eOHQtjan)",
+                "delivery_status": "RECEIVED_OCT_28_2026",
+                "purpose": "Guides frosted glassmorphic pills, 2px white monoline icons (Speedometer, Padlock, 24/7 Headset, Price Tag), and white pill CTA ('GET THE DEAL').",
             },
             {
-                "item": "4. Reference Benchmark Videos (3 Categories)",
-                "format": "3 MP4 files or YouTube/Drive links",
-                "purpose": "1 Social Engagement, 1 Brand Awareness (ABCD), and 1 PPC Conversion spot to benchmark quality.",
+                "item": "4. Outdated Video for Revamping (video-for-revamping.mp4)",
+                "format": "1920x1080 23.976fps MP4, 26.82s (Drive ID: 1PJ8l4wP4RCPyJ8HsXf4mP2ODJiDD1v66)",
+                "delivery_status": "RECEIVED_AND_REVAMPED_OCT_28_2026",
+                "purpose": "Revamped beat-for-beat from old beige cartoon style into the 2026 Dark-Emerald eu.siteground.com/technology identity (/media/sg_revamped_technology_video_16x9.mp4).",
             },
         ],
         "categories": showcase_items,

@@ -1,18 +1,20 @@
 from google import genai
 from google.cloud import bigquery
 
+from app.model_router import create_genai_client, get_agent_model, with_genai_retry
+
 
 class SiteGroundScriptEngine:
     """
     Scripting and Telemetry Engine.
-    Queries Performance Max analytics from BigQuery and uses Gemini 3.5 Flash
+    Queries Performance Max analytics from BigQuery and uses the configured Gemini tier
     to synthesize performance-optimized ad copy.
     """
 
     def __init__(self):
-        self.client = genai.Client()
+        self.client = create_genai_client(client_cls=genai.Client)
         self.bq_client = bigquery.Client()
-        self.script_model = "gemini-3.5-flash"
+        self.script_model = get_agent_model()
 
     def fetch_pmax_telemetry(self, campaign_category: str) -> str:
         """Fetch past top-performing campaign hooks from BigQuery."""

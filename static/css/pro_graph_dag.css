@@ -1,0 +1,620 @@
+/* Pro Graph — Interactive 4-Model ComfyUI-Inspired Video DAG Canvas
+ * Strict hygiene: >=12px font floor, 0 CSS gradients, 0 purple/pink tokens,
+ * clean emerald/slate palette, zero card overlap, clean port-to-port bezier wires.
+ */
+
+/* In Pro Graph default submode (4-Model Video DAG), hide cluttered legacy 6-stage bars */
+body.studio-mode-graph.pro-submode-dag #infinite-canvas-container,
+body.studio-mode-graph.pro-submode-dag .stage-lifecycle-ribbon,
+body.studio-mode-graph.pro-submode-dag .zoom-group,
+body.studio-mode-graph.pro-submode-dag #studio-creative-inspector,
+body.studio-mode-graph.pro-submode-dag #copilot-sidebar-panel,
+body.studio-mode-graph.pro-submode-dag .topbar-project-wrap,
+body.studio-mode-graph.pro-submode-dag #btn-new-project,
+body.studio-mode-graph.pro-submode-dag #btn-open-personas,
+body.studio-mode-graph.pro-submode-dag #btn-open-roi,
+body.studio-mode-graph.pro-submode-dag #btn-open-admin-access,
+body.studio-mode-graph.pro-submode-dag #btn-open-presenter-studio,
+body.studio-mode-graph.pro-submode-dag #btn-safety-more,
+body.studio-mode-graph.pro-submode-dag #btn-toggle-sidebar {
+    display: none !important;
+}
+
+/* In Legacy 6-Stage Funnel submode, hide the 4-Model Video DAG workspace */
+body.studio-mode-graph.pro-submode-funnel #pro-dag-workspace {
+    display: none !important;
+}
+
+/* Submode toggle pill shown in topbar when Pro Graph is active */
+#pro-submode-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #0f172a;
+    border: 1px solid #334155;
+}
+
+button.pro-submode-btn {
+    height: 28px !important;
+    padding: 0 10px !important;
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button.pro-submode-btn:hover {
+    color: #f8fafc !important;
+    background: #1e293b !important;
+}
+
+button.pro-submode-btn.active {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+    font-weight: 700 !important;
+}
+
+/* Pro DAG Full-Bleed Workspace Container */
+#pro-dag-workspace {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #080f1d;
+    color: #e2e8f0;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Single sleek Pro Graph toolbar (replaces 3 stacked legacy bars) */
+.pg-toolbar {
+    height: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    z-index: 20;
+}
+
+.pg-toolbar-left,
+.pg-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pg-toolbar-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+}
+
+.pg-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+}
+
+.pg-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+
+.pg-status-dot.running {
+    background: #f59e0b;
+}
+
+.pg-status-dot.error {
+    background: #ef4444;
+}
+
+.pg-zoom-readout {
+    min-width: 46px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+}
+
+button.pg-btn-primary {
+    height: 32px !important;
+    padding: 0 16px !important;
+    border: 1px solid #10b981 !important;
+    border-radius: 7px !important;
+    background: #047857 !important;
+    color: #ffffff !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button.pg-btn-primary:hover:not(:disabled) {
+    background: #065f46 !important;
+    border-color: #34d399 !important;
+}
+
+button.pg-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button.pg-btn-secondary {
+    height: 32px !important;
+    padding: 0 12px !important;
+    border: 1px solid #334155 !important;
+    border-radius: 7px !important;
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button.pg-btn-secondary:hover:not(:disabled) {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+button.pg-btn-compact {
+    height: 28px !important;
+    padding: 0 9px !important;
+    border: 1px solid #334155 !important;
+    border-radius: 6px !important;
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button.pg-btn-compact:hover:not(:disabled) {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+/* Main Split: Pan/Zoom Graph Canvas + Collapsible Node Inspector */
+.pg-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+.pg-viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #080f1d;
+    cursor: grab;
+    user-select: none;
+}
+
+.pg-viewport.is-panning {
+    cursor: grabbing;
+}
+
+.pg-plane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2400px;
+    height: 1800px;
+    transform-origin: 0 0;
+}
+
+/* SVG Bezier Connectors Layer */
+#pro-dag-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2400px;
+    height: 1800px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+}
+
+.pg-wire {
+    fill: none;
+    stroke: #334155;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.pg-wire.active {
+    stroke: #10b981;
+    stroke-width: 3;
+}
+
+.pg-wire.cached {
+    stroke: #38bdf8;
+    stroke-width: 2.5;
+}
+
+.pg-wire.repair {
+    stroke: #f59e0b;
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+}
+
+#pro-dag-nodes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2400px;
+    height: 1800px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Individual Graph Node Card */
+.pg-node {
+    position: absolute;
+    background: #111827;
+    border: 1.5px solid #263449;
+    border-radius: 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55);
+    user-select: text;
+    transition: border-color 0.15s ease;
+}
+
+.pg-node:hover {
+    border-color: #475569;
+}
+
+.pg-node.is-selected {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), 0 12px 28px rgba(2, 6, 23, 0.65);
+}
+
+.pg-node.state-running {
+    border-color: #f59e0b;
+}
+
+.pg-node.state-passed {
+    border-color: #10b981;
+}
+
+.pg-node.state-cached {
+    border-color: #38bdf8;
+}
+
+.pg-node-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+    border-radius: 10px 10px 0 0;
+    cursor: move;
+}
+
+.pg-node-header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pg-node-stage {
+    font-size: 12px;
+    font-weight: 700;
+    color: #34d399;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+.pg-node-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pg-node-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #1e293b;
+    color: #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.pg-node-badge.passed {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.pg-node-badge.running {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.pg-node-badge.cached {
+    background: #172554;
+    color: #93c5fd;
+}
+
+.pg-node-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+}
+
+.pg-node-meta {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.35;
+}
+
+.pg-node-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    font-size: 12px;
+}
+
+.pg-node-kv span:first-child {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.pg-node-kv strong {
+    color: #f8fafc;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 180px;
+}
+
+.pg-node-thumb {
+    width: 100%;
+    height: 118px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #020617;
+    display: block;
+}
+
+.pg-node-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #000000;
+    display: block;
+    object-fit: contain;
+}
+
+.pg-node-video.is-portrait {
+    aspect-ratio: 9 / 16;
+    max-height: 240px;
+    object-fit: contain;
+}
+
+.pg-node-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+/* Input / Output Connection Ports */
+.pg-port {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 2.5px solid #10b981;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+}
+
+.pg-port-in {
+    left: -7px;
+}
+
+.pg-port-out {
+    right: -7px;
+}
+
+/* Right Node Inspector Drawer (clean inline editing of any selected node) */
+.pg-inspector {
+    width: 344px;
+    min-width: 344px;
+    height: 100%;
+    background: #0f172a;
+    border-left: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    z-index: 15;
+    overflow: hidden;
+}
+
+.pg-inspector-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.pg-inspector-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.pg-inspector-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 16px 88px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pg-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.pg-input,
+.pg-textarea,
+.pg-select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid #334155;
+    background: #0b1120;
+    color: #f8fafc;
+    font-size: 13px;
+    font-family: inherit;
+    line-height: 1.45;
+}
+
+.pg-input:focus,
+.pg-textarea:focus,
+.pg-select:focus {
+    outline: none;
+    border-color: #10b981;
+}
+
+.pg-textarea {
+    min-height: 76px;
+    resize: none;
+    overflow-y: hidden;
+    field-sizing: content;
+}
+
+.pg-inspector-banner {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.pg-rubric-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pg-rubric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    font-size: 12px;
+}
+
+.pg-rubric-row strong {
+    color: #34d399;
+}
+
+a.pg-download-btn {
+    height: 32px !important;
+    padding: 0 12px !important;
+    border: 1px solid #10b981 !important;
+    border-radius: 7px !important;
+    background: #047857 !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+a.pg-download-btn:hover {
+    background: #065f46 !important;
+}
+
+a.pg-download-btn.hidden {
+    display: none !important;
+}

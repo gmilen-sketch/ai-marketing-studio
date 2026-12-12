@@ -12,20 +12,36 @@ Implements:
 import json
 import os
 from typing import Any, Dict, List, Optional
-from google.genai import Client, types
 
-PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "firsttestproject-343414")
+from app.model_router import (
+    build_generate_content_config,
+    create_genai_client,
+    get_agent_model,
+    get_fallback_model,
+    get_gcp_project,
+    with_genai_retry,
+)
+
 DATASET_ID = "siteground_marketing_analytics"
+
+
+def _get_bq_project() -> str:
+    return (
+        os.environ.get("AMS_BQ_PROJECT")
+        or get_gcp_project()
+        or "demo-marketing-studio"
+    )
 
 
 def query_bigquery_top_hooks(category: str = "managed_wordpress") -> List[Dict[str, Any]]:
     """Pulls top performing hooks and conversion rates from BigQuery."""
     try:
         from google.cloud import bigquery
-        client = bigquery.Client(project=PROJECT_ID)
+        project_id = _get_bq_project()
+        client = bigquery.Client(project=project_id)
         sql = f"""
             SELECT hook_text, avg_ctr, conversion_rate, category
-            FROM `{PROJECT_ID}.{DATASET_ID}.pmax_creative_telemetry`
+            FROM `{project_id}.{DATASET_ID}.pmax_creative_telemetry`
             ORDER BY conversion_rate DESC LIMIT 3
         """
         return [dict(r) for r in client.query(sql).result()]
@@ -89,12 +105,29 @@ Output valid JSON ONLY with the following structure:
 }}
 """
     try:
-        client = Client()
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=[prompt],
-            config=types.GenerateContentConfig(response_mime_type="application/json")
-        )
+        client = create_genai_client()
+        model_name = get_agent_model()
+        try:
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=model_name,
+                    contents=[prompt],
+                    config=build_generate_content_config(
+                        model_name, response_mime_type="application/json"
+                    ),
+                )
+            )
+        except Exception:
+            fallback_model = get_fallback_model()
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=fallback_model,
+                    contents=[prompt],
+                    config=build_generate_content_config(
+                        fallback_model, response_mime_type="application/json"
+                    ),
+                )
+            )
         res = json.loads(response.text)
         res["bigquery_top_hooks"] = top_hooks
         return res

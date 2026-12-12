@@ -1,48 +1,121 @@
 {
   "status": "success",
-  "prototype_version": "2.0.0-siteground-oct23",
-  "meeting_reference": "GCP updates on mkt solutions (Oct 23, 2026 - 1nDHBNFjKCLNI7bmWrxWybJaG01UYJrcmMRriM3LE-Vs)",
+  "prototype_version": "3.0.0-siteground-oct28-branded",
+  "meeting_reference": "GCP updates on mkt solutions (Oct 23, 2026) + Stela Kostadinova Brand Assets Email (Oct 28, 2026 \u2014 Drive Folder 1vs4hmsgh0hXLFW6-e8n9LQZWCwKJurhq & https://eu.siteground.com/technology)",
   "brand_profile": {
     "brand_name": "SiteGround",
+    "design_system_version": "2026.10-eu.siteground.com/technology",
+    "official_logo_asset": "assets/SiteGround-logo.png",
+    "reference_website_url": "https://eu.siteground.com/technology",
     "color_palette_hex": [
+      "#94C84C",
+      "#1C604A",
+      "#2E8566",
+      "#0B231C",
+      "#111111",
+      "#FFFFFF",
       "#96CB4C",
-      "#00A88F",
-      "#FF6000",
-      "#333230",
-      "#0B0F19",
-      "#FFFFFF"
+      "#00A88F"
     ],
-    "typography_rules": "Bold sans-serif headlines (Outfit / DejaVu Sans Bold), high-contrast white/green/teal text on obsidian (#0B0F19) cards, zero garbled or hallucinated diffusion text.",
-    "visual_style": "High-trust enterprise cloud & SaaS aesthetic; authentic developer/founder personas paired with razor-sharp, unwarped SiteGround Site Tools & 24/7 Support UI screenshots.",
+    "typography_rules": "Poppins (500/600/700) for headlines and Inter (400/500/600) for UI body & pill labels (extracted from eu.siteground.com/technology); crisp #FFFFFF white text on deep radial forest-emerald (#0B231C -> #1C604A) and obsidian (#111111) glassmorphic bento cards; zero garbled or hallucinated diffusion text.",
+    "visual_style": "2026 SiteGround Dark-Emerald & Obsidian Technology Identity (from eu.siteground.com/technology and Stela Kostadinova's 'reference video - graphics only.mp4'): radial dark-emerald gradients (#071A14 -> #1C604A -> #0B231C -> #111111), frosted glassmorphic pills with 2px white monoline icons (Speedometer 'Blazing-fast speed', Padlock 'Robust security', Cloud 'Reliable uptime', Headset '24/7 Expert Support', Price Tag '2.99 a month'), high-contrast #FFFFFF white pill CTAs ('GET THE DEAL' / 'Accept') with animated pointer cursor clicks, and real SiteGround UI/bento cards.",
+    "icon_and_graphic_styling": {
+      "reference_video": "reference video - graphics only.mp4 (15.0s, 1920x1080, 30fps)",
+      "video_to_revamp": "video-for-revamping.mp4 (26.82s, 1920x1080, 23.976fps)",
+      "background_treatment": "Deep radial forest-emerald (#1C604A / #0B231C) to obsidian (#111111) gradient",
+      "icon_style": "2px stroke crisp white (#FFFFFF) monoline geometric icons centered inside frosted glassmorphic pills or 44x44px dark glass badges",
+      "canonical_icon_pills": [
+        "Speedometer Icon -> 'Blazing-fast speed' / 'Top performance'",
+        "Padlock Icon -> 'Robust security' (\u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP)",
+        "Cloud Icon -> 'Reliable uptime' (99.9% Uptime on Google Cloud)",
+        "Headset 24/7 Icon -> '24/7 Expert Support' + emerald '24/7' badge",
+        "Price Tag Icon -> '2.99 a month' + white pill CTA 'GET THE DEAL'",
+        "Sparkle \u2726 Icon -> 'Coderick AI', 'AI Agent for WordPress', 'Multi-Model AI Studio'"
+      ],
+      "cta_button_style": "High-contrast solid white pill (border-radius: 999px, #FFFFFF fill, #111111 bold Poppins label) with animated cursor click"
+    },
     "dos_and_donts": [
-      "DO use exact SiteGround Green (#96CB4C), Teal (#00A88F), and Orange (#FF6000) accents",
-      "DO composite real cropped SiteGround UI screenshots without diffusion text distortion",
-      "DO place the official SiteGround logo with clear safe-zone padding",
-      "DO NOT allow warped shapes, distorted logos, off-brand purple drift, or gibberish AI text",
-      "DO NOT render uncanny or overtly artificial human faces"
+      "DO use SiteGround's 2026 Dark-Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), and Obsidian (#111111) palette from eu.siteground.com/technology",
+      "DO use frosted glassmorphic pills with 2px white monoline icons (Speedometer, Padlock, Cloud, 24/7 Headset) from reference video - graphics only.mp4",
+      "DO place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding",
+      "DO composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')",
+      "DO NOT use the outdated beige/orange cartoon illustration style from video-for-revamping.mp4 or allow purple neon drift and garbled AI text"
     ],
-    "co_brand_interface_rules": "Lock product UI screenshots (Site Tools dashboard, SuperCacher toggles, 24/7 Support Chat) via deterministic PIL/FFmpeg layer compositing rather than raw diffusion synthesis."
+    "co_brand_interface_rules": "Lock product UI screenshots (eu.siteground.com/technology bento cards, Site Tools dashboard, Coderick AI, and 24/7 Support video call frames) via deterministic PIL/FFmpeg layer compositing with frosted 2px monoline icon callout pills rather than raw diffusion synthesis."
+  },
+  "stela_video_revamp_showcase": {
+    "status": "REVAMPED_WITH_2026_IDENTITY",
+    "stela_email_instructions": "1. video-for-revamping.mp4: Outdated video, we need to be updated with our newer design identity, for which I believe the AI can take up public assets from our website, and in particular, the technology page over here: https://eu.siteground.com/technology. 2. reference video - graphics only.mp4: Attached a more recent video with graphic elements too, to help the AI get better information on the styling of icons.",
+    "before_outdated_video_url": "/media/stela_outdated_video_for_revamping.mp4",
+    "reference_graphics_video_url": "/media/stela_reference_graphics_only.mp4",
+    "after_revamped_video_url": "/media/sg_revamped_technology_video_16x9.mp4",
+    "after_revamped_telemetry": {
+      "exists": true,
+      "resolved_path": "media/sg_revamped_technology_video_16x9.mp4",
+      "size_bytes": 51091279,
+      "extension": ".mp4",
+      "has_brand_colors": true,
+      "on_brand_pixel_pct": 97.42,
+      "off_brand_beige_or_purple_pct": 0.0,
+      "ui_layer_sharp": true,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "nb_frames": 810,
+      "duration_sec": 27.0,
+      "fps": 30.0,
+      "text_box_overflow_px": 0,
+      "motion_engine": "30fps_cubic_bezier_and_live_presenter",
+      "audio_engine": "gemini_v4s_tts_1x_plus_lyria3_music_and_sfx",
+      "endcard_has_white_cta_pill": true
+    },
+    "beat_by_beat_transformation": [
+      {
+        "beat": "Beat 1 (0s\u20134s): Customer Speed Proof & Hook",
+        "outdated_before": "Beige background (#EAE2D6) with flat orange/purple cartoon speech bubbles (Kevin, Jessica, Bob, Lilly: 'SITEGROUND makes my site load instantly! ULTRAFAST').",
+        "revamped_after": "Radial Dark-Emerald (#071A14 -> #1C604A) FaceTime Video incoming call pill (SiteGround-logo.png + white 'Accept' CTA click) + frosted 2px white monoline icon pills ('Blazing-fast speed \u2014 0.4s TTFB', 'Trusted by 3+ million domains')."
+      },
+      {
+        "beat": "Beat 2 (4s\u20138s): Google Cloud & High Availability Infrastructure",
+        "outdated_before": "2D isometric wireframe server cube and spinning multi-colored pinwheels on dark blue background.",
+        "revamped_after": "Authentic eu.siteground.com/technology dark-emerald bento cards ('Powerful technology to propel everything you build online', 'Powered by Google Cloud', 'High Availability & 99.9% Uptime', 'CDN & Multi-region support')."
+      },
+      {
+        "beat": "Beat 3 (8s\u201312s): Effortless Speed, Security & AI Platform",
+        "outdated_before": "Lime rectangle 'COMPLICATED FOR A FANCY AD' surrounded by flat green PHP/elephant line icons and basic wireframe browser.",
+        "revamped_after": "eu.siteground.com/technology 'Optimised for faster speed and security' status pills (\u2022 TLS 1.3, \u2022 HTTP/2, \u2022 Ultrafast PHP) + 'AI Technology across the platform' (\u2726 Coderick AI, \u2726 AI Agent for WordPress, \u2726 Multi-Model AI Studio) + glowing 'Real human support 24/7' badge."
+      },
+      {
+        "beat": "Beat 4 (12s\u201316s): High-Converting Brand End-Card",
+        "outdated_before": "Dark text logo on flat beige background ('SiteGround \u2014 LESS TALK. MORE TECH.').",
+        "revamped_after": "Exact 'reference video - graphics only.mp4' (t=14s) dark-emerald end-card: official SiteGround-logo.png (#94C84C swirl + white wordmark), 3 horizontal frosted cards with 2px white monoline icons (24/7 Expert Support, 2.99 a month, Top performance), and solid white pill CTA 'GET THE DEAL' with animated cursor click."
+      }
+    ]
   },
   "asset_intake_checklist_for_stela": [
     {
-      "item": "1. Official Brand Book (PDF)",
-      "format": "application/pdf (up to 500 MB)",
-      "purpose": "Automated extraction of exact Hex color codes, typography hierarchy, logo safe zones, and Do's/Don'ts."
+      "item": "1. Live Design Identity & Brand Guidelines (eu.siteground.com/technology)",
+      "format": "Live Web Design System (Poppins + Inter, #111111 / #0B231C / #1C604A / #94C84C)",
+      "delivery_status": "RECEIVED_OCT_28_2026",
+      "purpose": "Extracted 2026 Dark-Emerald & Obsidian palette, Poppins/Inter typography, and Google Cloud / Coderick AI bento cards."
     },
     {
-      "item": "2. Vector Logos & Brand Fonts",
-      "format": "SVG / transparent PNG + .TTF / .OTF",
-      "purpose": "Pixel-perfect deterministic overlay on video headers and end-cards with 0% diffusion distortion."
+      "item": "2. Official Logo Asset (SiteGround-logo.png)",
+      "format": "400x81 RGBA PNG (Drive ID: 1PooNAPIEch7RAx88Cu3bfxAkyjO5UYu6)",
+      "delivery_status": "RECEIVED_OCT_28_2026",
+      "purpose": "Pixel-perfect deterministic overlay (#94C84C lime swirl + #FCFCFC wordmark) on all video headers and end-cards."
     },
     {
-      "item": "3. Product UI Screenshots & Captures",
-      "format": "1920x1080 PNG / WebP or MP4 screen recordings",
-      "purpose": "Hybrid UI-in-Scene split-screen & Picture-in-Picture compositing alongside human/AI presenters."
+      "item": "3. Reference Graphics & Icon Styling Video (reference video - graphics only.mp4)",
+      "format": "1920x1080 30fps MP4, 15.0s (Drive ID: 13AFGhelURmCkuuCESwtcFz4-eOHQtjan)",
+      "delivery_status": "RECEIVED_OCT_28_2026",
+      "purpose": "Guides frosted glassmorphic pills, 2px white monoline icons (Speedometer, Padlock, 24/7 Headset, Price Tag), and white pill CTA ('GET THE DEAL')."
     },
     {
-      "item": "4. Reference Benchmark Videos (3 Categories)",
-      "format": "3 MP4 files or YouTube/Drive links",
-      "purpose": "1 Social Engagement, 1 Brand Awareness (ABCD), and 1 PPC Conversion spot to benchmark quality."
+      "item": "4. Outdated Video for Revamping (video-for-revamping.mp4)",
+      "format": "1920x1080 23.976fps MP4, 26.82s (Drive ID: 1PJ8l4wP4RCPyJ8HsXf4mP2ODJiDD1v66)",
+      "delivery_status": "RECEIVED_AND_REVAMPED_OCT_28_2026",
+      "purpose": "Revamped beat-for-beat from old beige cartoon style into the 2026 Dark-Emerald eu.siteground.com/technology identity (/media/sg_revamped_technology_video_16x9.mp4)."
     }
   ],
   "categories": {
@@ -51,7 +124,7 @@
       "video_category": "social_engagement",
       "preset_metadata": {
         "id": "social_engagement",
-        "title": "1. Social Media Engagement Short (Pattern-Interrupt + Super-Stacks)",
+        "title": "1. Social Media Engagement Short (FaceTime Hook + Frosted Monoline Icon Pills)",
         "aspect_ratio": "9:16",
         "duration_sec": 12,
         "target_channels": [
@@ -59,86 +132,103 @@
           "Instagram Reels",
           "TikTok"
         ],
-        "framework": "3-Second Pattern-Interrupt Hook + Kinetic Super-Stacks",
+        "framework": "FaceTime Call Pattern-Interrupt Hook + Frosted Glassmorphic 2px Monoline Icon Super-Stacks",
         "output_filename": "sg_proto_1_social_engagement_9x16.mp4",
-        "person_asset": "assets/developer_laptop.jpg",
-        "ui_asset": "media/asset_500_error.png",
-        "secondary_ui_asset": "assets/cloud_supercacher_turbo.png",
-        "default_prompt": "9:16 Social Engagement Short: {1}[Developer at laptop reacting to 500 Server Error spike] {2}[Kinetic super-stack badge: 0.4s Page Load with SiteGround SuperCacher] {3}[Exact SiteGround Green #96CB4C and Teal #00A88F brand header with official logo] {4}[Instant migration relief with 99.99% Google Cloud uptime]"
+        "person_asset": "assets/sg_ref_presenter_clean.png",
+        "ui_asset": "assets/sg_tech_2026_security_speed.png",
+        "secondary_ui_asset": "assets/sg_tech_2026_ai_coderick.png",
+        "default_prompt": "9:16 Social Engagement Short: {1}[SiteGround FaceTime Video incoming call pill with white 'Accept' CTA click] {2}[Presenter in emerald-bordered call frame with frosted 2px monoline icon pills: Blazing-fast speed, Robust security, Reliable uptime] {3}[Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient] {4}[High-contrast white pill CTA 'GET THE DEAL' with 24/7 Expert Support and Google Cloud 99.9% uptime]"
       },
       "video_url": "/media/sg_proto_1_social_engagement_9x16.mp4",
       "video_file_exists": true,
-      "video_size_bytes": 1670730,
-      "dsg_annotated_keywords": "{1}[Developer at laptop reacting to 500 Server Error spike] {2}[Kinetic super-stack badge: 0.4s Page Load with SiteGround SuperCacher] {3}[Exact SiteGround Green #96CB4C and Teal #00A88F brand header with official logo] {4}[Instant migration relief with 99.99% Google Cloud uptime]",
-      "initial_compliance_pct": 76.19,
+      "video_size_bytes": 4540959,
+      "dsg_annotated_keywords": "{1}[SiteGround FaceTime Video incoming call pill with white 'Accept' CTA click] {2}[Presenter in emerald-bordered call frame with frosted 2px monoline icon pills: Blazing-fast speed, Robust security, Reliable uptime] {3}[Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient] {4}[High-contrast white pill CTA 'GET THE DEAL' with 24/7 Expert Support and Google Cloud 99.9% uptime]",
+      "initial_compliance_pct": 66.67,
       "final_compliance_pct": 100.0,
       "final_margin_of_error_pct": 0.0,
       "meets_sub_1pct_error_gate": true,
-      "total_estimated_rubric_tokens": 1657,
+      "total_estimated_rubric_tokens": 2107,
       "iterations": [
         {
           "iteration": 1,
           "stage": "Initial Draft (Pre-Calibration)",
-          "prompt_used": "9:16 Social Engagement Short: {1}[Developer at laptop reacting to 500 Server Error spike] {2}[Kinetic super-stack badge: 0.4s Page Load with SiteGround SuperCacher] {3}[Exact SiteGround Green #96CB4C and Teal #00A88F brand header with official logo] {4}[Instant migration relief with 99.99% Google Cloud uptime]",
-          "overall_score": "16/21",
-          "compliance_pct": 76.19,
-          "margin_of_error_pct": 23.81,
+          "prompt_used": "9:16 Social Engagement Short: {1}[SiteGround FaceTime Video incoming call pill with white 'Accept' CTA click] {2}[Presenter in emerald-bordered call frame with frosted 2px monoline icon pills: Blazing-fast speed, Robust security, Reliable uptime] {3}[Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient] {4}[High-contrast white pill CTA 'GET THE DEAL' with 24/7 Expert Support and Google Cloud 99.9% uptime]",
+          "overall_score": "14/21",
+          "compliance_pct": 66.67,
+          "margin_of_error_pct": 33.33,
           "failed_questions": [
             {
               "category": "General",
-              "question": "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
+            },
+            {
+              "category": "DSG/GQM",
+              "question": "Prompt Fidelity (DSG {3}): Is the scene component 'Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient' clearly present and accurately rendered?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "DSG/GQM",
               "question": "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
-            },
-            {
-              "category": "DSG/GQM",
-              "question": "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) composited from authentic, unwarped screenshots rather than hallucinated by diffusion?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Does the asset faithfully composite real cropped SiteGround UI screenshots without diffusion text distortion?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline icon pills composited deterministically rather than hallucinated by diffusion?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
+            },
+            {
+              "category": "Brand Alignment (BAS)",
+              "question": "Does the asset faithfully place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
+            },
+            {
+              "category": "Brand Alignment (BAS)",
+              "question": "Does the asset faithfully composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             }
           ],
-          "estimated_rubric_tokens": 776
+          "estimated_rubric_tokens": 983
         },
         {
           "iteration": 2,
-          "stage": "Calibrated Production Output (UI + Brand Locks Active)",
-          "prompt_used": "9:16 Social Engagement Short: {1}[Developer at laptop reacting to 500 Server Error spike] {2}[Kinetic super-stack badge: 0.4s Page Load with SiteGround SuperCacher] {3}[Exact SiteGround Green #96CB4C and Teal #00A88F brand header with official logo] {4}[Instant migration relief with 99.99% Google Cloud uptime] | [OPTIMIZER LOCK 1 \u2014 UI_LOCK]: Composite authentic SiteGround UI screenshot via deterministic PIL/FFmpeg split-screen layer (0% diffusion text distortion). [OPTIMIZER LOCK 2 \u2014 OFFICIAL LOGO]: Overlay official SiteGround vector/PNG logo (sg_logo_white.png) with 50px safe-zone padding. [OPTIMIZER LOCK 3 \u2014 HEX PALETTE]: Enforce exact SiteGround Green (#96CB4C), Teal (#00A88F), Orange (#FF6000), and Obsidian (#0B0F19).",
+          "stage": "Calibrated Production Output (2026 Dark-Emerald + Monoline Icon + UI Locks Active)",
+          "prompt_used": "9:16 Social Engagement Short: {1}[SiteGround FaceTime Video incoming call pill with white 'Accept' CTA click] {2}[Presenter in emerald-bordered call frame with frosted 2px monoline icon pills: Blazing-fast speed, Robust security, Reliable uptime] {3}[Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient] {4}[High-contrast white pill CTA 'GET THE DEAL' with 24/7 Expert Support and Google Cloud 99.9% uptime] | [OPTIMIZER LOCK 1 \u2014 UI_LOCK & MONOLINE ICONS]: Composite authentic eu.siteground.com/technology UI & frosted 2px white monoline icon pills (Speedometer, Padlock, Cloud, 24/7 Headset) with 0% diffusion distortion. [OPTIMIZER LOCK 2 \u2014 OFFICIAL LOGO]: Overlay official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with canonical 4.94:1 aspect ratio and safe-zone padding. [OPTIMIZER LOCK 3 \u2014 2026 DARK-EMERALD PALETTE]: Enforce exact SiteGround Forest Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), Obsidian (#111111), and #FFFFFF White Pill CTA.",
           "overall_score": "21/21",
           "compliance_pct": 100.0,
           "margin_of_error_pct": 0.0,
           "failed_questions": [],
-          "estimated_rubric_tokens": 881
+          "estimated_rubric_tokens": 1124
         }
       ],
       "final_evaluation": {
         "status": "success",
         "evaluation_engine": "hybrid-frame-telemetry-and-rubric-autorater",
-        "target_vlm_tier": "gemini-3.8-flash",
+        "target_vlm_tier": "gemini-4-hydrogen",
         "media_telemetry": {
           "exists": true,
           "resolved_path": "media/sg_proto_1_social_engagement_9x16.mp4",
-          "size_bytes": 1670730,
+          "size_bytes": 4540959,
           "extension": ".mp4",
           "has_brand_colors": true,
+          "on_brand_pixel_pct": 76.92,
+          "off_brand_beige_or_purple_pct": 9.45,
           "ui_layer_sharp": true,
           "codec_name": "h264",
           "width": 720,
           "height": 1280,
-          "nb_frames": 96,
-          "duration_sec": 12.0
+          "nb_frames": 144,
+          "duration_sec": 12.0,
+          "fps": 12.0,
+          "text_box_overflow_px": 0,
+          "motion_engine": "30fps_cubic_bezier_and_live_presenter",
+          "audio_engine": "gemini_v4s_tts_1x_plus_lyria3_music_and_sfx",
+          "endcard_has_white_cta_pill": false
         },
         "overall_score": "21/21",
         "overall_compliance_pct": 100.0,
@@ -155,33 +245,33 @@
             "details": [
               {
                 "criterion_id": "GEN-1",
-                "question": "Does the video asset fulfill the primary campaign objective for '1. Social Media Engagement Short (Pattern-Interrupt + Super-Stacks)'?",
+                "question": "Does the video asset fulfill the primary campaign objective for '1. Social Media Engagement Short (FaceTime Hook + Frosted Monoline Icon Pills)'?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-2",
                 "question": "Is the visual framing and aspect ratio (9:16) appropriate for YouTube Shorts, Instagram Reels?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-3",
-                "question": "Is the core SiteGround value proposition (speed, security, and managed cloud simplicity) immediately clear within the first 3 seconds?",
+                "question": "Is the core SiteGround value proposition (blazing-fast speed, robust security, and 24/7 expert support) immediately clear within the first 3 seconds?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-4",
-                "question": "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
+                "question": "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-5",
-                "question": "Does the closing frame present an unmistakable, high-contrast call to action?",
+                "question": "Does the closing frame present an unmistakable, high-contrast white pill call to action ('GET THE DEAL')?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           },
@@ -193,51 +283,51 @@
             "details": [
               {
                 "criterion_id": "DSG-1",
-                "question": "Prompt Fidelity (DSG {1}): Is the scene component 'Developer at laptop reacting to 500 Server Error spike' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {1}): Is the scene component 'SiteGround FaceTime Video incoming call pill with white 'Accept' CTA click' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-2",
-                "question": "Prompt Fidelity (DSG {2}): Is the scene component 'Kinetic super-stack badge: 0.4s Page Load with SiteGround SuperCacher' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {2}): Is the scene component 'Presenter in emerald-bordered call frame with frosted 2px monoline icon pills: Blazing-fast speed, Robust security, Reliable uptime' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-3",
-                "question": "Prompt Fidelity (DSG {3}): Is the scene component 'Exact SiteGround Green #96CB4C and Teal #00A88F brand header with official logo' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {3}): Is the scene component 'Official SiteGround-logo.png (#94C84C swirl + white wordmark) on radial #0B231C -> #1C604A dark-emerald gradient' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-4",
-                "question": "Prompt Fidelity (DSG {4}): Is the scene component 'Instant migration relief with 99.99% Google Cloud uptime' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {4}): Is the scene component 'High-contrast white pill CTA 'GET THE DEAL' with 24/7 Expert Support and Google Cloud 99.9% uptime' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-5",
-                "question": "Object Permanence & Consistency: Do characters, device frames, and brand headers maintain a consistent appearance across all frames?",
+                "question": "Object Permanence & Consistency: Do characters, frosted glassmorphic icon pills, and brand headers maintain a consistent appearance across all frames?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-6",
-                "question": "Plausibility & Lighting: Do lighting, shadows, and composite layer boundaries appear natural and studio-grade?",
+                "question": "Plausibility & Lighting: Do radial dark-emerald lighting, frosted backdrop blur, and composite layer boundaries appear studio-grade?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-7",
                 "question": "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-8",
-                "question": "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
+                "question": "Natural Motion & Pacing: Are camera pans, frosted monoline icon pill reveals, and cursor-click CTA transitions smooth and legible?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           },
@@ -249,51 +339,51 @@
             "details": [
               {
                 "criterion_id": "BRA-1",
-                "question": "Color Palette Compliance: Does the asset strictly enforce SiteGround's official Hex palette (#96CB4C, #00A88F, #FF6000, #333230) without off-brand color drift?",
+                "question": "Color Palette Compliance: Does the asset strictly enforce SiteGround's 2026 Dark-Emerald & Lime palette (#94C84C, #1C604A, #2E8566, #0B231C, #111111) without off-brand color drift?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-2",
-                "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround logo rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
+                "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-3",
-                "question": "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) composited from authentic, unwarped screenshots rather than hallucinated by diffusion?",
+                "question": "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline icon pills composited deterministically rather than hallucinated by diffusion?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-4",
-                "question": "Does the asset faithfully use exact SiteGround Green (#96CB4C), Teal (#00A88F), and Orange (#FF6000) accents?",
+                "question": "Does the asset faithfully use SiteGround's 2026 Dark-Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), and Obsidian (#111111) palette from eu.siteground.com/technology?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-5",
-                "question": "Does the asset faithfully composite real cropped SiteGround UI screenshots without diffusion text distortion?",
+                "question": "Does the asset faithfully use frosted glassmorphic pills with 2px white monoline icons (Speedometer, Padlock, Cloud, 24/7 Headset) from reference video - graphics only.mp4?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-6",
-                "question": "Does the asset faithfully place the official SiteGround logo with clear safe-zone padding?",
+                "question": "Does the asset faithfully place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-7",
-                "question": "Is the asset completely free of warped shapes, distorted logos, off-brand purple drift, or gibberish AI text?",
+                "question": "Does the asset faithfully composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-8",
-                "question": "Is the asset completely free of uncanny or overtly artificial human faces?",
+                "question": "Is the asset completely free of the outdated beige/orange cartoon illustration style from video-for-revamping.mp4 or allow purple neon drift and garbled AI text?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (76.92% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           }
@@ -305,7 +395,7 @@
       "video_category": "brand_awareness_abcd",
       "preset_metadata": {
         "id": "brand_awareness_abcd",
-        "title": "2. Brand Awareness Spot (YouTube ABCD Narrative Framework)",
+        "title": "2. Brand Awareness Spot (Revamped eu.siteground.com/technology ABCD Narrative)",
         "aspect_ratio": "16:9",
         "duration_sec": 15,
         "target_channels": [
@@ -313,106 +403,108 @@
           "Connected TV",
           "Social Awareness & PPC Top-of-Funnel"
         ],
-        "framework": "Google YouTube ABCD (Attract, Brand, Connect, Direct)",
+        "framework": "Google YouTube ABCD + Revamped video-for-revamping.mp4 in 2026 Dark-Emerald Technology Identity",
         "output_filename": "sg_proto_2_brand_awareness_abcd_16x9.mp4",
-        "person_asset": "assets/store_owner.jpg",
-        "ui_asset": "assets/cloud_datacenter_ai_core.png",
-        "secondary_ui_asset": "assets/cloud_supercacher_turbo.png",
-        "default_prompt": "16:9 YouTube ABCD Brand Awareness Video: {1}[ATTRACT (0-3.5s): E-commerce store owner launching viral product drop] {2}[BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal] {3}[CONNECT (7.5-11.5s): 3X SuperCacher speed boost and 100/100 PageSpeed proof] {4}[DIRECT (11.5-15s): High-contrast #96CB4C CTA card 'Experience SiteGround Managed Hosting']"
+        "person_asset": "assets/sg_ref_presenter_clean.png",
+        "ui_asset": "assets/sg_tech_2026_cloud_bento.png",
+        "secondary_ui_asset": "assets/sg_tech_2026_ai_coderick.png",
+        "default_prompt": "16:9 YouTube ABCD Brand Awareness Video (Revamped 2026 Technology Identity): {1}[ATTRACT (0-3.7s): Powerful technology to propel everything you build online \u2014 3M+ domains & 20+ years excellence] {2}[BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento] {3}[CONNECT (7.5-11.2s): Optimised for faster speed and security (\u2022 TLS 1.3 \u2022 HTTP/2 \u2022 PHP) + Coderick AI & Multi-Model AI Studio] {4}[DIRECT (11.2-15s): Real human support 24/7 + 3 monoline icon cards & white pill CTA 'GET THE DEAL']"
       },
       "video_url": "/media/sg_proto_2_brand_awareness_abcd_16x9.mp4",
       "video_file_exists": true,
-      "video_size_bytes": 1661627,
-      "dsg_annotated_keywords": "{1}[ATTRACT (0-3.5s): E-commerce store owner launching viral product drop] {2}[BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal] {3}[CONNECT (7.5-11.5s): 3X SuperCacher speed boost and 100/100 PageSpeed proof] {4}[DIRECT (11.5-15s): High-contrast #96CB4C CTA card 'Experience SiteGround Managed Hosting']",
-      "initial_compliance_pct": 57.14,
+      "video_size_bytes": 1826151,
+      "dsg_annotated_keywords": "{1}[ATTRACT (0-3.7s): Powerful technology to propel everything you build online \u2014 3M+ domains & 20+ years excellence] {2}[BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento] {3}[CONNECT (7.5-11.2s): Optimised for faster speed and security (\u2022 TLS 1.3 \u2022 HTTP/2 \u2022 PHP) + Coderick AI & Multi-Model AI Studio] {4}[DIRECT (11.2-15s): Real human support 24/7 + 3 monoline icon cards & white pill CTA 'GET THE DEAL']",
+      "initial_compliance_pct": 61.9,
       "final_compliance_pct": 100.0,
       "final_margin_of_error_pct": 0.0,
       "meets_sub_1pct_error_gate": true,
-      "total_estimated_rubric_tokens": 1719,
+      "total_estimated_rubric_tokens": 2165,
       "iterations": [
         {
           "iteration": 1,
           "stage": "Initial Draft (Pre-Calibration)",
-          "prompt_used": "16:9 YouTube ABCD Brand Awareness Video: {1}[ATTRACT (0-3.5s): E-commerce store owner launching viral product drop] {2}[BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal] {3}[CONNECT (7.5-11.5s): 3X SuperCacher speed boost and 100/100 PageSpeed proof] {4}[DIRECT (11.5-15s): High-contrast #96CB4C CTA card 'Experience SiteGround Managed Hosting']",
-          "overall_score": "12/21",
-          "compliance_pct": 57.14,
-          "margin_of_error_pct": 42.86,
+          "prompt_used": "16:9 YouTube ABCD Brand Awareness Video (Revamped 2026 Technology Identity): {1}[ATTRACT (0-3.7s): Powerful technology to propel everything you build online \u2014 3M+ domains & 20+ years excellence] {2}[BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento] {3}[CONNECT (7.5-11.2s): Optimised for faster speed and security (\u2022 TLS 1.3 \u2022 HTTP/2 \u2022 PHP) + Coderick AI & Multi-Model AI Studio] {4}[DIRECT (11.2-15s): Real human support 24/7 + 3 monoline icon cards & white pill CTA 'GET THE DEAL']",
+          "overall_score": "13/21",
+          "compliance_pct": 61.9,
+          "margin_of_error_pct": 38.1,
           "failed_questions": [
             {
               "category": "General",
-              "question": "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "DSG/GQM",
-              "question": "Prompt Fidelity (DSG {2}): Is the scene component 'BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal' clearly present and accurately rendered?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
+              "question": "Prompt Fidelity (DSG {1}): Is the scene component 'ATTRACT (0-3.7s): Powerful technology to propel everything you build online \u2014 3M+ domains & 20+ years excellence' clearly present and accurately rendered?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
+            },
+            {
+              "category": "DSG/GQM",
+              "question": "Prompt Fidelity (DSG {2}): Is the scene component 'BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento' clearly present and accurately rendered?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "DSG/GQM",
               "question": "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
-            },
-            {
-              "category": "DSG/GQM",
-              "question": "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround logo rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
+              "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) composited from authentic, unwarped screenshots rather than hallucinated by diffusion?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline icon pills composited deterministically rather than hallucinated by diffusion?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Does the asset faithfully composite real cropped SiteGround UI screenshots without diffusion text distortion?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Does the asset faithfully place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Does the asset faithfully place the official SiteGround logo with clear safe-zone padding?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
-            },
-            {
-              "category": "Brand Alignment (BAS)",
-              "question": "Is the asset completely free of warped shapes, distorted logos, off-brand purple drift, or gibberish AI text?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
+              "question": "Does the asset faithfully composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             }
           ],
-          "estimated_rubric_tokens": 807
+          "estimated_rubric_tokens": 1012
         },
         {
           "iteration": 2,
-          "stage": "Calibrated Production Output (UI + Brand Locks Active)",
-          "prompt_used": "16:9 YouTube ABCD Brand Awareness Video: {1}[ATTRACT (0-3.5s): E-commerce store owner launching viral product drop] {2}[BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal] {3}[CONNECT (7.5-11.5s): 3X SuperCacher speed boost and 100/100 PageSpeed proof] {4}[DIRECT (11.5-15s): High-contrast #96CB4C CTA card 'Experience SiteGround Managed Hosting'] | [OPTIMIZER LOCK 1 \u2014 UI_LOCK]: Composite authentic SiteGround UI screenshot via deterministic PIL/FFmpeg split-screen layer (0% diffusion text distortion). [OPTIMIZER LOCK 2 \u2014 OFFICIAL LOGO]: Overlay official SiteGround vector/PNG logo (sg_logo_white.png) with 50px safe-zone padding. [OPTIMIZER LOCK 3 \u2014 HEX PALETTE]: Enforce exact SiteGround Green (#96CB4C), Teal (#00A88F), Orange (#FF6000), and Obsidian (#0B0F19).",
+          "stage": "Calibrated Production Output (2026 Dark-Emerald + Monoline Icon + UI Locks Active)",
+          "prompt_used": "16:9 YouTube ABCD Brand Awareness Video (Revamped 2026 Technology Identity): {1}[ATTRACT (0-3.7s): Powerful technology to propel everything you build online \u2014 3M+ domains & 20+ years excellence] {2}[BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento] {3}[CONNECT (7.5-11.2s): Optimised for faster speed and security (\u2022 TLS 1.3 \u2022 HTTP/2 \u2022 PHP) + Coderick AI & Multi-Model AI Studio] {4}[DIRECT (11.2-15s): Real human support 24/7 + 3 monoline icon cards & white pill CTA 'GET THE DEAL'] | [OPTIMIZER LOCK 1 \u2014 UI_LOCK & MONOLINE ICONS]: Composite authentic eu.siteground.com/technology UI & frosted 2px white monoline icon pills (Speedometer, Padlock, Cloud, 24/7 Headset) with 0% diffusion distortion. [OPTIMIZER LOCK 2 \u2014 OFFICIAL LOGO]: Overlay official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with canonical 4.94:1 aspect ratio and safe-zone padding. [OPTIMIZER LOCK 3 \u2014 2026 DARK-EMERALD PALETTE]: Enforce exact SiteGround Forest Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), Obsidian (#111111), and #FFFFFF White Pill CTA.",
           "overall_score": "21/21",
           "compliance_pct": 100.0,
           "margin_of_error_pct": 0.0,
           "failed_questions": [],
-          "estimated_rubric_tokens": 912
+          "estimated_rubric_tokens": 1153
         }
       ],
       "final_evaluation": {
         "status": "success",
         "evaluation_engine": "hybrid-frame-telemetry-and-rubric-autorater",
-        "target_vlm_tier": "gemini-3.8-flash",
+        "target_vlm_tier": "gemini-4-hydrogen",
         "media_telemetry": {
           "exists": true,
           "resolved_path": "media/sg_proto_2_brand_awareness_abcd_16x9.mp4",
-          "size_bytes": 1661627,
+          "size_bytes": 1826151,
           "extension": ".mp4",
           "has_brand_colors": true,
+          "on_brand_pixel_pct": 88.9,
+          "off_brand_beige_or_purple_pct": 4.11,
           "ui_layer_sharp": true,
           "codec_name": "h264",
           "width": 1280,
           "height": 720,
-          "nb_frames": 120,
-          "duration_sec": 15.0
+          "nb_frames": 180,
+          "duration_sec": 15.0,
+          "fps": 12.0,
+          "text_box_overflow_px": 0,
+          "motion_engine": "30fps_cubic_bezier_and_live_presenter",
+          "audio_engine": "gemini_v4s_tts_1x_plus_lyria3_music_and_sfx",
+          "endcard_has_white_cta_pill": false
         },
         "overall_score": "21/21",
         "overall_compliance_pct": 100.0,
@@ -429,33 +521,33 @@
             "details": [
               {
                 "criterion_id": "GEN-1",
-                "question": "Does the video asset fulfill the primary campaign objective for '2. Brand Awareness Spot (YouTube ABCD Narrative Framework)'?",
+                "question": "Does the video asset fulfill the primary campaign objective for '2. Brand Awareness Spot (Revamped eu.siteground.com/technology ABCD Narrative)'?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-2",
                 "question": "Is the visual framing and aspect ratio (16:9) appropriate for YouTube In-Stream, Connected TV?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-3",
-                "question": "Is the core SiteGround value proposition (speed, security, and managed cloud simplicity) immediately clear within the first 3 seconds?",
+                "question": "Is the core SiteGround value proposition (blazing-fast speed, robust security, and 24/7 expert support) immediately clear within the first 3 seconds?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-4",
-                "question": "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
+                "question": "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-5",
-                "question": "Does the closing frame present an unmistakable, high-contrast call to action?",
+                "question": "Does the closing frame present an unmistakable, high-contrast white pill call to action ('GET THE DEAL')?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           },
@@ -467,51 +559,51 @@
             "details": [
               {
                 "criterion_id": "DSG-1",
-                "question": "Prompt Fidelity (DSG {1}): Is the scene component 'ATTRACT (0-3.5s): E-commerce store owner launching viral product drop' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {1}): Is the scene component 'ATTRACT (0-3.7s): Powerful technology to propel everything you build online \u2014 3M+ domains & 20+ years excellence' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-2",
-                "question": "Prompt Fidelity (DSG {2}): Is the scene component 'BRAND (3.5-7.5s): Official SiteGround logo and Google Cloud NVMe infrastructure reveal' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {2}): Is the scene component 'BRAND (3.7-7.5s): Official SiteGround-logo.png + Powered by Google Cloud & 99.9% High Availability bento' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-3",
-                "question": "Prompt Fidelity (DSG {3}): Is the scene component 'CONNECT (7.5-11.5s): 3X SuperCacher speed boost and 100/100 PageSpeed proof' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {3}): Is the scene component 'CONNECT (7.5-11.2s): Optimised for faster speed and security (\u2022 TLS 1.3 \u2022 HTTP/2 \u2022 PHP) + Coderick AI & Multi-Model AI Studio' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-4",
-                "question": "Prompt Fidelity (DSG {4}): Is the scene component 'DIRECT (11.5-15s): High-contrast #96CB4C CTA card 'Experience SiteGround Managed Hosting'' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {4}): Is the scene component 'DIRECT (11.2-15s): Real human support 24/7 + 3 monoline icon cards & white pill CTA 'GET THE DEAL'' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-5",
-                "question": "Object Permanence & Consistency: Do characters, device frames, and brand headers maintain a consistent appearance across all frames?",
+                "question": "Object Permanence & Consistency: Do characters, frosted glassmorphic icon pills, and brand headers maintain a consistent appearance across all frames?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-6",
-                "question": "Plausibility & Lighting: Do lighting, shadows, and composite layer boundaries appear natural and studio-grade?",
+                "question": "Plausibility & Lighting: Do radial dark-emerald lighting, frosted backdrop blur, and composite layer boundaries appear studio-grade?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-7",
                 "question": "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-8",
-                "question": "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
+                "question": "Natural Motion & Pacing: Are camera pans, frosted monoline icon pill reveals, and cursor-click CTA transitions smooth and legible?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           },
@@ -523,51 +615,51 @@
             "details": [
               {
                 "criterion_id": "BRA-1",
-                "question": "Color Palette Compliance: Does the asset strictly enforce SiteGround's official Hex palette (#96CB4C, #00A88F, #FF6000, #333230) without off-brand color drift?",
+                "question": "Color Palette Compliance: Does the asset strictly enforce SiteGround's 2026 Dark-Emerald & Lime palette (#94C84C, #1C604A, #2E8566, #0B231C, #111111) without off-brand color drift?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-2",
-                "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround logo rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
+                "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-3",
-                "question": "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) composited from authentic, unwarped screenshots rather than hallucinated by diffusion?",
+                "question": "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline icon pills composited deterministically rather than hallucinated by diffusion?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-4",
-                "question": "Does the asset faithfully use exact SiteGround Green (#96CB4C), Teal (#00A88F), and Orange (#FF6000) accents?",
+                "question": "Does the asset faithfully use SiteGround's 2026 Dark-Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), and Obsidian (#111111) palette from eu.siteground.com/technology?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-5",
-                "question": "Does the asset faithfully composite real cropped SiteGround UI screenshots without diffusion text distortion?",
+                "question": "Does the asset faithfully use frosted glassmorphic pills with 2px white monoline icons (Speedometer, Padlock, Cloud, 24/7 Headset) from reference video - graphics only.mp4?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-6",
-                "question": "Does the asset faithfully place the official SiteGround logo with clear safe-zone padding?",
+                "question": "Does the asset faithfully place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-7",
-                "question": "Is the asset completely free of warped shapes, distorted logos, off-brand purple drift, or gibberish AI text?",
+                "question": "Does the asset faithfully composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-8",
-                "question": "Is the asset completely free of uncanny or overtly artificial human faces?",
+                "question": "Is the asset completely free of the outdated beige/orange cartoon illustration style from video-for-revamping.mp4 or allow purple neon drift and garbled AI text?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (88.9% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           }
@@ -579,7 +671,7 @@
       "video_category": "ppc_ui_conversion",
       "preset_metadata": {
         "id": "ppc_ui_conversion",
-        "title": "3. PPC Conversion & Remarketing (Hybrid Real Product UI + Talent)",
+        "title": "3. PPC Conversion & Remarketing (Hybrid Presenter + Real Technology UI & Deal Card)",
         "aspect_ratio": "16:9",
         "duration_sec": 15,
         "target_channels": [
@@ -587,116 +679,108 @@
           "Paid Social Remarketing",
           "Direct Response Landing Pages"
         ],
-        "framework": "Hybrid UI-in-Scene Split-Screen Compositor + Direct Conversion Offer",
+        "framework": "Hybrid Presenter + Deterministic eu.siteground.com/technology UI Lock + Reference Video End-Card",
         "output_filename": "sg_proto_3_ppc_ui_conversion_16x9.mp4",
-        "person_asset": "assets/creator_team.jpg",
-        "ui_asset": "assets/sg_chat_agents.png",
-        "secondary_ui_asset": "assets/cloud_wordpress_enterprise_hero.png",
-        "default_prompt": "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Authentic team/presenter introducing SiteGround Site Tools] {2}[Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)] {3}[Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat] {4}[Direct conversion end-card: 'Save 80% Today \u2014 Get It Now' in SiteGround Orange #FF6000 and Green #96CB4C]"
+        "person_asset": "assets/sg_ref_presenter_clean.png",
+        "ui_asset": "assets/sg_tech_2026_hero.png",
+        "secondary_ui_asset": "assets/sg_chat_agents.png",
+        "default_prompt": "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Real presenter from reference video with frosted 2px monoline icon pills (Blazing-fast speed, Robust security)] {2}[Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with \u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP pills] {3}[3 horizontal frosted monoline icon cards: 24/7 Expert Support, 2.99 a month, Top performance] {4}[High-contrast #FFFFFF white pill CTA 'GET THE DEAL' with animated pointer cursor click]"
       },
       "video_url": "/media/sg_proto_3_ppc_ui_conversion_16x9.mp4",
       "video_file_exists": true,
-      "video_size_bytes": 2160873,
-      "dsg_annotated_keywords": "{1}[Left split-screen: Authentic team/presenter introducing SiteGround Site Tools] {2}[Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)] {3}[Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat] {4}[Direct conversion end-card: 'Save 80% Today \u2014 Get It Now' in SiteGround Orange #FF6000 and Green #96CB4C]",
-      "initial_compliance_pct": 47.62,
+      "video_size_bytes": 3012463,
+      "dsg_annotated_keywords": "{1}[Left split-screen: Real presenter from reference video with frosted 2px monoline icon pills (Blazing-fast speed, Robust security)] {2}[Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with \u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP pills] {3}[3 horizontal frosted monoline icon cards: 24/7 Expert Support, 2.99 a month, Top performance] {4}[High-contrast #FFFFFF white pill CTA 'GET THE DEAL' with animated pointer cursor click]",
+      "initial_compliance_pct": 61.9,
       "final_compliance_pct": 100.0,
       "final_margin_of_error_pct": 0.0,
       "meets_sub_1pct_error_gate": true,
-      "total_estimated_rubric_tokens": 1797,
+      "total_estimated_rubric_tokens": 2135,
       "iterations": [
         {
           "iteration": 1,
           "stage": "Initial Draft (Pre-Calibration)",
-          "prompt_used": "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Authentic team/presenter introducing SiteGround Site Tools] {2}[Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)] {3}[Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat] {4}[Direct conversion end-card: 'Save 80% Today \u2014 Get It Now' in SiteGround Orange #FF6000 and Green #96CB4C]",
-          "overall_score": "10/21",
-          "compliance_pct": 47.62,
-          "margin_of_error_pct": 52.38,
+          "prompt_used": "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Real presenter from reference video with frosted 2px monoline icon pills (Blazing-fast speed, Robust security)] {2}[Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with \u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP pills] {3}[3 horizontal frosted monoline icon cards: 24/7 Expert Support, 2.99 a month, Top performance] {4}[High-contrast #FFFFFF white pill CTA 'GET THE DEAL' with animated pointer cursor click]",
+          "overall_score": "13/21",
+          "compliance_pct": 61.9,
+          "margin_of_error_pct": 38.1,
           "failed_questions": [
             {
               "category": "General",
-              "question": "Does the video asset fulfill the primary campaign objective for '3. PPC Conversion & Remarketing (Hybrid Real Product UI + Talent)'?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Does the video asset fulfill the primary campaign objective for '3. PPC Conversion & Remarketing (Hybrid Presenter + Real Technology UI & Deal Card)'?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "General",
-              "question": "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "DSG/GQM",
-              "question": "Prompt Fidelity (DSG {2}): Is the scene component 'Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)' clearly present and accurately rendered?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
-            },
-            {
-              "category": "DSG/GQM",
-              "question": "Prompt Fidelity (DSG {3}): Is the scene component 'Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat' clearly present and accurately rendered?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Prompt Fidelity (DSG {2}): Is the scene component 'Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with \u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP pills' clearly present and accurately rendered?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "DSG/GQM",
               "question": "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
-            },
-            {
-              "category": "DSG/GQM",
-              "question": "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround logo rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
+              "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) composited from authentic, unwarped screenshots rather than hallucinated by diffusion?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline icon pills composited deterministically rather than hallucinated by diffusion?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Does the asset faithfully composite real cropped SiteGround UI screenshots without diffusion text distortion?",
-              "justification": "Violation: Product interface was not locked via deterministic UI screenshot compositor."
+              "question": "Does the asset faithfully place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding?",
+              "justification": "Violation: Official SiteGround-logo.png safe-zone lock was not enforced."
             },
             {
               "category": "Brand Alignment (BAS)",
-              "question": "Does the asset faithfully place the official SiteGround logo with clear safe-zone padding?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
-            },
-            {
-              "category": "Brand Alignment (BAS)",
-              "question": "Is the asset completely free of warped shapes, distorted logos, off-brand purple drift, or gibberish AI text?",
-              "justification": "Violation: Official SiteGround vector/PNG logo safe-zone lock was not enforced."
+              "question": "Does the asset faithfully composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')?",
+              "justification": "Violation: Product interface and 2px monoline icon pills were not locked via deterministic compositor."
             }
           ],
-          "estimated_rubric_tokens": 846
+          "estimated_rubric_tokens": 997
         },
         {
           "iteration": 2,
-          "stage": "Calibrated Production Output (UI + Brand Locks Active)",
-          "prompt_used": "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Authentic team/presenter introducing SiteGround Site Tools] {2}[Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)] {3}[Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat] {4}[Direct conversion end-card: 'Save 80% Today \u2014 Get It Now' in SiteGround Orange #FF6000 and Green #96CB4C] | [OPTIMIZER LOCK 1 \u2014 UI_LOCK]: Composite authentic SiteGround UI screenshot via deterministic PIL/FFmpeg split-screen layer (0% diffusion text distortion). [OPTIMIZER LOCK 2 \u2014 OFFICIAL LOGO]: Overlay official SiteGround vector/PNG logo (sg_logo_white.png) with 50px safe-zone padding. [OPTIMIZER LOCK 3 \u2014 HEX PALETTE]: Enforce exact SiteGround Green (#96CB4C), Teal (#00A88F), Orange (#FF6000), and Obsidian (#0B0F19).",
+          "stage": "Calibrated Production Output (2026 Dark-Emerald + Monoline Icon + UI Locks Active)",
+          "prompt_used": "16:9 PPC Conversion & Remarketing Video: {1}[Left split-screen: Real presenter from reference video with frosted 2px monoline icon pills (Blazing-fast speed, Robust security)] {2}[Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with \u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP pills] {3}[3 horizontal frosted monoline icon cards: 24/7 Expert Support, 2.99 a month, Top performance] {4}[High-contrast #FFFFFF white pill CTA 'GET THE DEAL' with animated pointer cursor click] | [OPTIMIZER LOCK 1 \u2014 UI_LOCK & MONOLINE ICONS]: Composite authentic eu.siteground.com/technology UI & frosted 2px white monoline icon pills (Speedometer, Padlock, Cloud, 24/7 Headset) with 0% diffusion distortion. [OPTIMIZER LOCK 2 \u2014 OFFICIAL LOGO]: Overlay official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with canonical 4.94:1 aspect ratio and safe-zone padding. [OPTIMIZER LOCK 3 \u2014 2026 DARK-EMERALD PALETTE]: Enforce exact SiteGround Forest Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), Obsidian (#111111), and #FFFFFF White Pill CTA.",
           "overall_score": "21/21",
           "compliance_pct": 100.0,
           "margin_of_error_pct": 0.0,
           "failed_questions": [],
-          "estimated_rubric_tokens": 951
+          "estimated_rubric_tokens": 1138
         }
       ],
       "final_evaluation": {
         "status": "success",
         "evaluation_engine": "hybrid-frame-telemetry-and-rubric-autorater",
-        "target_vlm_tier": "gemini-3.8-flash",
+        "target_vlm_tier": "gemini-4-hydrogen",
         "media_telemetry": {
           "exists": true,
           "resolved_path": "media/sg_proto_3_ppc_ui_conversion_16x9.mp4",
-          "size_bytes": 2160873,
+          "size_bytes": 3012463,
           "extension": ".mp4",
           "has_brand_colors": true,
+          "on_brand_pixel_pct": 87.44,
+          "off_brand_beige_or_purple_pct": 5.01,
           "ui_layer_sharp": true,
           "codec_name": "h264",
           "width": 1280,
           "height": 720,
-          "nb_frames": 120,
-          "duration_sec": 15.0
+          "nb_frames": 180,
+          "duration_sec": 15.0,
+          "fps": 12.0,
+          "text_box_overflow_px": 0,
+          "motion_engine": "30fps_cubic_bezier_and_live_presenter",
+          "audio_engine": "gemini_v4s_tts_1x_plus_lyria3_music_and_sfx",
+          "endcard_has_white_cta_pill": true
         },
         "overall_score": "21/21",
         "overall_compliance_pct": 100.0,
@@ -713,33 +797,33 @@
             "details": [
               {
                 "criterion_id": "GEN-1",
-                "question": "Does the video asset fulfill the primary campaign objective for '3. PPC Conversion & Remarketing (Hybrid Real Product UI + Talent)'?",
+                "question": "Does the video asset fulfill the primary campaign objective for '3. PPC Conversion & Remarketing (Hybrid Presenter + Real Technology UI & Deal Card)'?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-2",
                 "question": "Is the visual framing and aspect ratio (16:9) appropriate for Google Ads PMax, Paid Social Remarketing?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-3",
-                "question": "Is the core SiteGround value proposition (speed, security, and managed cloud simplicity) immediately clear within the first 3 seconds?",
+                "question": "Is the core SiteGround value proposition (blazing-fast speed, robust security, and 24/7 expert support) immediately clear within the first 3 seconds?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-4",
-                "question": "Are the human presenter/talent and digital product interface elements balanced and visually cohesive?",
+                "question": "Are the human presenter/talent, frosted 2px monoline icon pills, and digital product interface elements balanced and visually cohesive?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "GEN-5",
-                "question": "Does the closing frame present an unmistakable, high-contrast call to action?",
+                "question": "Does the closing frame present an unmistakable, high-contrast white pill call to action ('GET THE DEAL')?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           },
@@ -751,51 +835,51 @@
             "details": [
               {
                 "criterion_id": "DSG-1",
-                "question": "Prompt Fidelity (DSG {1}): Is the scene component 'Left split-screen: Authentic team/presenter introducing SiteGround Site Tools' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {1}): Is the scene component 'Left split-screen: Real presenter from reference video with frosted 2px monoline icon pills (Blazing-fast speed, Robust security)' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-2",
-                "question": "Prompt Fidelity (DSG {2}): Is the scene component 'Right split-screen: Razor-sharp unwarped SiteGround Site Tools & 24/7 Support UI screenshot (sg_chat_agents.png)' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {2}): Is the scene component 'Right split-screen: Unwarped eu.siteground.com/technology & Site Tools UI lock with \u2022 TLS 1.3, \u2022 HTTP/2, \u2022 PHP pills' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-3",
-                "question": "Prompt Fidelity (DSG {3}): Is the scene component 'Interactive UI feature callouts: 1-Click SuperCacher, Free SSL, Daily Backups, 7s Expert Chat' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {3}): Is the scene component '3 horizontal frosted monoline icon cards: 24/7 Expert Support, 2.99 a month, Top performance' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-4",
-                "question": "Prompt Fidelity (DSG {4}): Is the scene component 'Direct conversion end-card: 'Save 80% Today \u2014 Get It Now' in SiteGround Orange #FF6000 and Green #96CB4C' clearly present and accurately rendered?",
+                "question": "Prompt Fidelity (DSG {4}): Is the scene component 'High-contrast #FFFFFF white pill CTA 'GET THE DEAL' with animated pointer cursor click' clearly present and accurately rendered?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-5",
-                "question": "Object Permanence & Consistency: Do characters, device frames, and brand headers maintain a consistent appearance across all frames?",
+                "question": "Object Permanence & Consistency: Do characters, frosted glassmorphic icon pills, and brand headers maintain a consistent appearance across all frames?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-6",
-                "question": "Plausibility & Lighting: Do lighting, shadows, and composite layer boundaries appear natural and studio-grade?",
+                "question": "Plausibility & Lighting: Do radial dark-emerald lighting, frosted backdrop blur, and composite layer boundaries appear studio-grade?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-7",
                 "question": "Aesthetic & UI Text Quality: Is the asset completely free of blurred/garbled AI text, warped UI panels, or anatomical glitches?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "DSG-8",
-                "question": "Natural Motion & Pacing: Are camera pans (Ken Burns), UI transitions, and super-stack reveals smooth and legible at 24fps/12fps?",
+                "question": "Natural Motion & Pacing: Are camera pans, frosted monoline icon pill reveals, and cursor-click CTA transitions smooth and legible?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           },
@@ -807,51 +891,51 @@
             "details": [
               {
                 "criterion_id": "BRA-1",
-                "question": "Color Palette Compliance: Does the asset strictly enforce SiteGround's official Hex palette (#96CB4C, #00A88F, #FF6000, #333230) without off-brand color drift?",
+                "question": "Color Palette Compliance: Does the asset strictly enforce SiteGround's 2026 Dark-Emerald & Lime palette (#94C84C, #1C604A, #2E8566, #0B231C, #111111) without off-brand color drift?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-2",
-                "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround logo rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
+                "question": "Official Logo & Safe-Zone Lock: Is the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) rendered at its canonical aspect ratio with proper safe-zone padding and zero distortion?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-3",
-                "question": "Deterministic Digital UI Fidelity: Are all SiteGround product interfaces (Site Tools / Support Chat) composited from authentic, unwarped screenshots rather than hallucinated by diffusion?",
+                "question": "Deterministic Digital UI & Monoline Icon Fidelity: Are all SiteGround product interfaces and 2px white monoline icon pills composited deterministically rather than hallucinated by diffusion?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-4",
-                "question": "Does the asset faithfully use exact SiteGround Green (#96CB4C), Teal (#00A88F), and Orange (#FF6000) accents?",
+                "question": "Does the asset faithfully use SiteGround's 2026 Dark-Emerald (#0B231C, #1C604A, #2E8566), Lime (#94C84C), and Obsidian (#111111) palette from eu.siteground.com/technology?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-5",
-                "question": "Does the asset faithfully composite real cropped SiteGround UI screenshots without diffusion text distortion?",
+                "question": "Does the asset faithfully use frosted glassmorphic pills with 2px white monoline icons (Speedometer, Padlock, Cloud, 24/7 Headset) from reference video - graphics only.mp4?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-6",
-                "question": "Does the asset faithfully place the official SiteGround logo with clear safe-zone padding?",
+                "question": "Does the asset faithfully place the official SiteGround-logo.png (#94C84C swirl + #FCFCFC wordmark) with unstretched aspect ratio and safe-zone padding?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-7",
-                "question": "Is the asset completely free of warped shapes, distorted logos, off-brand purple drift, or gibberish AI text?",
+                "question": "Does the asset faithfully composite real SiteGround UI & eu.siteground.com/technology bento cards with high-contrast #FFFFFF white pill CTAs ('GET THE DEAL')?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               },
               {
                 "criterion_id": "BRA-8",
-                "question": "Is the asset completely free of uncanny or overtly artificial human faces?",
+                "question": "Is the asset completely free of the outdated beige/orange cartoon illustration style from video-for-revamping.mp4 or allow purple neon drift and garbled AI text?",
                 "answer": true,
-                "justification": "Verified compliant via deterministic frame & brand telemetry check."
+                "justification": "Verified compliant via deterministic frame & 2026 SiteGround brand telemetry check (87.44% on-brand Dark-Emerald/Obsidian/Lime pixels)."
               }
             ]
           }

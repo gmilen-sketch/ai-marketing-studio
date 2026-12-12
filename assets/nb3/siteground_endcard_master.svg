@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800');@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600');</style>
+
+    <linearGradient id="emerald-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B231C" />
+      <stop offset="55%" stop-color="#0E2D24" />
+      <stop offset="100%" stop-color="#12382D" />
+    </linearGradient>
+
+    <radialGradient id="center-glow" cx="50%" cy="48%" r="48%" fx="50%" fy="48%">
+      <stop offset="0%" stop-color="#194B3C" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#12382D" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0B231C" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="accent-line-fade-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94C84C" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#94C84C" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="accent-line-fade-r" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#94C84C" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#94C84C" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#94C84C" fill-opacity="0.22" />
+    </pattern>
+  </defs>
+
+  
+  <g id="layer-backdrop">
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#emerald-bg)" />
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#center-glow)" />
+  </g>
+
+  
+  <g id="layer-tech-accents" pointer-events="none">
+    
+    <rect x="72" y="72" width="224" height="140" fill="url(#dot-grid)" />
+    <rect x="1624" y="868" width="224" height="140" fill="url(#dot-grid)" />
+
+    
+    <g stroke="#94C84C" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 260 L 140 260 L 190 310 L 310 310" stroke-width="1.5" stroke-opacity="0.28" />
+      <circle cx="310" cy="310" r="4" fill="#94C84C" fill-opacity="0.55" stroke="none" />
+      <circle cx="140" cy="260" r="3" fill="#0B231C" stroke="#94C84C" stroke-width="1.5" stroke-opacity="0.5" />
+
+      <path d="M 0 740 L 110 740 L 170 680 L 260 680" stroke-width="1.5" stroke-opacity="0.22" />
+      <circle cx="260" cy="680" r="3.5" fill="#94C84C" fill-opacity="0.45" stroke="none" />
+
+      <path d="M 96 420 L 96 580 L 136 620" stroke-width="1.2" stroke-opacity="0.18" />
+      <circle cx="96" cy="420" r="3" fill="#94C84C" fill-opacity="0.35" stroke="none" />
+    </g>
+
+    
+    <g stroke="#94C84C" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 1920 340 L 1780 340 L 1720 400 L 1620 400" stroke-width="1.5" stroke-opacity="0.24" />
+      <circle cx="1620" cy="400" r="4" fill="#94C84C" fill-opacity="0.5" stroke="none" />
+
+      <path d="M 1920 800 L 1760 800 L 1700 740 L 1580 740" stroke-width="1.5" stroke-opacity="0.28" />
+      <circle cx="1580" cy="740" r="4" fill="#94C84C" fill-opacity="0.55" stroke="none" />
+      <circle cx="1760" cy="800" r="3" fill="#12382D" stroke="#94C84C" stroke-width="1.5" stroke-opacity="0.5" />
+
+      <path d="M 1824 480 L 1824 630 L 1784 670" stroke-width="1.2" stroke-opacity="0.18" />
+      <circle cx="1824" cy="480" r="3" fill="#94C84C" fill-opacity="0.35" stroke="none" />
+    </g>
+
+    
+    <g stroke="#94C84C" fill="none" stroke-width="1.2" stroke-opacity="0.14">
+      <polygon points="154,150 184,132 214,150 214,185 184,203 154,185" />
+      <polygon points="1706,895 1736,877 1766,895 1766,930 1736,948 1706,930" />
+    </g>
+
+    
+    <g stroke="#94C84C" stroke-width="1.5" stroke-opacity="0.35" fill="none">
+      <path d="M 64 96 L 64 64 L 96 64" />
+      <path d="M 1856 96 L 1856 64 L 1824 64" />
+      <path d="M 64 984 L 64 1016 L 96 1016" />
+      <path d="M 1856 984 L 1856 1016 L 1824 1016" />
+    </g>
+  </g>
+
+  
+  <g id="layer-eyebrow">
+    <rect x="748" y="312" width="424" height="46" rx="23" fill="#133B2F" stroke="#94C84C" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="960" y="341" text-anchor="middle" font-family="&apos;Inter&apos;, sans-serif" font-size="15" font-weight="600" letter-spacing="2.6" fill="#94C84C" text-rendering="geometricPrecision">SITEGROUND ON GOOGLE CLOUD</text>
+  </g>
+
+  
+  <g id="layer-headline">
+    <text x="960" y="472" text-anchor="middle" font-family="&apos;Plus Jakarta Sans&apos;, sans-serif" font-size="74" font-weight="800" letter-spacing="-1.4" fill="#FFFFFF" text-rendering="geometricPrecision">Faster WordPress on Google Cloud</text>
+  </g>
+
+  
+  <g id="layer-subheadline">
+    <text x="960" y="550" text-anchor="middle" font-family="&apos;Inter&apos;, sans-serif" font-size="30" font-weight="400" letter-spacing="-0.2" fill="#C7DDD5" text-rendering="geometricPrecision">Up to 40% faster TTFB with 99.99% uptime SLA</text>
+  </g>
+
+  
+  <g id="layer-cta-button">
+    <rect x="768" y="638" width="384" height="80" rx="40" fill="#94C84C" />
+    <text x="960" y="687" text-anchor="middle" font-family="&apos;Plus Jakarta Sans&apos;, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.2" fill="#0B231C" text-rendering="geometricPrecision">Start Free Migration</text>
+  </g>
+</svg>

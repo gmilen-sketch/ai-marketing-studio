@@ -36,7 +36,7 @@
 - Direct aspect ratio transformation (`16:9`, `9:16`, `1:1`, `4:5`).
 
 ### 6. 🔐 Enterprise RBAC & Admin Access Control
-- Role-Based Access Control (`app/auth.py`, `users_access_db.json`) with Super Admin approval workflows, role assignment, and domain whitelisting.
+- Role-Based Access Control (`app/auth.py`, `users_access_db.json`) with Super Admin approval workflows, role assignment, and domain allowlisting.
 
 ---
 

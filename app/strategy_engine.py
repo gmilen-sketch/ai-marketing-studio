@@ -11,31 +11,47 @@ Implements:
 import json
 import os
 from typing import Any, Dict, List, Optional
-from google.genai import Client, types
 
-PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "firsttestproject-343414")
+from app.model_router import (
+    build_generate_content_config,
+    create_genai_client,
+    get_agent_model,
+    get_fallback_model,
+    get_gcp_project,
+    with_genai_retry,
+)
+
 DATASET_ID = "siteground_marketing_analytics"
+
+
+def _get_bq_project() -> str:
+    return (
+        os.environ.get("AMS_BQ_PROJECT")
+        or get_gcp_project()
+        or "demo-marketing-studio"
+    )
 
 
 def query_bigquery_strategic_telemetry(category: str = "managed_wordpress", audience: str = "WooCommerce") -> Dict[str, Any]:
     """Queries BigQuery directly for competitor benchmark TTFBs, customer cohort LTVs, and top converting hooks."""
     try:
         from google.cloud import bigquery
-        client = bigquery.Client(project=PROJECT_ID)
+        project_id = _get_bq_project()
+        client = bigquery.Client(project=project_id)
 
         comp_sql = f"""
             SELECT competitor_name, weakness_angle, benchmark_ttfb_ms, siteground_ttfb_ms, counter_narrative_hook
-            FROM `{PROJECT_ID}.{DATASET_ID}.competitor_benchmarks`
+            FROM `{project_id}.{DATASET_ID}.competitor_benchmarks`
             LIMIT 3
         """
         cohort_sql = f"""
             SELECT cohort_id, cohort_name, region, avg_ltv_usd, opportunity_score, recommended_hook
-            FROM `{PROJECT_ID}.{DATASET_ID}.customer_cohorts_ltv`
+            FROM `{project_id}.{DATASET_ID}.customer_cohorts_ltv`
             ORDER BY opportunity_score DESC LIMIT 3
         """
         pmax_sql = f"""
             SELECT hook_text, avg_ctr, conversion_rate, category
-            FROM `{PROJECT_ID}.{DATASET_ID}.pmax_creative_telemetry`
+            FROM `{project_id}.{DATASET_ID}.pmax_creative_telemetry`
             ORDER BY conversion_rate DESC LIMIT 3
         """
 
@@ -44,7 +60,7 @@ def query_bigquery_strategic_telemetry(category: str = "managed_wordpress", audi
         pmax_rows = [dict(row) for row in client.query(pmax_sql).result()]
 
         return {
-            "source": f"BigQuery Live Execution ({PROJECT_ID}.{DATASET_ID})",
+            "source": f"BigQuery Live Execution ({project_id}.{DATASET_ID})",
             "competitors": comp_rows,
             "cohorts": cohort_rows,
             "top_hooks": pmax_rows,
@@ -143,12 +159,29 @@ Output valid JSON ONLY with the following structure:
 }}
 """
     try:
-        client = Client()
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=[prompt],
-            config=types.GenerateContentConfig(response_mime_type="application/json")
-        )
+        client = create_genai_client()
+        model_name = get_agent_model()
+        try:
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=model_name,
+                    contents=[prompt],
+                    config=build_generate_content_config(
+                        model_name, response_mime_type="application/json"
+                    ),
+                )
+            )
+        except Exception:
+            fallback_model = get_fallback_model()
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=fallback_model,
+                    contents=[prompt],
+                    config=build_generate_content_config(
+                        fallback_model, response_mime_type="application/json"
+                    ),
+                )
+            )
         res = json.loads(response.text)
         res["bigquery_grounding"] = bq_data
         return res
@@ -204,12 +237,29 @@ Output valid JSON ONLY with the following structure:
 }}
 """
     try:
-        client = Client()
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=[prompt],
-            config=types.GenerateContentConfig(response_mime_type="application/json")
-        )
+        client = create_genai_client()
+        model_name = get_agent_model()
+        try:
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=model_name,
+                    contents=[prompt],
+                    config=build_generate_content_config(
+                        model_name, response_mime_type="application/json"
+                    ),
+                )
+            )
+        except Exception:
+            fallback_model = get_fallback_model()
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=fallback_model,
+                    contents=[prompt],
+                    config=build_generate_content_config(
+                        fallback_model, response_mime_type="application/json"
+                    ),
+                )
+            )
         return json.loads(response.text)
     except Exception as e:
         print(f"TOWS Gemini fallback: {e}")

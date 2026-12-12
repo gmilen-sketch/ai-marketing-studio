@@ -69,6 +69,8 @@ def start_server() -> subprocess.Popen[str]:
     ]
     env = os.environ.copy()
     env["INTEGRATION_TEST"] = "TRUE"
+    env["CLOUDSDK_CONTEXT_AWARE_USE_ECP_HTTP_PROXY"] = "false"
+    env["CLOUDSDK_CONTEXT_AWARE_USE_CLIENT_CERTIFICATE"] = "false"
     process = subprocess.Popen(
         command,
         stdout=subprocess.PIPE,
@@ -106,8 +108,16 @@ def wait_for_server(timeout: int = 90, interval: int = 1) -> bool:
 
 
 @pytest.fixture(scope="session")
-def server_fixture(request: Any) -> Iterator[subprocess.Popen[str]]:
-    """Pytest fixture to start and stop the server for testing."""
+def server_fixture(request: Any) -> Iterator[subprocess.Popen[str] | None]:
+    """Pytest fixture to start and stop the server for testing (reuses already-running session server if live)."""
+    try:
+        r_alive = requests.get(AGENT_CARD_URL, timeout=2)
+        if r_alive.status_code == 200:
+            logger.info("Reusing already running server on %s", BASE_URL)
+            yield None
+            return
+    except RequestException:
+        pass
     logger.info("Starting server process")
     server_process = start_server()
     if not wait_for_server():

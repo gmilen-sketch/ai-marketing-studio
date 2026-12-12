@@ -55,8 +55,20 @@ def setup_telemetry() -> str | None:
             "Prompt-response logging disabled (set LOGS_BUCKET_NAME=gs://your-bucket and OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=NO_CONTENT to enable)"
         )
 
-    # Set up OpenTelemetry exporters for Cloud Trace and Cloud Logging
+    # Set up OpenTelemetry exporters for Cloud Trace and Cloud Logging only when ADC is valid
     credentials, project_id = google.auth.default()
+    if not getattr(credentials, "valid", False):
+        try:
+            from google.auth.transport.requests import Request as GoogleAuthRequest
+
+            credentials.refresh(GoogleAuthRequest())
+        except Exception as auth_err:
+            logging.warning(
+                "Skipping Cloud Trace/Logging OTel exporters (ADC unavailable/expired): %s",
+                auth_err,
+            )
+            return bucket
+
     otel_hooks = get_gcp_exporters(
         enable_cloud_tracing=True,
         enable_cloud_metrics=False,

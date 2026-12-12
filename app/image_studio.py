@@ -153,13 +153,20 @@ def draw_fitted_cta_button(draw, text, x0, y0, x1, y1, fill, outline, text_fill,
 
 
 def get_gemini_campaign_copy(prompt_text: str) -> dict:
-    """Uses Gemini 2.5 Flash to synthesize dynamic ad copy tailored specifically to the given prompt."""
+    """Uses Gemini via model_router to synthesize dynamic ad copy tailored specifically to the given prompt."""
     if not prompt_text or len(prompt_text.strip()) == 0 or os.environ.get("PYTEST_CURRENT_TEST"):
         return None
 
     try:
-        from google import genai
-        client = genai.Client()
+        from app.model_router import (
+            build_generate_content_config,
+            create_genai_client,
+            get_agent_model,
+            get_fallback_model,
+            with_genai_retry,
+        )
+
+        client = create_genai_client()
         system_instruction = (
             "You are an expert Google Ads marketing copywriter for SiteGround Managed WordPress Hosting. "
             "Given a campaign narrative hook or prompt, return a JSON object with: "
@@ -170,24 +177,34 @@ def get_gemini_campaign_copy(prompt_text: str) -> dict:
             "\"cta\": (uppercase call to action button text 4-7 words), "
             "\"category\": ('staging', 'green', 'cdn', 'discount', 'speed', or 'clean_white')"
         )
+        user_prompt = (
+            f"Generate marketing ad banner copy for this prompt: '{prompt_text}'. "
+            "Respect any color rules specified (such as 'no red' or 'white background')."
+        )
+        primary_model = get_agent_model()
         try:
-            response = client.models.generate_content(
-                model='gemini-3.8-flash',
-                contents=f"Generate marketing ad banner copy for this prompt: '{prompt_text}'. Respect any color rules specified (such as 'no red' or 'white background').",
-                config=dict(
-                    system_instruction=system_instruction,
-                    response_mime_type="application/json",
-                    temperature=0.2,
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=primary_model,
+                    contents=user_prompt,
+                    config=build_generate_content_config(
+                        primary_model,
+                        system_instruction=system_instruction,
+                        response_mime_type="application/json",
+                    ),
                 )
             )
         except Exception:
-            response = client.models.generate_content(
-                model='gemini-3.6-flash',
-                contents=f"Generate marketing ad banner copy for this prompt: '{prompt_text}'. Respect any color rules specified (such as 'no red' or 'white background').",
-                config=dict(
-                    system_instruction=system_instruction,
-                    response_mime_type="application/json",
-                    temperature=0.2,
+            fallback_model = get_fallback_model()
+            response = with_genai_retry(
+                lambda: client.models.generate_content(
+                    model=fallback_model,
+                    contents=user_prompt,
+                    config=build_generate_content_config(
+                        fallback_model,
+                        system_instruction=system_instruction,
+                        response_mime_type="application/json",
+                    ),
                 )
             )
         data = json.loads(response.text)
@@ -197,8 +214,89 @@ def get_gemini_campaign_copy(prompt_text: str) -> dict:
         return None
 
 
-def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
-    """Generates authentic, multi-layered photographic SiteGround marketing banners matching real campaigns across siteground.com."""
+def _apply_brand_overlay_pass(image_path: str, cta_text: str = "BOOST YOUR SPEED NOW →") -> None:
+    """Composites clean deterministic brand badge & CTA pill onto a generated visual."""
+    try:
+        with Image.open(image_path) as raw_im:
+            base = raw_im.convert("RGBA")
+        w, h = base.size
+        overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+        pill_w = min(int(w * 0.34), 380)
+        pill_h = 46
+        x0, y0 = 28, h - pill_h - 24
+        draw.rounded_rectangle(
+            [x0, y0, x0 + pill_w, y0 + pill_h],
+            radius=22,
+            fill=(15, 23, 42, 220),
+            outline=SG_LOGO_GREEN,
+            width=2,
+        )
+        draw.text((x0 + 18, y0 + 13), (cta_text or "LAUNCH FASTER →")[:34], font=get_safe_font(15), fill=(255, 255, 255))
+        composited = Image.alpha_composite(base, overlay)
+        composited.convert("RGB").save(image_path)
+    except Exception:
+        pass
+
+
+def generate_campaign_asset(
+    asset_type: str,
+    prompt_text: str = "",
+    *,
+    engine: str = "auto",
+    apply_brand_overlay: bool = True,
+    aspect_ratio: str = "16:9",
+    image_size: str = "2K",
+    fast: bool = False,
+    compute_profile: str = "",
+    update_slide: bool = False,
+) -> str:
+    """Generates campaign marketing visuals via Nano Banana 2.1 (when online) or deterministic Pillow."""
+    engine_norm = (engine or "auto").strip().lower()
+    profile_norm = (
+        compute_profile or os.environ.get("AMS_COMPUTE_PROFILE") or ""
+    ).strip()
+    use_fast = bool(fast) or profile_norm.lower() == "live_demo_fast"
+    effective_size = "1K" if (use_fast and image_size == "2K") else image_size
+    has_creds = bool(
+        os.environ.get("GEMINI_API_KEY")
+        or os.environ.get("GOOGLE_API_KEY")
+        or os.environ.get("GOOGLE_CLOUD_PROJECT")
+    )
+    use_nano = engine_norm == "nano_banana" or (
+        engine_norm == "auto" and has_creds and not os.environ.get("PYTEST_CURRENT_TEST")
+    )
+    if use_nano:
+        try:
+            from app.genai_media_engines import generate_nano_banana_image
+
+            h_tag = hashlib.md5(f"{asset_type}:{prompt_text}".encode()).hexdigest()[:8]
+            out_name = f"asset_nb_{h_tag}.png"
+            media_dir = os.path.join(PROJECT_DIR, "media")
+            os.makedirs(media_dir, exist_ok=True)
+            media_target = os.path.join(media_dir, out_name)
+            rich_prompt = (
+                prompt_text.strip()
+                or f"Modern high-contrast cloud hosting marketing visual for {asset_type}"
+            )
+            res = generate_nano_banana_image(
+                rich_prompt,
+                aspect_ratio=aspect_ratio,
+                image_size=effective_size,
+                fast=use_fast,
+                output_path=media_target,
+            )
+            if res.get("ok") and os.path.exists(media_target):
+                if apply_brand_overlay:
+                    _apply_brand_overlay_pass(media_target, "3X FASTER HOSTING →")
+                if update_slide:
+                    import shutil
+
+                    shutil.copy2(media_target, os.path.join(PROJECT_DIR, "slide.png"))
+                return out_name
+        except Exception as nb_err:
+            print(f"Nano Banana fallback to Pillow: {nb_err}")
+
     w, h = 1200, 800
 
     f_huge = get_safe_font(42)
@@ -713,31 +811,106 @@ def generate_campaign_asset(asset_type: str, prompt_text: str = "") -> str:
         draw.text((80, foot_y + 10), "🤖 GEMINI OMNI HYPERPERSONALIZATION ENGINE:", font=get_safe_font(12), fill=(0, 0, 0) if is_brutalist else accent_color)
         draw_wrapped_text(draw, f"\"{prompt_clean}\"", font=get_safe_font(14), x=80, y=foot_y + 30, max_width=1000, fill=text_main, max_lines=1)
 
-    # Save to disk
-    target_path = os.path.join(PROJECT_DIR, filename)
-    img.save(target_path)
-
+    # Save strictly into media/ so stray assets do not pollute repo root
     media_dir = os.path.join(PROJECT_DIR, "media")
     os.makedirs(media_dir, exist_ok=True)
     media_target = os.path.join(media_dir, filename)
     img.save(media_target)
 
-    slide_path = os.path.join(PROJECT_DIR, "slide.png")
-    img.save(slide_path)
+    if update_slide:
+        slide_path = os.path.join(PROJECT_DIR, "slide.png")
+        img.save(slide_path)
 
     return filename
 
 
-def inpaint_campaign_asset(base_image_name: str, mask_bbox: list, inpaint_prompt: str) -> str:
-    """Applies localized pixel inpainting/edit to an image asset within a bounding box."""
-    import hashlib, time, shutil
-    
+def _resolve_region_mask_bbox(width: int, height: int, mask_bbox: list | None, region: str = "") -> list[int]:
+    """Resolves pixel bounding box [x0, y0, x1, y1] from explicit mask_bbox or UI region preset."""
+    if mask_bbox and len(mask_bbox) == 4:
+        x0, y0, x1, y1 = [int(round(float(v))) for v in mask_bbox]
+        return [max(0, x0), max(0, y0), min(width, max(x0 + 8, x1)), min(height, max(y0 + 8, y1))]
+    reg = (region or "").strip().lower()
+    if reg == "headline_area":
+        return [int(width * 0.05), int(height * 0.08), int(width * 0.72), int(height * 0.42)]
+    if reg == "cta_bottom":
+        return [int(width * 0.05), int(height * 0.68), int(width * 0.65), int(height * 0.94)]
+    if reg == "full_background":
+        return [0, 0, width, height]
+    # Default: badge_top_right
+    return [int(width * 0.55), int(height * 0.10), int(width * 0.96), int(height * 0.62)]
+
+
+def inpaint_campaign_asset(
+    base_image_name: str,
+    mask_bbox: list | None,
+    inpaint_prompt: str,
+    *,
+    region: str = "",
+    engine: str = "auto",
+    image_size: str = "2K",
+) -> str:
+    """Applies localized binary-mask editing via Nano Banana 3 when configured, with Pillow bbox fallback."""
+    import hashlib, tempfile, time
+
     clean_name = os.path.basename(base_image_name.split("?")[0])
     src_path = os.path.join(PROJECT_DIR, "media", clean_name)
     if not os.path.exists(src_path):
         src_path = os.path.join(PROJECT_DIR, clean_name)
     if not os.path.exists(src_path):
         src_path = os.path.join(PROJECT_DIR, "media", "asset_supercacher_speed.png")
+
+    engine_norm = (engine or "auto").strip().lower()
+    has_creds = bool(
+        os.environ.get("GEMINI_API_KEY")
+        or os.environ.get("GOOGLE_API_KEY")
+        or os.environ.get("GOOGLE_CLOUD_PROJECT")
+    )
+    use_nano = engine_norm in {"nano_banana", "nano_banana_3", "nb3"} or (
+        engine_norm == "auto" and has_creds and not os.environ.get("PYTEST_CURRENT_TEST")
+    )
+    if use_nano and os.path.exists(src_path):
+        try:
+            from app.genai_media_engines import edit_nano_banana_image, inpaint_nb3_masked_image
+
+            out_hash = hashlib.md5((inpaint_prompt + str(time.time())).encode()).hexdigest()[:8]
+            out_filename = f"asset_inpaint_{out_hash}.png"
+            media_dir = os.path.join(PROJECT_DIR, "media")
+            os.makedirs(media_dir, exist_ok=True)
+            media_target = os.path.join(media_dir, out_filename)
+
+            with Image.open(src_path) as probe_im:
+                pw, ph = probe_im.size
+            bx0, by0, bx1, by1 = _resolve_region_mask_bbox(pw, ph, mask_bbox, region=region)
+            with tempfile.NamedTemporaryFile(prefix="nb3_mask_", suffix=".png", delete=False) as mf:
+                mask_path = mf.name
+            try:
+                mask_im = Image.new("L", (pw, ph), 0)
+                ImageDraw.Draw(mask_im).rectangle([bx0, by0, bx1, by1], fill=255)
+                mask_im.save(mask_path, format="PNG")
+                masked_res = inpaint_nb3_masked_image(
+                    src_path,
+                    mask_path,
+                    f"Edit ONLY inside the white masked region: {inpaint_prompt}. Keep every unmasked pixel 100% locked.",
+                    output_path=media_target,
+                )
+                if masked_res.get("ok") and os.path.exists(media_target):
+                    return out_filename
+            finally:
+                try:
+                    os.unlink(mask_path)
+                except OSError:
+                    pass
+
+            edit_res = edit_nano_banana_image(
+                src_path,
+                inpaint_prompt,
+                image_size=image_size,
+                output_path=media_target,
+            )
+            if edit_res.get("ok") and os.path.exists(media_target):
+                return out_filename
+        except Exception as edit_err:
+            print(f"Nano Banana 3 edit fallback to Pillow: {edit_err}")
 
     try:
         base_img = Image.open(src_path).convert("RGBA")
@@ -780,12 +953,9 @@ def inpaint_campaign_asset(base_image_name: str, mask_bbox: list, inpaint_prompt
     draw_wrapped_text(draw, inpaint_prompt.upper(), font=f_title, x=x0 + 20, y=y0 + 55, max_width=(x1 - x0 - 40), fill=(255, 255, 255), max_lines=2)
     draw_wrapped_text(draw, "SiteGround Verified Brand Asset", font=f_sub, x=x0 + 20, y=y1 - 45, max_width=(x1 - x0 - 40), fill=accent_col, max_lines=1)
 
-    # Save versioned inpaint result
+    # Save versioned inpaint result strictly in media/
     out_hash = hashlib.md5((inpaint_prompt + str(time.time())).encode()).hexdigest()[:8]
     out_filename = f"asset_inpaint_{out_hash}.png"
-    
-    target_path = os.path.join(PROJECT_DIR, out_filename)
-    base_img.save(target_path)
 
     media_dir = os.path.join(PROJECT_DIR, "media")
     os.makedirs(media_dir, exist_ok=True)
@@ -854,10 +1024,15 @@ def generate_multi_format_batch(asset_type: str, prompt_text: str) -> dict:
     }
 
 
-def upscale_campaign_asset(image_name: str, scale_factor: int = 2) -> dict:
-    """Upscales an image asset by 2X or 4X with high-fidelity detail sharpening."""
+def upscale_campaign_asset(
+    image_name: str,
+    scale_factor: int = 2,
+    *,
+    engine: str = "auto",
+) -> dict:
+    """Upscales an image asset natively via Nano Banana 3 (`task=UPSCALE` 2K/4K), with Pillow LANCZOS fallback."""
     import hashlib, time
-    from PIL import ImageEnhance, ImageFilter
+    from PIL import ImageEnhance
 
     clean_name = os.path.basename(image_name.split("?")[0])
     src_path = os.path.join(PROJECT_DIR, "media", clean_name)
@@ -865,6 +1040,40 @@ def upscale_campaign_asset(image_name: str, scale_factor: int = 2) -> dict:
         src_path = os.path.join(PROJECT_DIR, clean_name)
     if not os.path.exists(src_path):
         src_path = os.path.join(PROJECT_DIR, "media", "asset_supercacher_speed.png")
+
+    engine_norm = (engine or "auto").strip().lower()
+    has_creds = bool(
+        os.environ.get("GOOGLE_CLOUD_PROJECT")
+        or (os.environ.get("GOOGLE_GENAI_USE_VERTEXAI") or "").strip().lower() in {"1", "true", "yes"}
+    )
+    use_nb3_upscale = engine_norm in {"nano_banana_3", "nb3", "upscale_nb3"} or (
+        engine_norm == "auto" and has_creds and not os.environ.get("PYTEST_CURRENT_TEST")
+    )
+    if use_nb3_upscale and os.path.exists(src_path):
+        try:
+            from app.genai_media_engines import upscale_nb3_image
+
+            target_sz = "4K" if int(scale_factor) >= 4 else "2K"
+            out_hash = hashlib.md5((clean_name + target_sz + str(time.time())).encode()).hexdigest()[:8]
+            out_filename = f"asset_upscaled_{scale_factor}x_{out_hash}.png"
+            media_dir = os.path.join(PROJECT_DIR, "media")
+            os.makedirs(media_dir, exist_ok=True)
+            media_target = os.path.join(media_dir, out_filename)
+            nb3_res = upscale_nb3_image(src_path, target_size=target_sz, output_path=media_target)
+            if nb3_res.get("ok") and os.path.exists(media_target):
+                return {
+                    "status": "success",
+                    "engine": "nano_banana_3_upscale",
+                    "model_used": nb3_res.get("model_used"),
+                    "target_size": target_sz,
+                    "scale_factor": f"{scale_factor}X",
+                    "resolution": nb3_res.get("resolution"),
+                    "filename": out_filename,
+                    "image_url": f"/media/{out_filename}",
+                    "latency_sec": nb3_res.get("latency_sec"),
+                }
+        except Exception as up_err:
+            print(f"Nano Banana 3 UPSCALE fallback to Pillow LANCZOS: {up_err}")
 
     try:
         base_img = Image.open(src_path).convert("RGBA")
@@ -899,6 +1108,7 @@ def upscale_campaign_asset(image_name: str, scale_factor: int = 2) -> dict:
 
     return {
         "status": "success",
+        "engine": "pillow_lanczos_fallback",
         "scale_factor": f"{scale_factor}X",
         "resolution": f"{new_w}x{new_h}",
         "filename": out_filename,
@@ -930,7 +1140,12 @@ def generate_image_variations(image_name: str, prompt_text: str = "", project_id
 
     def _generate_single_variation(item):
         idx, p = item
-        v_filename = generate_campaign_asset("speed", p["prompt"])
+        v_filename = generate_campaign_asset(
+            "speed",
+            p["prompt"],
+            fast=True,
+            image_size="1K",
+        )
         return {
             "variant_id": f"var_{idx+1}",
             "palette": p["name"],
