@@ -360,7 +360,7 @@ PREVIOUS_CAMPAIGN_SPECS: List[Dict[str, Any]] = [
 
 
 def _resolve_video_1_source_path() -> str:
-    """Returns Stela's official 1080p master path for SiteGround Video 1 (`reference video - graphics only.mp4`)."""
+    """Returns the 1080p master path for SiteGround Video 1 (`reference video - graphics only.mp4`)."""
     candidates = [
         os.path.join(MEDIA_DIR, "stela_reference_graphics_only.mp4"),
         os.path.join(PROJECT_DIR, "assets", "stela_reference_graphics_only.mp4"),
@@ -423,6 +423,193 @@ def _probe_video_duration_sec(video_path: str) -> float:
         return 0.0
 
 
+def _compute_spec_window(spec: Dict[str, Any], src_dur: float, time_scale: float) -> tuple[float, float, float]:
+    """Computes clamped (start_t, end_t, keyframe_t) timestamps for a spec within src_dur."""
+    start_t = float(spec["start_sec"]) * time_scale
+    end_t = max(start_t + 0.5, float(spec["end_sec"]) * time_scale)
+    if src_dur > 0.5:
+        end_t = min(end_t, max(0.5, src_dur - 0.05))
+        start_t = min(start_t, max(0.0, end_t - 0.5))
+    kf_t = min(max(start_t, float(spec["keyframe_sec"]) * time_scale), max(0.0, end_t - 0.05))
+    return start_t, end_t, kf_t
+
+
+def _extract_spec_files(
+    src_video: str,
+    spec: Dict[str, Any],
+    src_dur: float,
+    time_scale: float,
+    effective_force: bool = False,
+    extract_image: bool = True,
+    extract_segment: bool = True,
+) -> tuple[str, str]:
+    """Extracts the PNG keyframe and/or 1080p MP4 segment for a single spec using fast input-seeking."""
+    os.makedirs(MEDIA_DIR, exist_ok=True)
+    ffmpeg_bin = shutil.which("ffmpeg") or "/usr/bin/ffmpeg" or "ffmpeg"
+    fast_ci = os.environ.get("AMS_FAST_PIL_RENDER") == "1"
+    scale_flags = "fast_bilinear" if fast_ci else "lanczos"
+    x264_preset = "ultrafast" if fast_ci else "veryfast"
+
+    img_out = os.path.join(MEDIA_DIR, spec["image_filename"])
+    seg_out = os.path.join(MEDIA_DIR, spec["segment_filename"])
+    start_t, end_t, kf_t = _compute_spec_window(spec, src_dur, time_scale)
+    seg_dur = max(0.5, end_t - start_t)
+
+    if extract_image and (effective_force or not os.path.exists(img_out) or os.path.getsize(img_out) < 1024):
+        cmd_img = [
+            ffmpeg_bin,
+            "-y",
+            "-v",
+            "error",
+            "-ss",
+            f"{kf_t:.2f}",
+            "-i",
+            src_video,
+            "-frames:v",
+            "1",
+            "-vf",
+            f"scale=1920:1080:flags={scale_flags},setsar=1",
+            img_out,
+        ]
+        subprocess.run(cmd_img, check=False)
+        if not os.path.exists(img_out) or os.path.getsize(img_out) < 1024:
+            cmd_img_fb = [
+                ffmpeg_bin,
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                src_video,
+                "-ss",
+                f"{kf_t:.2f}",
+                "-frames:v",
+                "1",
+                "-vf",
+                f"scale=1920:1080:flags={scale_flags},setsar=1",
+                img_out,
+            ]
+            subprocess.run(cmd_img_fb, check=False)
+
+    if extract_segment and (effective_force or not os.path.exists(seg_out) or os.path.getsize(seg_out) < 4096):
+        cmd_seg = [
+            ffmpeg_bin,
+            "-y",
+            "-v",
+            "error",
+            "-ss",
+            f"{start_t:.2f}",
+            "-i",
+            src_video,
+            "-t",
+            f"{seg_dur:.2f}",
+            "-vf",
+            f"scale=1920:1080:flags={scale_flags},setsar=1,fps=30",
+            "-c:v",
+            "libx264",
+            "-preset",
+            x264_preset,
+            "-crf",
+            "18" if fast_ci else "16",
+            "-pix_fmt",
+            "yuv420p",
+            "-an",
+            "-movflags",
+            "+faststart",
+            seg_out,
+        ]
+        subprocess.run(cmd_seg, check=False)
+        if not os.path.exists(seg_out) or os.path.getsize(seg_out) < 4096:
+            cmd_seg_fb = [
+                ffmpeg_bin,
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                src_video,
+                "-ss",
+                f"{start_t:.2f}",
+                "-to",
+                f"{end_t:.2f}",
+                "-vf",
+                f"scale=1920:1080:flags={scale_flags},setsar=1,fps=30",
+                "-c:v",
+                "libx264",
+                "-preset",
+                x264_preset,
+                "-crf",
+                "18" if fast_ci else "16",
+                "-pix_fmt",
+                "yuv420p",
+                "-an",
+                "-movflags",
+                "+faststart",
+                seg_out,
+            ]
+            subprocess.run(cmd_seg_fb, check=False)
+
+    return img_out, seg_out
+
+
+def _build_spec_catalog_entries(spec: Dict[str, Any], img_out: str, seg_out: str) -> tuple[Dict[str, Any], Dict[str, Any]]:
+    """Builds canonical (image_entry, segment_entry) dicts for a spec."""
+    dur = round(float(spec["end_sec"]) - float(spec["start_sec"]), 2)
+    img_size_kb = round(os.path.getsize(img_out) / 1024, 1) if os.path.exists(img_out) else 0.0
+    seg_size_kb = round(os.path.getsize(seg_out) / 1024, 1) if os.path.exists(seg_out) else 0.0
+
+    img_entry = {
+        "id": spec["asset_id"],
+        "beat_index": spec["beat_index"],
+        "title": spec["title"],
+        "category": spec["category"],
+        "source_video": spec["source_video"],
+        "source_label": spec["source_label"],
+        "type": "image",
+        "file_path": f"/media/{spec['image_filename']}",
+        "image_url": f"/media/{spec['image_filename']}",
+        "paired_segment_id": spec["segment_id"],
+        "paired_video_url": f"/media/{spec['segment_filename']}",
+        "thumbnail": f"/media/{spec['image_filename']}",
+        "dimensions": "1920x1080",
+        "size_kb": img_size_kb,
+        "prompt": spec["prompt"],
+        "reusable": True,
+    }
+    seg_entry = {
+        "id": spec["segment_id"],
+        "beat_index": spec["beat_index"],
+        "title": spec["title"],
+        "category": spec["category"],
+        "source_video": spec["source_video"],
+        "source_label": spec["source_label"],
+        "type": "video",
+        "file_path": f"/media/{spec['segment_filename']}",
+        "video_url": f"/media/{spec['segment_filename']}",
+        "paired_asset_id": spec["asset_id"],
+        "thumbnail": f"/media/{spec['image_filename']}",
+        "duration": f"{dur:.2f}s",
+        "duration_sec": dur,
+        "resolution": "1920x1080",
+        "fps": 30,
+        "size_kb": seg_size_kb,
+        "prompt": spec["prompt"],
+        "description": f"{spec['source_label']} ({spec['start_sec']:.2f}s–{spec['end_sec']:.2f}s)",
+        "reusable": True,
+    }
+    return img_entry, seg_entry
+
+
+def _group_time_scale(src_video: str, specs: List[Dict[str, Any]]) -> tuple[float, float]:
+    """Returns (src_dur, time_scale) for a source video and its spec list."""
+    src_dur = _probe_video_duration_sec(src_video)
+    max_spec_end = max((float(s["end_sec"]) for s in specs), default=0.0)
+    time_scale = (
+        min(1.0, (src_dur - 0.15) / max_spec_end)
+        if (src_dur > 1.0 and max_spec_end > 0.0 and src_dur < max_spec_end)
+        else 1.0
+    )
+    return src_dur, time_scale
+
+
 def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[str, Any]:
     """
     Extracts 1920x1080 PNG keyframes and 1920x1080 @ 30 FPS MP4 segments from both
@@ -431,7 +618,6 @@ def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[
     Native v8 `studio_gen_beat_1..6.mp4` masters are preserved on `force=True` unless missing.
     """
     os.makedirs(MEDIA_DIR, exist_ok=True)
-    ffmpeg_bin = shutil.which("ffmpeg") or "/usr/bin/ffmpeg" or "ffmpeg"
 
     v1_src = _resolve_video_1_source_path()
     v2_orig_src = _resolve_video_2_orig_source_path()
@@ -450,117 +636,20 @@ def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[
         if not os.path.exists(src_video):
             continue
         effective_force = bool(force and allow_force_overwrite)
-        src_dur = _probe_video_duration_sec(src_video)
-        max_spec_end = max((float(s["end_sec"]) for s in specs), default=0.0)
-        time_scale = (
-            min(1.0, (src_dur - 0.15) / max_spec_end)
-            if (src_dur > 1.0 and max_spec_end > 0.0 and src_dur < max_spec_end)
-            else 1.0
-        )
+        src_dur, time_scale = _group_time_scale(src_video, specs)
         for spec in specs:
-            img_out = os.path.join(MEDIA_DIR, spec["image_filename"])
-            seg_out = os.path.join(MEDIA_DIR, spec["segment_filename"])
-            start_t = float(spec["start_sec"]) * time_scale
-            end_t = max(start_t + 0.5, float(spec["end_sec"]) * time_scale)
-            if src_dur > 0.5:
-                end_t = min(end_t, max(0.5, src_dur - 0.05))
-                start_t = min(start_t, max(0.0, end_t - 0.5))
-            kf_t = min(max(start_t, float(spec["keyframe_sec"]) * time_scale), max(0.0, end_t - 0.05))
-            dur = round(float(spec["end_sec"]) - float(spec["start_sec"]), 2)
-
-            if (effective_force or not os.path.exists(img_out) or os.path.getsize(img_out) < 1024):
-                cmd_img = [
-                    ffmpeg_bin,
-                    "-y",
-                    "-v",
-                    "error",
-                    "-i",
-                    src_video,
-                    "-ss",
-                    f"{kf_t:.2f}",
-                    "-frames:v",
-                    "1",
-                    "-vf",
-                    "scale=1920:1080:flags=lanczos,setsar=1",
-                    img_out,
-                ]
-                subprocess.run(cmd_img, check=False)
-
-            if (effective_force or not os.path.exists(seg_out) or os.path.getsize(seg_out) < 4096):
-                cmd_seg = [
-                    ffmpeg_bin,
-                    "-y",
-                    "-v",
-                    "error",
-                    "-i",
-                    src_video,
-                    "-ss",
-                    f"{start_t:.2f}",
-                    "-to",
-                    f"{end_t:.2f}",
-                    "-vf",
-                    "scale=1920:1080:flags=lanczos,setsar=1,fps=30",
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "fast",
-                    "-crf",
-                    "16",
-                    "-pix_fmt",
-                    "yuv420p",
-                    "-an",
-                    "-movflags",
-                    "+faststart",
-                    seg_out,
-                ]
-                subprocess.run(cmd_seg, check=False)
-
-            img_size_kb = round(os.path.getsize(img_out) / 1024, 1) if os.path.exists(img_out) else 0.0
-            seg_size_kb = round(os.path.getsize(seg_out) / 1024, 1) if os.path.exists(seg_out) else 0.0
-
-            extracted_images.append(
-                {
-                    "id": spec["asset_id"],
-                    "beat_index": spec["beat_index"],
-                    "title": spec["title"],
-                    "category": spec["category"],
-                    "source_video": spec["source_video"],
-                    "source_label": spec["source_label"],
-                    "type": "image",
-                    "file_path": f"/media/{spec['image_filename']}",
-                    "image_url": f"/media/{spec['image_filename']}",
-                    "paired_segment_id": spec["segment_id"],
-                    "paired_video_url": f"/media/{spec['segment_filename']}",
-                    "thumbnail": f"/media/{spec['image_filename']}",
-                    "dimensions": "1920x1080",
-                    "size_kb": img_size_kb,
-                    "prompt": spec["prompt"],
-                    "reusable": True,
-                }
+            img_out, seg_out = _extract_spec_files(
+                src_video=src_video,
+                spec=spec,
+                src_dur=src_dur,
+                time_scale=time_scale,
+                effective_force=effective_force,
+                extract_image=True,
+                extract_segment=True,
             )
-            extracted_segments.append(
-                {
-                    "id": spec["segment_id"],
-                    "beat_index": spec["beat_index"],
-                    "title": spec["title"],
-                    "category": spec["category"],
-                    "source_video": spec["source_video"],
-                    "source_label": spec["source_label"],
-                    "type": "video",
-                    "file_path": f"/media/{spec['segment_filename']}",
-                    "video_url": f"/media/{spec['segment_filename']}",
-                    "paired_asset_id": spec["asset_id"],
-                    "thumbnail": f"/media/{spec['image_filename']}",
-                    "duration": f"{dur:.2f}s",
-                    "duration_sec": dur,
-                    "resolution": "1920x1080",
-                    "fps": 30,
-                    "size_kb": seg_size_kb,
-                    "prompt": spec["prompt"],
-                    "description": f"{spec['source_label']} ({spec['start_sec']:.2f}s–{spec['end_sec']:.2f}s)",
-                    "reusable": True,
-                }
-            )
+            img_entry, seg_entry = _build_spec_catalog_entries(spec, img_out, seg_out)
+            extracted_images.append(img_entry)
+            extracted_segments.append(seg_entry)
 
     # Also append existing previous-campaign reusable assets (WooCommerce & Coderick AI) if present on disk
     for spec in PREVIOUS_CAMPAIGN_SPECS:
@@ -648,6 +737,24 @@ def extract_reusable_assets_from_siteground_videos(force: bool = False) -> Dict[
     }
 
 
+def _normalize_source_video_alias(source_video: str) -> str:
+    """Normalizes friendly source_video aliases to canonical spec group names."""
+    src_norm = source_video.lower().strip()
+    if src_norm in ("sg_video_1", "video_1", "reference_graphics", "reuse_sg_video_1", "sg_video_1_reference_graphics"):
+        return "sg_video_1_reference_graphics"
+    if src_norm in ("sg_video_2_orig", "video_2_orig", "reuse_sg_video_2_orig", "sg_video_2_original"):
+        return "sg_video_2_original"
+    if src_norm in ("sg_video_2", "sg_video_2_revamped", "reuse_sg_video_2_revamped", "sg_video_2_revamped_tech"):
+        return "sg_video_2_revamped_tech"
+    if "woo" in src_norm:
+        return "previous_campaigns_woocommerce"
+    if "agency" in src_norm or "coderick" in src_norm:
+        return "previous_campaigns_coderick"
+    if "security" in src_norm or "shield" in src_norm:
+        return "previous_campaigns_security"
+    return source_video
+
+
 def resolve_reusable_asset_or_segment(
     identifier: Optional[str] = None,
     beat_index: Optional[int] = None,
@@ -656,50 +763,122 @@ def resolve_reusable_asset_or_segment(
 ) -> Optional[Dict[str, Any]]:
     """
     Looks up a reusable image asset or video segment by ID, URL/filename, or (source_video, beat_index).
+    Extracts ONLY the matched asset on demand so single-clip / stitch lookups on a pristine checkout
+    never block extracting unrelated videos.
     """
-    catalog = extract_reusable_assets_from_siteground_videos(force=False)
-    pool = catalog["segments"] if want_video else catalog["images"]
+    source_groups = [
+        (_resolve_video_1_source_path, SG_VIDEO_1_SPECS),
+        (_resolve_video_2_orig_source_path, SG_VIDEO_2_ORIG_SPECS),
+        (_resolve_video_2_revamped_source_path, SG_VIDEO_2_REVAMPED_SPECS),
+    ]
+
+    def _materialize(src_resolver, specs: List[Dict[str, Any]], spec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        src_video = src_resolver()
+        if not os.path.exists(src_video):
+            return None
+        target_path = os.path.join(MEDIA_DIR, spec["segment_filename"] if want_video else spec["image_filename"])
+        min_bytes = 4096 if want_video else 1024
+        if not os.path.exists(target_path) or os.path.getsize(target_path) < min_bytes:
+            src_dur, time_scale = _group_time_scale(src_video, specs)
+            img_out, seg_out = _extract_spec_files(
+                src_video=src_video,
+                spec=spec,
+                src_dur=src_dur,
+                time_scale=time_scale,
+                effective_force=False,
+                extract_image=not want_video,
+                extract_segment=want_video,
+            )
+        else:
+            img_out = os.path.join(MEDIA_DIR, spec["image_filename"])
+            seg_out = os.path.join(MEDIA_DIR, spec["segment_filename"])
+        img_entry, seg_entry = _build_spec_catalog_entries(spec, img_out, seg_out)
+        return seg_entry if want_video else img_entry
+
+    def _materialize_prev(spec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        img_p = os.path.join(MEDIA_DIR, spec["image_filename"])
+        seg_p = os.path.join(MEDIA_DIR, spec["segment_filename"])
+        if want_video and os.path.exists(seg_p):
+            return {
+                "id": spec["segment_id"],
+                "beat_index": spec["beat_index"],
+                "title": spec["title"],
+                "category": spec["category"],
+                "source_video": spec["source_video"],
+                "source_label": spec["source_label"],
+                "type": "video",
+                "file_path": f"/media/{spec['segment_filename']}",
+                "video_url": f"/media/{spec['segment_filename']}",
+                "paired_asset_id": spec["asset_id"],
+                "thumbnail": f"/media/{spec['image_filename']}",
+                "duration": "4.50s",
+                "duration_sec": 4.5,
+                "resolution": "1920x1080",
+                "fps": 30,
+                "size_kb": round(os.path.getsize(seg_p) / 1024, 1),
+                "prompt": spec["prompt"],
+                "description": spec["source_label"],
+                "reusable": True,
+            }
+        if not want_video and os.path.exists(img_p):
+            return {
+                "id": spec["asset_id"],
+                "beat_index": spec["beat_index"],
+                "title": spec["title"],
+                "category": spec["category"],
+                "source_video": spec["source_video"],
+                "source_label": spec["source_label"],
+                "type": "image",
+                "file_path": f"/media/{spec['image_filename']}",
+                "image_url": f"/media/{spec['image_filename']}",
+                "paired_segment_id": spec["segment_id"],
+                "paired_video_url": f"/media/{spec['segment_filename']}",
+                "thumbnail": f"/media/{spec['image_filename']}",
+                "dimensions": "1920x1080",
+                "size_kb": round(os.path.getsize(img_p) / 1024, 1),
+                "prompt": spec["prompt"],
+                "reusable": True,
+            }
+        return None
 
     if identifier:
         clean_id = os.path.basename(str(identifier).split("?")[0]).strip()
-        for item in pool:
+        for src_resolver, specs in source_groups:
+            for spec in specs:
+                id_matches = (
+                    spec["segment_id"] == identifier
+                    or spec["segment_id"] == clean_id
+                    or spec["asset_id"] == identifier
+                    or spec["asset_id"] == clean_id
+                    or spec["segment_filename"] == clean_id
+                    or spec["image_filename"] == clean_id
+                )
+                if id_matches:
+                    return _materialize(src_resolver, specs, spec)
+        for spec in PREVIOUS_CAMPAIGN_SPECS:
             if (
-                item["id"] == identifier
-                or item["id"] == clean_id
-                or os.path.basename(item["file_path"]) == clean_id
-                or item.get("paired_asset_id") == identifier
-                or item.get("paired_segment_id") == identifier
+                spec["segment_id"] == identifier
+                or spec["segment_id"] == clean_id
+                or spec["asset_id"] == identifier
+                or spec["asset_id"] == clean_id
+                or spec["segment_filename"] == clean_id
+                or spec["image_filename"] == clean_id
             ):
-                return item
-        # Also allow matching by image filename when want_video=True (auto-resolve paired segment!)
-        if want_video:
-            for img_item in catalog["images"]:
-                if os.path.basename(img_item["file_path"]) == clean_id or img_item["id"] == identifier:
-                    paired_seg_id = img_item.get("paired_segment_id")
-                    for seg in catalog["segments"]:
-                        if seg["id"] == paired_seg_id:
-                            return seg
+                res = _materialize_prev(spec)
+                if res:
+                    return res
 
     if source_video:
-        src_norm = source_video.lower().strip()
-        if src_norm in ("sg_video_1", "video_1", "reference_graphics", "reuse_sg_video_1", "sg_video_1_reference_graphics"):
-            target_src = "sg_video_1_reference_graphics"
-        elif src_norm in ("sg_video_2_orig", "video_2_orig", "reuse_sg_video_2_orig", "sg_video_2_original"):
-            target_src = "sg_video_2_original"
-        elif src_norm in ("sg_video_2", "sg_video_2_revamped", "reuse_sg_video_2_revamped", "sg_video_2_revamped_tech"):
-            target_src = "sg_video_2_revamped_tech"
-        elif "woo" in src_norm:
-            target_src = "previous_campaigns_woocommerce"
-        elif "agency" in src_norm or "coderick" in src_norm:
-            target_src = "previous_campaigns_coderick"
-        elif "security" in src_norm or "shield" in src_norm:
-            target_src = "previous_campaigns_security"
-        else:
-            target_src = source_video
-
+        target_src = _normalize_source_video_alias(source_video)
         b_idx = max(1, min(6, int(beat_index or 1)))
-        for item in pool:
-            if item["source_video"] == target_src and int(item["beat_index"]) == b_idx:
-                return item
+        for src_resolver, specs in source_groups:
+            for spec in specs:
+                if spec["source_video"] == target_src and int(spec["beat_index"]) == b_idx:
+                    return _materialize(src_resolver, specs, spec)
+        for spec in PREVIOUS_CAMPAIGN_SPECS:
+            if spec["source_video"] == target_src and int(spec["beat_index"]) == b_idx:
+                res = _materialize_prev(spec)
+                if res:
+                    return res
 
     return None

@@ -2291,6 +2291,7 @@ async def stitch_videos(request: Request):
         os.makedirs(media_dir, exist_ok=True)
         ffmpeg_bin = shutil.which("ffmpeg") or "/usr/bin/ffmpeg" or "ffmpeg"
         ffprobe_bin = shutil.which("ffprobe") or "/usr/bin/ffprobe" or "ffprobe"
+        from fastapi.concurrency import run_in_threadpool
         from app.siteground_reusable_assets import resolve_reusable_asset_or_segment
 
         clip_paths = []
@@ -2313,14 +2314,20 @@ async def stitch_videos(request: Request):
                     resolved_path = cand
                     break
             if not resolved_path and url_str:
-                reused_seg = resolve_reusable_asset_or_segment(identifier=url_str, beat_index=idx_item, want_video=True)
+                reused_seg = await run_in_threadpool(
+                    resolve_reusable_asset_or_segment,
+                    identifier=url_str,
+                    beat_index=idx_item,
+                    want_video=True,
+                )
                 if reused_seg:
                     seg_bn = os.path.basename(reused_seg["video_url"])
                     cand_seg = os.path.join(media_dir, seg_bn)
                     if os.path.exists(cand_seg):
                         resolved_path = cand_seg
                         bn = seg_bn
-                        item_mode = "reuse_existing"
+                        if seg_bn.startswith(("sg_ref_seg_", "sg_v2_orig_seg_")) or item_mode not in ("generate_new", "generate"):
+                            item_mode = "reuse_existing"
             if resolved_path:
                 is_reused_clip = (
                     item_mode in ("reuse_existing", "reuse")
@@ -2342,6 +2349,30 @@ async def stitch_videos(request: Request):
                         ),
                     }
                 )
+        if not clip_paths:
+            for fallback_beat in range(1, min(6, max(1, len(raw_scenes))) + 1):
+                fb_seg = await run_in_threadpool(
+                    resolve_reusable_asset_or_segment,
+                    beat_index=fallback_beat,
+                    source_video="sg_video_2_revamped_tech",
+                    want_video=True,
+                )
+                if fb_seg:
+                    fb_bn = os.path.basename(fb_seg["video_url"])
+                    fb_path = os.path.join(media_dir, fb_bn)
+                    if os.path.exists(fb_path):
+                        clip_paths.append(fb_path)
+                        clip_provenance.append(
+                            {
+                                "slot": fallback_beat,
+                                "beat_index": fallback_beat,
+                                "filename": fb_bn,
+                                "video_url": f"/media/{fb_bn}",
+                                "mode": "generate_new",
+                                "asset_mode": "generate_new",
+                                "source": "studio_generated_or_revamped",
+                            }
+                        )
         if clip_paths:
             master_filename = os.path.basename(custom_out_fn) if custom_out_fn else "sg_v2_stitched_master_1080p.mp4"
             media_master = os.path.join(media_dir, master_filename)
@@ -2433,6 +2464,10 @@ async def stitch_videos(request: Request):
                 and any(abs(float(sd) - float(cd)) > 0.034 for sd, cd in zip(slot_durs, clip_durs))
             )
 
+            fast_ci_render = os.environ.get("AMS_FAST_PIL_RENDER") == "1"
+            x264_preset = "ultrafast" if fast_ci_render else "fast"
+            scale_flags = "fast_bilinear" if fast_ci_render else "lanczos"
+
             if needs_elastic_beat_sync:
                 # Per-beat elastic transition sync: time-scale each 30 FPS beat clip smoothly (`0` frozen tpad frames)
                 # so every visual transition lands strictly inside the silent inter-beat gap AFTER the beat's voiceover completes.
@@ -2448,7 +2483,7 @@ async def stitch_videos(request: Request):
                     cmd_inputs.extend(["-i", cp_item])
                     fc_parts.append(
                         f"[{idx_c}:v]setpts={pts_ratio:.6f}*(PTS-STARTPTS),fps=30,"
-                        f"scale=1920:1080:flags=lanczos,setsar=1,trim=duration={s_f:.4f},setpts=PTS-STARTPTS[v{idx_c}]"
+                        f"scale=1920:1080:flags={scale_flags},setsar=1,trim=duration={s_f:.4f},setpts=PTS-STARTPTS[v{idx_c}]"
                     )
                     v_labels.append(f"[v{idx_c}]")
                 aud_in_idx = len(clip_paths)
@@ -2463,16 +2498,16 @@ async def stitch_videos(request: Request):
                     *cmd_inputs,
                     "-filter_complex", ";".join(fc_parts),
                     "-map", "[vout]", "-map", "[aout]",
-                    "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-r", "30", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", x264_preset, "-crf", "17", "-r", "30", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
                     "-t", f"{target_dur_sec:.4f}", "-movflags", "+faststart", media_master,
                 ]
                 stitch_engine_label = "FFmpeg 1080p 30.0 FPS Transition-Synced Elastic BeatMux + 48kHz Stereo Master"
             else:
-                vf_chain = "scale=1920:1080:flags=lanczos,setsar=1,fps=30"
+                vf_chain = f"scale=1920:1080:flags={scale_flags},setsar=1,fps=30"
                 if v_dur_total + 0.03 < a_dur:
                     pad_v_sec = max(0.05, a_dur - v_dur_total + 0.05)
-                    vf_chain = f"scale=1920:1080:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration={pad_v_sec:.3f}"
+                    vf_chain = f"scale=1920:1080:flags={scale_flags},setsar=1,fps=30,tpad=stop_mode=clone:stop_duration={pad_v_sec:.3f}"
                     target_dur_sec = a_dur
                 else:
                     target_dur_sec = v_dur_total
@@ -2485,12 +2520,11 @@ async def stitch_videos(request: Request):
                     "-map", "0:v:0", "-map", "1:a:0",
                     "-vf", vf_chain,
                     "-af", af_chain,
-                    "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-r", "30", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", x264_preset, "-crf", "17", "-r", "30", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
                     "-t", f"{target_dur_sec:.3f}", "-movflags", "+faststart", media_master
                 ]
                 stitch_engine_label = "FFmpeg 1080p 30.0 FPS Lossless Beat Concatenator + 48kHz Stereo Master Muxer"
-            from fastapi.concurrency import run_in_threadpool
             await run_in_threadpool(subprocess.run, cmd_1080p, check=True)
             nb_frames = int(round(target_dur_sec * 30.0))
             dur_val = target_dur_sec
