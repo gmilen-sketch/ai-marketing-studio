@@ -567,10 +567,11 @@ async def run_all_lifecycle_user_journeys():
         await page.locator("#btn-produce-sg-ref-video").click(force=True)
 
         await page.wait_for_function(
-            "() => (document.getElementById('sg-sample-producer-status')?.textContent || '').includes('/media/sg_produced_reference_graphics_16x9.mp4')",
+            "() => { const t = document.getElementById('sg-sample-producer-status')?.textContent || ''; return t.includes('/media/sg_produced_reference_graphics_16x9.mp4') || t.includes('Producer error:'); }",
             timeout=300000
         )
         prod_status_1 = await page.locator("#sg-sample-producer-status").inner_text()
+        assert "Producer error:" not in prod_status_1, f"SiteGround Video 1 producer failed: {prod_status_1}"
         prod_src_1 = await page.locator("#sg-produced-sample-video-player").get_attribute("data-src")
         assert prod_src_1 == "/media/sg_produced_reference_graphics_16x9.mp4", f"Unexpected produced video src: {prod_src_1}"
         assert "100%" in prod_status_1 and "21/21" in prod_status_1, f"Expected 100% (21/21) BAS compliance, got: {prod_status_1}"
@@ -589,10 +590,11 @@ async def run_all_lifecycle_user_journeys():
         await page.locator("#btn-produce-sg-revamp-video").click(force=True)
 
         await page.wait_for_function(
-            "() => (document.getElementById('sg-sample-producer-status')?.textContent || '').includes('/media/sg_produced_revamped_tech_16x9.mp4')",
+            "() => { const t = document.getElementById('sg-sample-producer-status')?.textContent || ''; return t.includes('/media/sg_produced_revamped_tech_16x9.mp4') || t.includes('Producer error:'); }",
             timeout=300000
         )
         prod_status_2 = await page.locator("#sg-sample-producer-status").inner_text()
+        assert "Producer error:" not in prod_status_2, f"SiteGround Video 2 producer failed: {prod_status_2}"
         prod_src_2 = await page.locator("#sg-produced-sample-video-player").get_attribute("data-src")
         assert prod_src_2 == "/media/sg_produced_revamped_tech_16x9.mp4", f"Unexpected produced video src: {prod_src_2}"
         assert "100%" in prod_status_2 and "21/21" in prod_status_2, f"Expected 100% (21/21) BAS compliance, got: {prod_status_2}"
