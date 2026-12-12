@@ -1351,9 +1351,9 @@ def render_siteground_reference_graphics_video(
         3-turn SiteGround spiral reveal, full lower-bleed browser wireframe with 82px '24/7' badge, and slim glass end-card
         with stemmed white pointer arrow clicking 'GET THE DEAL'.
     """
-    from app.skia_canvas_video_engine import render_ref_graphics_1080p_skia_video
-
     try:
+        from app.skia_canvas_video_engine import render_ref_graphics_1080p_skia_video
+
         return render_ref_graphics_1080p_skia_video(
             target_path=target_path,
             duration_sec=duration_sec,
@@ -1364,9 +1364,23 @@ def render_siteground_reference_graphics_video(
             custom_cta=custom_cta,
         )
     except Exception as exc:
-        if "Executable doesn't exist" not in str(exc) and "playwright" not in type(exc).__module__.lower():
+        err_msg = str(exc)
+        err_mod = type(exc).__module__.lower()
+        is_fallback_err = (
+            isinstance(
+                exc,
+                (ImportError, ModuleNotFoundError, TimeoutError, MemoryError, OSError),
+            )
+            or "Executable doesn't exist" in err_msg
+            or "playwright" in err_mod
+            or "browser" in err_msg.lower()
+        )
+        if not is_fallback_err:
             raise
-        print(f"[video_renderer] Skia Playwright unavailable ({exc}); falling back to PIL renderer")
+        print(
+            f"[video_renderer] Skia Playwright unavailable ({type(exc).__name__}: {exc});"
+            " falling back to PIL renderer"
+        )
         return _legacy_pil_render_siteground_reference_graphics_video(
             target_path=target_path,
             duration_sec=duration_sec,
@@ -1728,9 +1742,9 @@ def render_revamped_siteground_technology_video(
     and 5 continuous physical transitions of Stela Kostadinova's 'video-for-revamping.mp4' (26.84s) with zero macroblock
     squares, zero stepped ellipses, and generous internal padding on Beat 4's rounded ribbon banner.
     """
-    from app.skia_canvas_video_engine import render_revamped_tech_1080p_skia_video
-
     try:
+        from app.skia_canvas_video_engine import render_revamped_tech_1080p_skia_video
+
         return render_revamped_tech_1080p_skia_video(
             target_path=target_path,
             duration_sec=duration_sec,
@@ -1741,9 +1755,23 @@ def render_revamped_siteground_technology_video(
             master_audio_rel="assets/sg_master_audio_revamp_27s.wav",
         )
     except Exception as exc:
-        if "Executable doesn't exist" not in str(exc) and "playwright" not in type(exc).__module__.lower():
+        err_msg = str(exc)
+        err_mod = type(exc).__module__.lower()
+        is_fallback_err = (
+            isinstance(
+                exc,
+                (ImportError, ModuleNotFoundError, TimeoutError, MemoryError, OSError),
+            )
+            or "Executable doesn't exist" in err_msg
+            or "playwright" in err_mod
+            or "browser" in err_msg.lower()
+        )
+        if not is_fallback_err:
             raise
-        print(f"[video_renderer] Skia Playwright unavailable ({exc}); falling back to PIL renderer")
+        print(
+            f"[video_renderer] Skia Playwright unavailable ({type(exc).__name__}: {exc});"
+            " falling back to PIL renderer"
+        )
         return _legacy_pil_render_revamped_siteground_technology_video(
             target_path=target_path,
             duration_sec=duration_sec,

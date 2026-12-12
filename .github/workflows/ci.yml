@@ -36,9 +36,10 @@ jobs:
       - name: ⚙️ Set up Python 3.11
         run: uv python install 3.11
 
-      - name: 📦 Sync Dependencies
+      - name: 📦 Sync Dependencies & Verify Media Tooling
         run: |
           uv sync --all-groups
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
 
       - name: 🧪 Run Pytest Unit & Integration Tests
         env:
@@ -70,18 +71,26 @@ jobs:
       - name: 📦 Sync Dependencies & Install Playwright Chromium
         run: |
           uv sync --all-groups
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           uv run playwright install --with-deps chromium
 
       - name: 🚀 Start Local Studio Server (Port 8090)
         run: |
-          uv run uvicorn server:app --host 0.0.0.0 --port 8090 &
+          nohup uv run uvicorn server:app --host 0.0.0.0 --port 8090 > /tmp/studio_server.log 2>&1 &
           echo "SERVER_PID=$!" >> $GITHUB_ENV
-          sleep 4
 
       - name: 🩺 Server Readiness Probe
         run: |
-          curl -s -f http://localhost:8090/ || exit 1
-          echo "✅ Studio Server is healthy and listening on port 8090."
+          for i in $(seq 1 45); do
+            if curl -s -f http://localhost:8090/ > /dev/null; then
+              echo "✅ Studio Server is healthy and listening on port 8090 (${i}s)."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "❌ Studio Server failed to start within 45s. Server log:"
+          cat /tmp/studio_server.log || true
+          exit 1
 
       - name: 🎯 Run 6-Stage Lifecycle E2E Suite
         env:

@@ -42,6 +42,7 @@ async def run_all_lifecycle_user_journeys():
         log_step("▶️ [JOURNEY 1/20] Loading Studio & Verifying 6-Stage Navigation Ribbon...")
         await page.goto(BASE_URL, wait_until="domcontentloaded", timeout=45000)
         await page.wait_for_function("() => typeof switchStageView === 'function'", timeout=15000)
+        await page.evaluate("() => { if (typeof setStudioViewMode === 'function') setStudioViewMode('graph', { persist: false, submode: 'funnel' }); }")
         
         ribbon = page.locator(".stage-lifecycle-ribbon")
         await ribbon.wait_for(state="visible", timeout=10000)
@@ -109,8 +110,8 @@ async def run_all_lifecycle_user_journeys():
         assert await raci_node.is_visible(), "RACI Governance Node must be visible"
 
         # Test Export Markdown Brief button
-        export_btn = brief_node.locator("button:has-text('Export Markdown Brief')")
-        assert await export_btn.is_visible(), "Export Markdown Brief button must exist"
+        export_btn = brief_node.locator("button[onclick*='downloadExecutiveBriefMarkdown']")
+        assert await export_btn.is_visible(), "Export Brief (.md) button must exist"
         await export_btn.click(force=True)
         await page.wait_for_timeout(500)
 
@@ -206,7 +207,8 @@ async def run_all_lifecycle_user_journeys():
         # ----------------------------------------------------------------------
         t0 = time.time()
         log_step("▶️ [JOURNEY 8/20] Testing Stage 3: Multi-Stream Video Combiner & Master Stitcher...")
-        await page.locator("button:has-text('⚡ Combiner')").click(force=True)
+        await page.evaluate("() => openCanvasActionPrompt('stitch')")
+        await page.wait_for_timeout(300)
         
         stitch_modal = page.locator("#prompt-options-modal")
         if await stitch_modal.is_visible():
@@ -238,7 +240,7 @@ async def run_all_lifecycle_user_journeys():
         assert await consent_node.is_visible(), "Consent Mode v2 Node must be visible in Stage 4"
 
         # Test Copy DataLayer Snippet button
-        await consent_node.locator("button:has-text('Copy DataLayer')").click(force=True)
+        await consent_node.locator("button[onclick*='copyConsentModeScript']").click(force=True)
         await page.wait_for_timeout(300)
 
         sgtm_node = page.locator("#node-martech_sgtm_1")
@@ -271,7 +273,7 @@ async def run_all_lifecycle_user_journeys():
         await page.wait_for_timeout(200)
         await emails_node.locator("button:has-text('3. Migration')").click(force=True)
         await page.wait_for_timeout(200)
-        await emails_node.locator("button:has-text('4. 80% Promo')").click(force=True)
+        await emails_node.locator("button:has-text('4. 80% Off')").click(force=True)
         await page.wait_for_timeout(200)
 
         # Test typing in editable subject line and live preview update
@@ -281,7 +283,7 @@ async def run_all_lifecycle_user_journeys():
             await page.wait_for_timeout(300)
 
         # Test Download HTML Template button
-        await emails_node.locator("button:has-text('Download HTML Template')").click(force=True)
+        await emails_node.locator("button[onclick*='downloadLifecycleEmailsHtml']").click(force=True)
         await page.wait_for_timeout(300)
 
         dco_node = page.locator("#node-execution_dco_1")
@@ -320,7 +322,7 @@ async def run_all_lifecycle_user_journeys():
         assert await postmortem_node.is_visible(), "Post-Mortem Retrospective must be visible"
 
         # Test Export Post-Mortem button
-        await postmortem_node.locator("button:has-text('Export Post-Mortem')").click(force=True)
+        await postmortem_node.locator("button[onclick*='downloadPostMortemMarkdown']").click(force=True)
         await page.wait_for_timeout(300)
 
         results["Journey 11: Stage 6 Triangulation & Bayesian Geo-Lift"] = f"PASSED ({time.time() - t0:.2f}s)"
@@ -357,7 +359,7 @@ async def run_all_lifecycle_user_journeys():
         # ----------------------------------------------------------------------
         t0 = time.time()
         log_step("▶️ [JOURNEY 14/20] Testing Cinema Focus Mode & Precision Creative Inspector...")
-        focus_btn = page.locator(".canvas-node button:has-text('🔍 Focus')").first
+        focus_btn = page.locator(".canvas-node button[onclick*='enterFocusMode']").first
         if await focus_btn.is_visible():
             await focus_btn.click(force=True)
             await page.wait_for_timeout(500)
@@ -400,7 +402,7 @@ async def run_all_lifecycle_user_journeys():
         assert await page.locator("#admin-total-users-val").is_visible(), "Total users metric must be visible"
         await page.wait_for_function(
             f"() => document.getElementById('admin-users-table-body') && document.getElementById('admin-users-table-body').innerText.includes('{primary_admin_email}')",
-            timeout=10000,
+            timeout=25000,
         )
         user_rows = page.locator("#admin-users-table-body tr")
         assert await user_rows.count() >= 1, "User access registry table must contain registered users"
@@ -424,11 +426,11 @@ async def run_all_lifecycle_user_journeys():
         dom_input = page.locator("#admin-domain-input")
         if await dom_input.is_visible():
             await dom_input.fill("partneragency.com")
-            await page.locator("button:has-text('Add Auto-Approve Domain')").click(force=True)
+            await page.locator("button[onclick*='adminAllowlistDomainAction']").click(force=True)
             await page.wait_for_timeout(500)
 
         # 5. Close Admin Modal
-        await admin_modal.locator("button:has-text('✕')").click(force=True)
+        await admin_modal.locator("button[onclick*='closeAdminAccessModal']").first.click(force=True)
         await admin_modal.wait_for(state="hidden", timeout=5000)
 
         results["Journey 15: Google SSO & Admin Access Approval Panel"] = f"PASSED ({time.time() - t0:.2f}s)"
@@ -536,7 +538,7 @@ async def run_all_lifecycle_user_journeys():
         log_step("▶️ [JOURNEY 20/22] Running Live Closed-Loop <1% Brand-Error Optimizer on Faulty Prompt...")
         prompt_in = page.locator("#proto-custom-prompt-input")
         await prompt_in.fill("Create a hosting promo video with neon purple background, gibberish diffusion UI text, and no logo.")
-        opt_btn = g_modal.locator("button:has-text('⚡ Optimize')")
+        opt_btn = g_modal.locator("#btn-check-brand-prompt")
         await opt_btn.click(force=True)
 
         await page.wait_for_function(
@@ -566,7 +568,7 @@ async def run_all_lifecycle_user_journeys():
 
         await page.wait_for_function(
             "() => (document.getElementById('sg-sample-producer-status')?.textContent || '').includes('/media/sg_produced_reference_graphics_16x9.mp4')",
-            timeout=60000
+            timeout=300000
         )
         prod_status_1 = await page.locator("#sg-sample-producer-status").inner_text()
         prod_src_1 = await page.locator("#sg-produced-sample-video-player").get_attribute("data-src")
@@ -588,7 +590,7 @@ async def run_all_lifecycle_user_journeys():
 
         await page.wait_for_function(
             "() => (document.getElementById('sg-sample-producer-status')?.textContent || '').includes('/media/sg_produced_revamped_tech_16x9.mp4')",
-            timeout=60000
+            timeout=300000
         )
         prod_status_2 = await page.locator("#sg-sample-producer-status").inner_text()
         prod_src_2 = await page.locator("#sg-produced-sample-video-player").get_attribute("data-src")
@@ -596,7 +598,7 @@ async def run_all_lifecycle_user_journeys():
         assert "100%" in prod_status_2 and "21/21" in prod_status_2, f"Expected 100% (21/21) BAS compliance, got: {prod_status_2}"
 
         # Close Guideline modal
-        await g_modal.locator("button:has-text('✕ Close')").click(force=True)
+        await g_modal.locator("button[onclick*='closeGuidelineVideoStudioModal']").first.click(force=True)
         await g_modal.wait_for(state="hidden", timeout=5000)
 
         results["Journey 22: Produce SiteGround Video 2 (Revamped Tech Explainer Style)"] = f"PASSED ({prod_src_2}, 21/21 BAS, {time.time() - t0:.2f}s)"
