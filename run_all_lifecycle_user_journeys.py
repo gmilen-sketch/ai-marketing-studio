@@ -28,7 +28,7 @@ async def run_all_lifecycle_user_journeys():
     results = {}
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-setuid-sandbox"])
+        browser = await p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"])
         context = await browser.new_context(viewport={"width": 1600, "height": 950})
         page = await context.new_page()
 

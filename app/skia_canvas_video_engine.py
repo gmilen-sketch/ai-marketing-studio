@@ -2784,7 +2784,7 @@ def _stream_html_canvas_to_mp4(
     batch_size = 36
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--allow-file-access-from-files", "--no-sandbox"])
+            browser = p.chromium.launch(headless=True, args=["--allow-file-access-from-files", "--no-sandbox", "--disable-dev-shm-usage"])
             page = browser.new_page(viewport={"width": w, "height": h})
             page.goto(f"file://{html_tmp_path}", wait_until="load")
             page.evaluate(

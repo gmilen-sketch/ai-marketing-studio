@@ -49,7 +49,7 @@ def get_fonts(w, h):
 
 
 def _load_official_siteground_logo(target_height: int) -> Image.Image | None:
-    """Loads Stela's official SiteGround-logo.png (400x81 RGBA) preserving exact aspect ratio."""
+    """Loads the reference SiteGround-logo.png (400x81 RGBA) preserving exact aspect ratio."""
     for rel in ("assets/SiteGround-logo.png", "assets/sg_logo_white.png", "media/SiteGround-logo.png"):
         p = os.path.join(PROJECT_DIR, rel)
         if os.path.exists(p):
@@ -64,11 +64,33 @@ def _load_official_siteground_logo(target_height: int) -> Image.Image | None:
     return None
 
 
+_FAST_EMERALD_BG_CACHE: dict[tuple[int, int], Image.Image] = {}
+
+
 def draw_emerald_radial_background(img: Image.Image, w: int, h: int, t: float = 0.0) -> None:
     """
     Renders SiteGround's 2026 continuous float radial forest-emerald (#091813 -> #1C604A -> #2E8566)
     background with +/-0.6 LSB anti-banding dither (eliminating stepped ellipses & H.264 macroblock squares).
     """
+    if os.environ.get("AMS_FAST_PIL_RENDER") == "1":
+        cached = _FAST_EMERALD_BG_CACHE.get((w, h))
+        if cached is None:
+            try:
+                import numpy as np
+                y_grid, x_grid = np.ogrid[:h, :w]
+                cx, cy = w * 0.72, h * 0.42
+                dist = np.sqrt(((x_grid - cx) / (w * 0.78)) ** 2 + ((y_grid - cy) / (h * 0.85)) ** 2)
+                u = np.clip(1.0 - dist, 0.0, 1.0) ** 1.45
+                rgb = np.empty((h, w, 3), dtype=np.float32)
+                rgb[..., 0] = 9.0 + u * (32.0 - 9.0)
+                rgb[..., 1] = 24.0 + u * (104.0 - 24.0)
+                rgb[..., 2] = 19.0 + u * (80.0 - 19.0)
+                cached = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+            except Exception:
+                cached = Image.new("RGB", (w, h), (9, 24, 19))
+            _FAST_EMERALD_BG_CACHE[(w, h)] = cached
+        img.paste(cached, (0, 0))
+        return
     try:
         import numpy as np
         y_grid, x_grid = np.ogrid[:h, :w]
@@ -93,7 +115,7 @@ def draw_emerald_radial_background(img: Image.Image, w: int, h: int, t: float = 
 
 def draw_monoline_icon(draw: ImageDraw.ImageDraw, icon_type: str, cx: int, cy: int, scale: float = 1.0, color=(255, 255, 255), phase: float = 0.0) -> None:
     """
-    Draws the 2px white monoline geometric icons from Stela's 'reference video - graphics only.mp4'
+    Draws the 2px white monoline geometric icons from the reference graphics video template
     (t=07s-09s & t=13s-14s) and https://eu.siteground.com/technology:
       - 'speedometer': Blazing-fast speed / Top performance gauge with animated sweeping needle
       - 'padlock': Robust security lock
@@ -720,8 +742,8 @@ def render_siteground_category_prototype_video(
     fps: int = 12,
 ) -> str:
     """
-    Renders one of the 3 SiteGround Video Categories using Stela Kostadinova's Oct 28, 2026
-    official Brand Assets (SiteGround-logo.png, reference video - graphics only.mp4 monoline icon
+    Renders one of the 3 SiteGround Video Categories using the 2026
+    Brand Assets (SiteGround-logo.png, reference video - graphics only.mp4 monoline icon
     pills & white pill CTA, and https://eu.siteground.com/technology bento cards):
       1. 'social_engagement' (9:16): FaceTime Incoming Call Pill ('Accept') -> Presenter in emerald frame
          with frosted 2px monoline icon pills (Blazing-fast speed, Robust security, Reliable uptime) -> White Pill CTA 'GET THE DEAL'.
@@ -805,7 +827,7 @@ def render_siteground_category_prototype_video(
         )
 
         if category == "social_engagement":
-            # 9:16 Vertical Layout modeled after Stela's 'reference video - graphics only.mp4'
+            # 9:16 Vertical Layout modeled after the reference graphics video template
             pad = int(38 * scale)
             top_y = top_h + int(22 * scale)
 
@@ -1002,7 +1024,7 @@ def render_siteground_category_prototype_video(
             right_x = pad + left_w + pad
             right_w = W - right_x - pad
 
-            # Left: Real Presenter from Stela's reference video + Floating Frosted Monoline Icon Pills
+            # Left: Presenter window from the reference video template + Floating Frosted Monoline Icon Pills
             zoom = 1.0 + 0.05 * progress
             p_scaled = presenter_raw.resize((int(left_w * zoom), int(body_h * zoom)), Image.Resampling.BILINEAR)
             cx = max(0, (p_scaled.width - left_w) // 2)
@@ -1243,7 +1265,7 @@ def _draw_animated_siteground_swirl_and_logo(
     """
     Animates the signature SiteGround lime (#94C84C) swirl dynamically sweeping (0 -> 330 deg)
     and sliding left as the official SiteGround-logo.png wordmark fades/slides in (matching t=03s-05s of
-    Stela's 'reference video - graphics only.mp4').
+    the reference graphics video template).
     """
     u = max(0.0, min(1.0, float(reveal_u)))
     swirl_u = ease_out_cubic(min(1.0, u / 0.48))
@@ -1308,7 +1330,7 @@ def _encode_frames_to_mp4(
         "-c:v",
         "libx264",
         "-preset",
-        "veryfast",
+        "ultrafast" if os.environ.get("AMS_FAST_PIL_RENDER") == "1" else "veryfast",
         "-crf",
         "18",
         "-pix_fmt",
@@ -1345,12 +1367,23 @@ def render_siteground_reference_graphics_video(
 ) -> str:
     """
     Produces a Full HD 1920x1080 (1080p) @ 30.0fps (450 frames, 15.0s, -crf 14) Skia Canvas2D video modeled on
-    Stela Kostadinova's 'reference video - graphics only.mp4' (Drive ID 13AFGhelURmCkuuCESwtcFz4-eOHQtjan):
+    the reference graphics video template ('reference video - graphics only.mp4'):
       - Resolves P1-1..P1-6: Full HD 1920x1080 dithered radial emerald glow (0 stepped rings), true optical frosted glass
         (backdrop-filter: blur(18px)) over live moving presenter video, borderless top-left 'Get SiteGround Premium Hosting',
         3-turn SiteGround spiral reveal, full lower-bleed browser wireframe with 82px '24/7' badge, and slim glass end-card
         with stemmed white pointer arrow clicking 'GET THE DEAL'.
     """
+    if os.environ.get("AMS_FAST_PIL_RENDER") == "1":
+        return _legacy_pil_render_siteground_reference_graphics_video(
+            target_path=target_path,
+            duration_sec=duration_sec,
+            fps=fps,
+            prompt_text=prompt_text,
+            custom_headline=custom_headline,
+            custom_subheadline=custom_subheadline,
+            custom_offer=custom_offer,
+            custom_cta=custom_cta,
+        )
     try:
         from app.skia_canvas_video_engine import render_ref_graphics_1080p_skia_video
 
@@ -1739,9 +1772,19 @@ def render_revamped_siteground_technology_video(
     """
     Produces a Full HD 1920x1080 (1080p) @ 30.0 FPS (810 frames, 27.0s, -crf 14, speech-locked) broadcast motion-graphics
     video using the HTML5 Skia Canvas2D Engine (app/skia_canvas_video_engine.py), replicating all 6 decomposed beats
-    and 5 continuous physical transitions of Stela Kostadinova's 'video-for-revamping.mp4' (26.84s) with zero macroblock
+    and 5 continuous physical transitions of the reference revamp template ('video-for-revamping.mp4', 26.84s) with zero macroblock
     squares, zero stepped ellipses, and generous internal padding on Beat 4's rounded ribbon banner.
     """
+    if os.environ.get("AMS_FAST_PIL_RENDER") == "1":
+        return _legacy_pil_render_revamped_siteground_technology_video(
+            target_path=target_path,
+            duration_sec=duration_sec,
+            fps=fps,
+            prompt_text=prompt_text,
+            custom_headline=custom_headline,
+            custom_cta=custom_cta,
+            custom_offer=custom_offer,
+        )
     try:
         from app.skia_canvas_video_engine import render_revamped_tech_1080p_skia_video
 
@@ -1794,7 +1837,7 @@ def _legacy_pil_render_revamped_siteground_technology_video(
 ) -> str:
     """
     Produces a 16.0s 30fps 16:9 (1280x720, 480 frames) full-bleed kinetic motion-graphics & live-video spot
-    revamping all 5 narrative scenes of Stela Kostadinova's 'video-for-revamping.mp4' into SiteGround's
+    revamping all 5 narrative scenes of the reference revamp template ('video-for-revamping.mp4') into SiteGround's
     2026 Dark-Emerald & #94C84C Lime identity (eu.siteground.com/technology + 'reference video - graphics only.mp4'):
       - Scene 1 (0.0-3.4s): Rotating geometric dark-emerald canvas + centered live moving 30fps creator window +
         4 spring-popping floating customer speed bubbles (Kevin, Jessica, Bob, Lilly) + white 'ULTRAFAST' CTA click

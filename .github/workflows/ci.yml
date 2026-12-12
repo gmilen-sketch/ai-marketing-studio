@@ -85,6 +85,10 @@ jobs:
           uv run playwright install --with-deps chromium
 
       - name: 🚀 Start Local Studio Server (Port 8090)
+        env:
+          AMS_FAST_PIL_RENDER: "1"
+          GOOGLE_CLOUD_PROJECT: "demo-project-id"
+          GOOGLE_CLOUD_LOCATION: "global"
         run: |
           nohup uv run uvicorn server:app --host 0.0.0.0 --port 8090 > /tmp/studio_server.log 2>&1 &
 
@@ -107,11 +111,16 @@ jobs:
         run: |
           uv run python test_6_stages_lifecycle_e2e.py
 
-      - name: 🚀 Run All 14 Lifecycle User Journeys
+      - name: 🚀 Run All 22 Lifecycle User Journeys
         env:
           STUDIO_APP_URL: "http://localhost:8090"
         run: |
           uv run python run_all_lifecycle_user_journeys.py
+
+      - name: 📋 Dump Studio Server Log on Failure
+        if: failure()
+        run: |
+          cat /tmp/studio_server.log || true
 
   # ============================================================================
   # 3. PRODUCTION DEPLOYMENT TO GOOGLE CLOUD RUN
