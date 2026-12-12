@@ -2778,8 +2778,9 @@ def _stream_html_canvas_to_mp4(
         cmd.extend(["-an", "-t", f"{clip_dur:.4f}"])
     cmd.append(target_path)
 
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    assert proc.stdin is not None
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    stdin_pipe = proc.stdin
+    assert stdin_pipe is not None
 
     batch_size = 36
     try:
@@ -2836,15 +2837,19 @@ def _stream_html_canvas_to_mp4(
                     [start_f, end_f],
                 )
                 for b64_str in b64_frames:
-                    proc.stdin.write(base64.b64decode(b64_str))
+                    stdin_pipe.write(base64.b64decode(b64_str))
             browser.close()
-        proc.stdin.close()
+        if not stdin_pipe.closed:
+            stdin_pipe.close()
+        # Clear proc.stdin so Python 3.11 Popen._communicate() does not flush a closed file.
+        proc.stdin = None
         _, err = proc.communicate(timeout=120)
         if proc.returncode != 0:
             raise RuntimeError(f"FFmpeg 1080p Skia encode failed ({proc.returncode}): {err.decode('utf-8', errors='ignore')}")
     finally:
-        if proc.stdin and not proc.stdin.closed:
-            proc.stdin.close()
+        if not stdin_pipe.closed:
+            stdin_pipe.close()
+        proc.stdin = None
 
     return target_path
 

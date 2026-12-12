@@ -1344,11 +1344,20 @@ def _encode_frames_to_mp4(
         cmd.extend(["-t", str(duration_sec)])
     cmd.append(target_path)
 
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    assert proc.stdin is not None
-    for fb in frames_bytes_list:
-        proc.stdin.write(fb)
-    proc.stdin.close()
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    stdin_pipe = proc.stdin
+    assert stdin_pipe is not None
+    try:
+        for fb in frames_bytes_list:
+            stdin_pipe.write(fb)
+    except BrokenPipeError:
+        pass
+    finally:
+        if not stdin_pipe.closed:
+            stdin_pipe.close()
+        # Python 3.11 Popen._communicate() calls self.stdin.flush() when self.stdin is not None,
+        # raising ValueError("flush of closed file") if stdin was closed manually beforehand.
+        proc.stdin = None
     _, err = proc.communicate(timeout=90)
     if proc.returncode != 0:
         raise RuntimeError(f"FFmpeg encode failed ({proc.returncode}): {err.decode('utf-8', errors='ignore')}")

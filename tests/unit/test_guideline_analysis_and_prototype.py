@@ -206,3 +206,38 @@ def test_parameterized_studio_6beat_specs_in_scripts_generate():
         "brand_endcard",
     ]
 
+
+def test_encode_frames_to_mp4_clears_closed_stdin_for_py311_communicate(tmp_path, monkeypatch):
+    """Regression guard for CPython 3.11 Popen._communicate() raising ValueError('flush of closed file')."""
+    import subprocess
+    from app import video_renderer
+
+    real_popen = subprocess.Popen
+
+    class _Py311StrictPopen(real_popen):
+        def communicate(self, input=None, timeout=None):
+            # Reproduce CPython 3.11 subprocess.Popen._communicate() behavior:
+            # if self.stdin is not None, it unconditionally calls self.stdin.flush().
+            if self.stdin is not None:
+                self.stdin.flush()
+            return super().communicate(input=input, timeout=timeout)
+
+    monkeypatch.setattr(video_renderer.subprocess, "Popen", _Py311StrictPopen)
+    monkeypatch.setenv("AMS_FAST_PIL_RENDER", "1")
+
+    w, h = 64, 64
+    frames = [bytes([16, 48, 36]) * (w * h) for _ in range(4)]
+    out_mp4 = tmp_path / "py311_regression.mp4"
+    result = video_renderer._encode_frames_to_mp4(
+        frames_bytes_list=frames,
+        w=w,
+        h=h,
+        fps=4,
+        duration_sec=1,
+        target_path=str(out_mp4),
+        master_audio_rel="assets/__nonexistent_audio__.wav",
+    )
+    assert result == str(out_mp4)
+    assert out_mp4.exists() and out_mp4.stat().st_size > 100
+
+
