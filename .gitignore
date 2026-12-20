@@ -1,0 +1,55 @@
+# Python & Virtual Environments
+.venv/
+env/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest & Ruff Caches
+.pytest_cache/
+.ruff_cache/
+*.log
+
+# Temp Render Frames & Dumps
+temp_frames_*
+concat_list_*
+norm_clip_*
+test_*.mp4
+render_*.mp4
+stitched_master_*.mp4
+clip_*.mp4
+
+# Artifacts & System Caches
+.gemini/
+artifacts/
+.DS_Store
+.coverage
+htmlcov/
+
+# Local session logs & FFmpeg concat lists
+HANDOVER.md
+PROMPTS_HISTORY.md
+docs/CLOUDHOST_RECEIVED_ASSETS_AUDIT.md
+media/concat_*.mp4.txt
+media/*_concat_list.txt
+
+# Local sidecar/plugin manifests & temporary runtime dumps
+plugin.json
+sidecars/
+temp_ref_graphics_video/
+uploads/
+asset_custom_*.png
+video_segment_*.mp4
+
+# Generated large media caches & render intermediates (keep git repo lean)
+media/*.sha256
+media/*.timings.json
+media/*.srt
+media/video_segment_*.mp4
+media/stitch_clip_*.mp4
+media/upload_*
+assets/*.sha256
+assets/*.timings.json
+
